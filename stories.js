@@ -3,6 +3,10 @@ window.STORIES = [
     id: 'command-key',
     cat: 'Design',
     min: 3,
+    q: "Where did the ⌘ symbol come from?",
+    a: "A Swedish sign for places worth visiting",
+    w: ["A Viking rune meaning “command”", "A knot from a sailor’s handbook"],
+    src: [{ t: "Swedish Campground, folklore.org", u: "https://www.folklore.org/Swedish_Campground.html" }, { t: "Command key, Wikipedia", u: "https://en.wikipedia.org/wiki/Command_key" }],
     title: 'Why the Mac’s ⌘ key is a looped square',
     dek: 'It started as a Swedish sign for a place worth stopping, and as a way to keep the Apple logo out of the menus.',
     body: [
@@ -22,6 +26,10 @@ window.STORIES = [
     id: 'round-windows',
     cat: 'Engineering',
     min: 4,
+    q: "Why do plane windows have rounded corners?",
+    a: "Sharp corners concentrate stress and crack",
+    w: ["Round glass is cheaper to make", "It makes the view look wider"],
+    src: [{ t: "de Havilland Comet, Wikipedia", u: "https://en.wikipedia.org/wiki/De_Havilland_Comet" }, { t: "BOAC Flight 781, Wikipedia", u: "https://en.wikipedia.org/wiki/BOAC_Flight_781" }],
     title: 'Why airplane windows have rounded corners',
     dek: 'Sharp corners concentrate stress. The first jet airliner taught that lesson the hard way.',
     body: [
@@ -40,6 +48,10 @@ window.STORIES = [
     id: 'pen-cap',
     cat: 'Everyday',
     min: 2,
+    q: "What is the hole in a pen cap for?",
+    a: "Letting air through if a cap is swallowed",
+    w: ["Stopping the ink from drying out", "Helping the ink flow faster"],
+    src: [{ t: "Bic Cristal, Wikipedia", u: "https://en.wikipedia.org/wiki/Bic_Cristal" }],
     title: 'Why your pen cap has a hole in the top',
     dek: 'It isn’t for the ink. It’s there so a swallowed cap is less likely to block someone’s airway.',
     body: [
@@ -57,11 +69,15 @@ window.STORIES = [
     id: 'watch-pocket',
     cat: 'Clothing',
     min: 3,
+    q: "What was the tiny pocket on jeans made for?",
+    a: "A pocket watch",
+    w: ["Gold nuggets", "A folding knife"],
+    src: [{ t: "Jacob W. Davis, Wikipedia", u: "https://en.wikipedia.org/wiki/Jacob_W._Davis" }, { t: "Jeans, Wikipedia", u: "https://en.wikipedia.org/wiki/Jeans" }],
     title: 'What the tiny pocket on your jeans was for',
     dek: 'It was made for a pocket watch, back when riveted work trousers were sold to miners, farmers and loggers.',
     body: [
       'In 1873 Levi Strauss and Jacob Davis, a tailor in Reno, received a patent for work trousers reinforced with copper rivets. Davis had been riveting the weak points of trousers for customers who kept tearing them, and he needed a partner to file the patent.{1}',
-      'The trousers were made for working men, and many of them carried a pocket watch. A watch loose in a deep front pocket gets scratched, crushed or lost, so the trousers had a small pocket above the right front pocket, sized for one.{2}',
+      'The trousers were made for working men, and many of them carried a pocket watch. A watch loose in a deep front pocket gets scratched, crushed or lost, so in the late 1870s Levi’s added a small riveted pocket above the right front pocket, sized for one.{2}',
       'Wristwatches took over in the twentieth century, but the pocket stayed. Today it holds coins, earbuds and guitar picks, and its rivets still hold the corners.'
     ],
     notes: [
@@ -73,6 +89,10 @@ window.STORIES = [
     id: 'tittle',
     cat: 'Language',
     min: 3,
+    q: "Why does the letter i have a dot?",
+    a: "To pick it out from similar strokes",
+    w: ["To save ink on a long stroke", "To give the pen nib a place to rest"],
+    src: [{ t: "Tittle, Wikipedia", u: "https://en.wikipedia.org/wiki/Tittle" }, { t: "Minim (palaeography), Wikipedia", u: "https://en.wikipedia.org/wiki/Minim_(palaeography)" }],
     title: 'Why there’s a dot over the letter i',
     dek: 'Medieval scribes needed to tell one stroke from another. The dot they added even has a name: the tittle.',
     body: [
@@ -90,6 +110,10 @@ window.STORIES = [
     id: 'save-icon',
     cat: 'Design',
     min: 2,
+    q: "Why is “save” still a floppy disk?",
+    a: "People now read the shape as “save”",
+    w: ["Floppies are still the backup standard", "It’s the cheapest icon to draw"],
+    src: [{ t: "Floppy disk, Wikipedia", u: "https://en.wikipedia.org/wiki/Floppy_disk" }, { t: "Skeuomorph, Wikipedia", u: "https://en.wikipedia.org/wiki/Skeuomorph" }],
     title: 'Why “save” is still a floppy disk',
     dek: 'Plenty of people who click it every day have never held one. The icon outlived the object.',
     body: [
@@ -106,6 +130,10 @@ window.STORIES = [
     id: 'golf-dimples',
     cat: 'Sports',
     min: 3,
+    q: "Why are golf balls covered in dimples?",
+    a: "They cut drag so the ball flies farther",
+    w: ["They help the ball grip the club", "They make lost balls easier to spot"],
+    src: [{ t: "Golf ball, Wikipedia", u: "https://en.wikipedia.org/wiki/Golf_ball" }],
     title: 'Why golf balls are covered in dimples',
     dek: 'Golfers noticed that beaten-up balls flew farther than new ones. The physics behind it took longer to explain.',
     body: [
@@ -123,6 +151,10 @@ window.STORIES = [
     id: 'window-hole',
     cat: 'Engineering',
     min: 2,
+    q: "What is the tiny hole in a plane window for?",
+    a: "Balancing pressure between the panes",
+    w: ["Letting fresh air into the cabin", "Draining rain off the glass"],
+    src: [{ t: "Why there’s a tiny hole in airplane windows, Time", u: "https://time.com/4725944/tiny-hole-airplane-windows-travel/" }, { t: "Why airplane windows have tiny holes, AFAR", u: "https://www.afar.com/magazine/why-airplane-windows-have-tiny-holes" }],
     title: 'Why there’s a tiny hole in airplane windows',
     dek: 'Look closely next time you fly. That pinhole lets one pane carry the load while another waits as a backup.',
     body: [
@@ -139,6 +171,10 @@ window.STORIES = [
     id: 'at-sign',
     cat: 'Language',
     min: 3,
+    q: "Why did email pick the @ sign?",
+    a: "It meant “at” and wasn’t in anyone’s name",
+    w: ["It looked like a tiny envelope", "It was the newest key on keyboards"],
+    src: [{ t: "At sign, Wikipedia", u: "https://en.wikipedia.org/wiki/At_sign" }, { t: "Ray Tomlinson, Wikipedia", u: "https://en.wikipedia.org/wiki/Ray_Tomlinson" }],
     title: 'How @ ended up in every email address',
     dek: 'It spent centuries in merchants’ ledgers before an engineer needed a character that wasn’t in anyone’s name.',
     body: [
@@ -155,6 +191,10 @@ window.STORIES = [
     id: 'ykk-zipper',
     cat: 'Clothing',
     min: 2,
+    q: "What does YKK on a zipper stand for?",
+    a: "Yoshida Kogyo Kabushikikaisha",
+    w: ["Your Key Keeper", "Yale Klip Kompany"],
+    src: [{ t: "YKK Group, Wikipedia", u: "https://en.wikipedia.org/wiki/YKK_Group" }],
     title: 'Why so many zippers say YKK',
     dek: 'Check your jacket, your bag and your jeans. Chances are the same three letters are on all of them.',
     body: [
@@ -171,6 +211,10 @@ window.STORIES = [
     id: 'bubble-wrap',
     cat: 'Everyday',
     min: 2,
+    q: "What was bubble wrap first meant to be?",
+    a: "Wallpaper",
+    w: ["A pool cover", "Packaging for eggs"],
+    src: [{ t: "Bubble wrap, Wikipedia", u: "https://en.wikipedia.org/wiki/Bubble_wrap" }, { t: "Sealed Air, Wikipedia", u: "https://en.wikipedia.org/wiki/Sealed_Air" }],
     title: 'Bubble wrap was meant to be wallpaper',
     dek: 'Two engineers tried to sell textured wallpaper. Nobody wanted it on their walls, but everyone wanted to pop it.',
     body: [
@@ -187,6 +231,10 @@ window.STORIES = [
     id: 'power-symbol',
     cat: 'Design',
     min: 2,
+    q: "What do the line and circle on a power button mean?",
+    a: "1 and 0: on and off",
+    w: ["A plug and its socket", "The sun rising over the horizon"],
+    src: [{ t: "Power symbol, Wikipedia", u: "https://en.wikipedia.org/wiki/Power_symbol" }],
     title: 'What the power symbol actually means',
     dek: 'It’s a 1 and a 0 sharing one icon. The power button is speaking binary.',
     body: [
@@ -203,6 +251,10 @@ window.STORIES = [
     id: 'ok-word',
     cat: 'Language',
     min: 2,
+    q: "What did O.K. first stand for?",
+    a: "“Oll korrect”, a joke spelling",
+    w: ["“Only kidding”", "“Order known”"],
+    src: [{ t: "OK, Wikipedia", u: "https://en.wikipedia.org/wiki/OK" }, { t: "Allen Walker Read, Wikipedia", u: "https://en.wikipedia.org/wiki/Allen_Walker_Read" }],
     title: 'OK started as a joke',
     dek: 'In 1839 a Boston newspaper misspelled “all correct” on purpose. A presidential campaign did the rest.',
     body: [
@@ -219,10 +271,14 @@ window.STORIES = [
     id: 'velcro',
     cat: 'Inventions',
     min: 2,
+    q: "What gave someone the idea for Velcro?",
+    a: "Burrs stuck to a dog’s fur",
+    w: ["A bird’s feather", "A cat’s tongue"],
+    src: [{ t: "Hook-and-loop fastener, Wikipedia", u: "https://en.wikipedia.org/wiki/Hook-and-loop_fastener" }, { t: "George de Mestral, Wikipedia", u: "https://en.wikipedia.org/wiki/George_de_Mestral" }],
     title: 'Velcro was copied from a burr',
-    dek: 'A Swiss engineer came home from a walk covered in seeds and wondered why they stuck so well.',
+    dek: 'A Swiss engineer came home from a hunting trip covered in seeds and wondered why they stuck so well.',
     body: [
-      'In 1941 the Swiss engineer George de Mestral went hiking with his dog and came back with both of them covered in burdock burrs. Instead of just picking them off, he looked at one under a microscope.',
+      'In 1941 the Swiss engineer George de Mestral came back from a hunting trip in the Alps with his dog, and both of them were covered in burdock burrs. Instead of just picking them off, he looked at one under a microscope.',
       'Each burr was covered in tiny hooks that caught on anything with a loop: fur, wool, the fabric of his trousers. He spent years trying to copy that in cloth, with one strip of stiff hooks and one strip of soft loops.{1}',
       'He patented the idea in the 1950s and named it Velcro, from the French velours, velvet, and crochet, hook. NASA later helped make it famous by using it to stop things floating away inside spacecraft.{2}'
     ],
@@ -235,6 +291,10 @@ window.STORIES = [
     id: 'post-it',
     cat: 'Inventions',
     min: 2,
+    q: "How did Post-it Notes start?",
+    a: "With a glue that wasn’t strong enough",
+    w: ["With a misprinted batch of paper", "As a school art project"],
+    src: [{ t: "Post-it Note, Wikipedia", u: "https://en.wikipedia.org/wiki/Post-it_Note" }, { t: "Spencer Silver, Wikipedia", u: "https://en.wikipedia.org/wiki/Spencer_Silver" }],
     title: 'Post-it Notes came from a glue that failed',
     dek: 'A weak adhesive sat around for years until a choir singer needed a bookmark that stayed put.',
     body: [
@@ -243,7 +303,7 @@ window.STORIES = [
       'After plenty of testing and a few false starts, 3M launched Post-it Notes across the United States in 1980.{2}'
     ],
     notes: [
-      'Inside 3M he became known as “Mr. Persistent.”',
+      'Art Fry first heard about the glue at one of Silver’s seminars, in 1974.',
       'They’re yellow by accident: the lab next door happened to have yellow scrap paper, and the colour stuck.'
     ]
   },
@@ -251,6 +311,10 @@ window.STORIES = [
     id: 'corn-flakes',
     cat: 'Food',
     min: 2,
+    q: "How were flaked breakfast cereals invented?",
+    a: "Stale cooked wheat went through rollers",
+    w: ["A mill broke and shredded the corn", "A baker dropped a tray of crackers"],
+    src: [{ t: "Corn flakes, Wikipedia", u: "https://en.wikipedia.org/wiki/Corn_flakes" }],
     title: 'Corn flakes were a kitchen accident',
     dek: 'Two brothers left cooked wheat out too long, rolled it anyway, and invented a breakfast.',
     body: [
@@ -267,6 +331,10 @@ window.STORIES = [
     id: 'hollywood-sign',
     cat: 'Places',
     min: 2,
+    q: "What did the Hollywood sign first say?",
+    a: "Hollywoodland",
+    w: ["Hollywood Studios", "Holly Wood Farms"],
+    src: [{ t: "Hollywood Sign, Wikipedia", u: "https://en.wikipedia.org/wiki/Hollywood_Sign" }],
     title: 'The Hollywood sign used to say Hollywoodland',
     dek: 'It went up as a temporary billboard for a housing development. Four letters came down and the rest stayed.',
     body: [
@@ -283,6 +351,10 @@ window.STORIES = [
     id: 'slinky',
     cat: 'Inventions',
     min: 2,
+    q: "How was the Slinky discovered?",
+    a: "A spring fell off a shelf and kept moving",
+    w: ["A toy maker bent a broken coil", "A child stretched a mattress spring"],
+    src: [{ t: "Slinky, Wikipedia", u: "https://en.wikipedia.org/wiki/Slinky" }],
     title: 'The Slinky fell off a shelf first',
     dek: 'A naval engineer knocked over a spring and watched it walk. His wife found its name in the dictionary.',
     body: [
@@ -292,7 +364,7 @@ window.STORIES = [
     ],
     notes: [
       'Betty James later ran the company herself and kept it going for decades.',
-      'The Slinky is now the official state toy of Pennsylvania.'
+      'The next year it was shown at the American Toy Fair, and it went on to become a classic.'
     ]
   }
 ];

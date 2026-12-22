@@ -1,0 +1,139 @@
+#!/usr/bin/env node
+// Builds story pages, share images, app icons, sitemap and the service worker's precache list.
+// Usage: node build.js            (everything)
+//        node build.js --no-images (skip the Chrome screenshots)
+const fs = require('fs');
+const path = require('path');
+const os = require('os');
+const vm = require('vm');
+const crypto = require('crypto');
+const { execFileSync } = require('child_process');
+
+const SITE = 'https://footnote.tellsiddh.com/';
+const DIR = __dirname;
+const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600,100,1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">';
+
+const read = f => fs.readFileSync(path.join(DIR, f), 'utf8');
+const write = (f, s) => { fs.mkdirSync(path.dirname(path.join(DIR, f)), { recursive: true }); fs.writeFileSync(path.join(DIR, f), s); };
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const ctx = { window: {} };
+vm.runInNewContext(read('stories.js') + read('art.js'), ctx);
+const S = ctx.window.STORIES, A = ctx.window.ART;
+
+const index = read('index.html');
+const head = index.match(/<!--meta-->[\s\S]*?<!--\/meta-->/)[0];
+
+function meta({ title, desc, url, image, type }) {
+  return `<!--meta-->
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="${type}">
+<meta property="og:site_name" content="Footnote">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!--/meta-->`;
+}
+
+function article(s) {
+  const prose = s.body.map(p => `<p>${p.replace(/\{(\d+)\}/g, '<sup>$1</sup>')}</p>`).join('\n');
+  return `<article class="story">
+    <a class="back" href="browse/">← All stories</a>
+    <div class="stage tile" style="--tile:${A[s.id].tile}">${A[s.id].svg}</div>
+    <h1>${s.title}</h1>
+    <p class="dek">${s.dek}</p>
+    <p class="meta">${s.cat} · ${s.min} min read</p>
+    <div class="text">${prose}</div>
+    <section class="notes"><h2>Notes</h2><ol>${s.notes.map(n => `<li>${n}</li>`).join('')}</ol>
+    <h2>Sources</h2><ul>${s.src.map(x => `<li><a href="${x.u}">${x.t}</a></li>`).join('')}</ul></section>
+  </article>`;
+}
+
+for (const s of S) {
+  const url = `${SITE}s/${s.id}/`;
+  const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: s.title, description: s.dek, image: `${SITE}og/${s.id}.png`, url, publisher: { '@type': 'Organization', name: 'Footnote' } };
+  const html = index
+    .replace('<head>', '<head>\n<base href="../../">')
+    .replace(head, meta({ title: `${s.title} · Footnote`, desc: s.dek, url, image: `${SITE}og/${s.id}.png`, type: 'article' })
+      + `\n<script type="application/ld+json">${JSON.stringify(ld)}</script>`)
+    .replace('<body>', `<body data-story="${s.id}">`)
+    .replace('<main id="app"></main>', `<main id="app">${article(s)}</main>`);
+  write(`s/${s.id}/index.html`, html);
+}
+
+for (const v of ['feed', 'browse']) {
+  write(`${v}/index.html`, index
+    .replace('<head>', '<head>\n<base href="../">')
+    .replace('<link rel="canonical" href="https://footnote.tellsiddh.com/">', `<link rel="canonical" href="${SITE}${v}/">`)
+    .replace('<meta property="og:url" content="https://footnote.tellsiddh.com/">', `<meta property="og:url" content="${SITE}${v}/">`)
+    .replace('<body>', `<body data-view="${v}">`));
+}
+
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${[SITE, `${SITE}browse/`, ...S.map(s => `${SITE}s/${s.id}/`)].map(u => `  <url><loc>${u}</loc></url>`).join('\n')}
+</urlset>
+`);
+write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
+
+/* images */
+function shot(file, w, h, body, transparent) {
+  const tmp = path.join(os.tmpdir(), `footnote-shot-${process.pid}.html`);
+  fs.writeFileSync(tmp, `<!DOCTYPE html><html><head><meta charset="utf-8">${FONTS}<style>
+    html,body{margin:0;width:${w}px;height:${h}px;overflow:hidden;background:${transparent ? 'transparent' : '#fbf8f3'}}
+    *{box-sizing:border-box}svg{display:block}
+    h1{font:600 64px/1.05 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1;letter-spacing:-.015em;margin:0;color:#1d1b18}
+    p{font:400 28px/1.4 "DM Sans",system-ui,sans-serif;color:#4a453f;margin:0}
+    .logo{font:600 34px/1 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1;color:#1d1b18;display:flex;gap:4px;align-items:flex-start}
+    .logo i{width:13px;height:13px;border-radius:50%;background:#ff5a3c}
+  </style></head><body>${body}</body></html>`);
+  execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--virtual-time-budget=6000',
+    `--window-size=${w},${h}`, ...(transparent ? ['--default-background-color=00000000'] : []),
+    `--screenshot=${path.join(DIR, file)}`, `file://${tmp}`], { stdio: 'ignore' });
+  fs.unlinkSync(tmp);
+  console.log('  ' + file);
+}
+
+if (!process.argv.includes('--no-images')) {
+  if (!fs.existsSync(CHROME)) { console.error(`Chrome not found at ${CHROME}. Set CHROME=/path/to/chrome or pass --no-images.`); process.exit(1); }
+  fs.mkdirSync(path.join(DIR, 'og'), { recursive: true });
+  fs.mkdirSync(path.join(DIR, 'icons'), { recursive: true });
+  const icon = read('icons/icon.svg');
+  const glyph = icon.replace(/<rect width="64" height="64" rx="16" fill="#ffd1dc"\/>/, '');
+  const square = (size, scale) => `<div style="width:${size}px;height:${size}px;background:#ffd1dc;display:grid;place-items:center"><div style="width:${size * scale}px;height:${size * scale}px">${glyph.replace('<svg ', '<svg width="100%" height="100%" ')}</div></div>`;
+  console.log('icons');
+  shot('icons/icon-192.png', 192, 192, icon.replace('<svg ', '<svg width="192" height="192" '), true);
+  shot('icons/icon-512.png', 512, 512, icon.replace('<svg ', '<svg width="512" height="512" '), true);
+  shot('icons/maskable-512.png', 512, 512, square(512, .72));
+  shot('icons/apple-touch-icon.png', 180, 180, square(180, .9));
+
+  console.log('share images');
+  const pick = ['command-key', 'bubble-wrap', 'pen-cap', 'hollywood-sign'];
+  shot('og/default.png', 1200, 630, `<div style="display:flex;height:630px;padding:60px;gap:48px;align-items:center">
+    <div style="flex:1;display:flex;flex-direction:column;gap:28px">
+      <div class="logo">footnote<i></i></div>
+      <h1 style="font-size:76px">Every little thing has a footnote.</h1>
+      <p>Short, true stories behind the details you pass every day.</p></div>
+    <div style="display:grid;grid-template-columns:repeat(2,230px);gap:20px">${pick.map(id => `<div style="background:${A[id].tile};border-radius:28px;height:230px;display:grid;place-items:center;padding:14px">${A[id].svg}</div>`).join('')}</div></div>`);
+  for (const s of S) shot(`og/${s.id}.png`, 1200, 630, `<div style="display:flex;height:630px;background:${A[s.id].tile}">
+    <div style="width:560px;display:grid;place-items:center;padding:40px">${A[s.id].svg.replace('<svg ', '<svg width="480" ')}</div>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px;padding:60px 64px 60px 0">
+      <div class="logo">footnote<i></i></div>
+      <h1>${s.title}</h1><p>${s.dek}</p></div></div>`);
+}
+
+/* service worker: precache every page and bump the version whenever content changes */
+const assets = ['./', 'style.css', 'app.js', 'stories.js', 'art.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'feed/', 'browse/', ...S.map(s => `s/${s.id}/`)];
+const files = ['index.html', 'style.css', 'app.js', 'stories.js', 'art.js', 'manifest.webmanifest', 'feed/index.html', 'browse/index.html', ...S.map(s => `s/${s.id}/index.html`)];
+const version = crypto.createHash('sha1').update(files.map(read).join('')).digest('hex').slice(0, 10);
+write('sw.js', read('sw.js')
+  .replace(/const VERSION = .*;/, `const VERSION = '${version}';`)
+  .replace(/const PRECACHE = .*;/, `const PRECACHE = ${JSON.stringify(assets)};`));
+console.log(`built ${S.length} story pages, sitemap, sw ${version}`);

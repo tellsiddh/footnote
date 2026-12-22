@@ -1,48 +1,78 @@
 {
 const S = window.STORIES, A = window.ART;
 const $ = id => document.getElementById(id);
-const app = $('app'), feed = $('feed'), pop = $('pop'), bar = $('bar'), toast = $('toast'), seenEl = $('seen');
+const app = $('app'), feed = $('feed'), pop = $('pop'), bar = $('bar'), toast = $('toast');
 const root = document.documentElement, themeBtn = $('theme');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 const I = {
   heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.6-4.6-9.4-9.4C1.2 7.4 3.6 4 7.1 4c2 0 3.4 1 4.9 2.9C13.5 5 14.9 4 16.9 4c3.5 0 5.9 3.4 4.5 7.1-1.8 4.8-9.4 9.4-9.4 9.4z"/></svg>',
-  share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>'
+  share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
+  mark: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ffd1dc"/><circle cx="32" cy="17" r="8" fill="#ff5a3c" stroke="#1d1b18" stroke-width="3"/><rect x="25" y="29" width="14" height="25" rx="7" fill="#fff" stroke="#1d1b18" stroke-width="3"/></svg>'
 };
-let cur = -1, cat = 'All', prev = '', lastRound;
+const page = document.body.dataset.story, forced = document.body.dataset.view;
+const url = id => `s/${id}/`;
+const abs = id => new URL(url(id), document.baseURI).href;
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let cur = -1, lastRound, installer;
+let cat = (() => { try { return sessionStorage.getItem('cat') || 'All'; } catch { return 'All'; } })();
 const liked = new Set(load('liked', []));
-let seen = load('seen', 0);
-seenEl.textContent = seen;
+const quiz = load('quiz', {});
+
+function score() {
+  const v = Object.values(quiz), el = $('score');
+  el.hidden = !v.length;
+  el.innerHTML = `<b>${v.filter(Boolean).length}</b>/${v.length} right`;
+}
 
 /* ---------- feed ---------- */
 const rail = s => `<div class="rail">
   <button class="like" type="button" data-id="${s.id}" aria-pressed="${liked.has(s.id)}" aria-label="Like">${I.heart}</button>
   <button class="share" type="button" data-id="${s.id}" aria-label="Share">${I.share}</button></div>`;
 
+const verdict = s => s.id in quiz ? (quiz[s.id] ? 'You got this one right.' : 'This one caught you out.') : '';
+
 const kinds = {
-  hook: s => `<div class="sl hook" style="--tile:${A[s.id].tile}">
+  hook: s => `<div class="sl hook${s.id in quiz ? ' done' : ''}" style="--tile:${A[s.id].tile}">
     <span class="pill">${s.cat}</span>
     <button class="art" type="button" aria-label="${A[s.id].hint}">${A[s.id].svg}</button>
-    <h2>${s.title}</h2><p class="hdek">${s.dek}</p>
-    <button class="btn read" type="button" data-id="${s.id}">Read the story · ${s.min} min</button>${rail(s)}</div>`,
+    <div class="ask">
+      <h2>${s.q}</h2>
+      <div class="opts" role="group" aria-label="Pick an answer">${shuffle([s.a, ...s.w]).map(o => `<button class="opt" type="button" data-ok="${o === s.a}">${o}</button>`).join('')}</div>
+      <button class="skip" type="button">Just tell me</button>
+    </div>
+    <div class="reveal">
+      <p class="verdict">${verdict(s)}</p>
+      <h2>${s.title}</h2><p class="hdek">${s.dek}</p>
+      <button class="btn read" type="button" data-id="${s.id}">Read the story · ${s.min} min</button>
+    </div>${rail(s)}</div>`,
+  install: () => `<div class="sl get">
+    <div class="icon">${I.mark}</div>
+    <p class="big">Put Footnote on your home screen.</p>
+    <p class="sub">Full screen, works offline, one tap away.</p>
+    <p class="how ios-only">In Safari, tap <b>Share</b> ${I.share} then <b>Add to Home Screen</b>.</p>
+    <div class="row"><button class="btn add" type="button">Install</button><button class="skip nope" type="button">Not now</button></div></div>`,
   loop: () => `<div class="sl loop"><p class="big">That’s every footnote so far.</p><p class="sub">Going round again, shuffled. New stories show up here first.</p></div>`
 };
-const slide = (k, s) => `<section class="slide" ${s ? `data-id="${s.id}"` : ''}>${kinds[k](s)}</section>`;
+const slide = (k, s) => `<section class="slide k-${k}" ${s ? `data-id="${s.id}"` : ''}>${kinds[k](s)}</section>`;
 
 function round() {
-  const a = [...S];
-  for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; }
+  const a = shuffle(S);
   if (a[0] === lastRound) a.push(a.shift());
+  const first = !lastRound;
   lastRound = a.at(-1);
-  return a.map(s => slide('hook', s)).join('') + slide('loop');
+  const out = a.map(s => slide('hook', s));
+  if (first && !standalone && !load('noinstall', false)) out.splice(4, 0, slide('install'));
+  return out.join('') + slide('loop');
 }
 
 const watch = new IntersectionObserver(es => es.forEach(e => {
   const art = e.target.querySelector('.art');
   e.target.classList.toggle('on', e.isIntersecting);
   if (e.isIntersecting) {
-    if (!e.target.dataset.seen) { e.target.dataset.seen = 1; seenEl.textContent = ++seen; save('seen', seen); }
     if (art && !still) art.t = setTimeout(() => art.classList.add('play'), 400);
     const all = feed.querySelectorAll('.slide');
     if (e.target === all[all.length - 4]) grow();
@@ -55,9 +85,36 @@ function grow() {
 }
 
 function startFeed() {
-  feed.innerHTML = '<p class="hintup" id="hintup">Swipe up</p><p class="keys"><kbd>↑</kbd> <kbd>↓</kbd> scroll<br><kbd>L</kbd> like · double-click to like</p>';
+  feed.innerHTML = '<p class="hintup" id="hintup">Swipe up</p><p class="keys"><kbd>↑</kbd> <kbd>↓</kbd> scroll<br><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> answer · <kbd>L</kbd> like</p>';
   grow();
   feed.addEventListener('scroll', () => $('hintup')?.remove(), { once: true, passive: true });
+}
+
+function answer(b) {
+  const sl = b.closest('.sl'), id = sl.closest('.slide').dataset.id, s = S.find(x => x.id === id);
+  if (sl.classList.contains('done') || sl.classList.contains('picked')) return;
+  const skip = b.classList.contains('skip'), ok = b.dataset.ok === 'true';
+  sl.classList.add('picked');
+  sl.querySelectorAll('.opt').forEach(o => { o.disabled = true; if (o.dataset.ok === 'true') o.classList.add('right'); });
+  if (!skip) {
+    quiz[id] = ok; save('quiz', quiz); score();
+    if (!ok) b.classList.add('wrong');
+    if (ok) { const r = b.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 2); navigator.vibrate?.(15); }
+  }
+  sl.querySelector('.verdict').textContent = skip ? '' : ok ? 'Right!' : `Not quite. It was: ${s.a}.`;
+  setTimeout(() => sl.classList.add('done'), still || skip ? 0 : 900);
+}
+
+function confetti(x, y) {
+  if (still) return;
+  const c = ['#ff5a3c', '#ffd36b', '#5b7fd6', '#8cc56a', '#ff9ac1'];
+  for (let i = 0; i < 18; i++) {
+    const d = document.createElement('i'), a = Math.random() * Math.PI * 2, r = 60 + Math.random() * 90;
+    d.className = 'bit';
+    d.style.cssText = `left:${x}px;top:${y}px;background:${c[i % c.length]};--dx:${Math.cos(a) * r}px;--dy:${Math.sin(a) * r - 40}px;--r:${Math.random() * 540}deg`;
+    document.body.append(d);
+    setTimeout(() => d.remove(), 900);
+  }
 }
 
 function like(id, on) {
@@ -77,48 +134,57 @@ function burst(x, y) {
   setTimeout(() => b.remove(), 800);
 }
 
-function say(t) {
+function say(t, ms = 1800) {
   toast.textContent = t; toast.hidden = false;
-  clearTimeout(say.t); say.t = setTimeout(() => toast.hidden = true, 1800);
+  clearTimeout(say.t); say.t = setTimeout(() => toast.hidden = true, ms);
 }
 
 async function share(id) {
-  const s = S.find(x => x.id === id), url = location.href.split('#')[0] + '#' + id;
+  const s = S.find(x => x.id === id), link = abs(id);
   try {
-    if (navigator.share) return await navigator.share({ title: s.title, url });
-    await navigator.clipboard.writeText(url);
+    if (navigator.share) return await navigator.share({ title: s.title, text: s.dek, url: link });
+    await navigator.clipboard.writeText(link);
     say('Link copied');
   } catch (e) { if (e.name !== 'AbortError') say('Couldn’t share. Copy the address bar instead.'); }
 }
 
 let tap = { t: 0 };
 feed.addEventListener('pointerup', e => {
-  if (e.target.closest('.rail,a,.btn')) return;
+  if (e.target.closest('.rail,a,button')) return;
   const now = Date.now(), s = e.target.closest('.slide[data-id]');
   if (s && now - tap.t < 320 && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 40) {
     like(s.dataset.id, true); burst(e.clientX, e.clientY); tap.t = 0;
   } else tap = { t: now, x: e.clientX, y: e.clientY };
 });
 feed.addEventListener('click', e => {
-  const art = e.target.closest('.art'), l = e.target.closest('.like'), sh = e.target.closest('.share'), rd = e.target.closest('.read');
+  const t = e.target;
+  const art = t.closest('.art'), opt = t.closest('.opt, .hook .skip'), rd = t.closest('.read');
   if (art) art.classList.toggle('play');
-  if (rd) openSheet(rd.dataset.id, rd.closest('.slide'));
-  if (l) like(l.dataset.id);
-  if (sh) share(sh.dataset.id);
+  if (opt) answer(opt);
+  if (rd) openSheet(story(S.find(x => x.id === rd.dataset.id), true), rd.closest('.slide'));
+  if (t.closest('.like')) like(t.closest('.like').dataset.id);
+  if (t.closest('.share')) share(t.closest('.share').dataset.id);
+  if (t.closest('.add')) install();
+  if (t.closest('.nope')) { save('noinstall', true); const s = t.closest('.slide'); s.nextElementSibling?.scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); setTimeout(() => s.remove(), 600); }
 });
+
+/* ---------- install ---------- */
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installer = e; document.body.classList.add('can-install'); });
+addEventListener('appinstalled', () => { installer = null; document.body.classList.remove('can-install'); say('Installed. Footnote is on your home screen.', 2600); });
+if (ios && !standalone) document.body.classList.add('ios');
+async function install() {
+  if (installer) { installer.prompt(); await installer.userChoice; installer = null; document.body.classList.remove('can-install'); return; }
+  openSheet(`<h2 id="sheet-t">Add Footnote to your home screen</h2>
+    <ol class="steps"><li>Open this page in <b>Safari</b>.</li><li>Tap <b>Share</b> ${I.share} in the toolbar.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li></ol>
+    <p class="sub">It opens full screen, like an app, and the stories you’ve read work offline.</p>`);
+}
 
 /* ---------- reading sheet ---------- */
 const sheet = $('sheet'), scrim = $('scrim');
 let from;
-function openSheet(id, slideEl) {
-  const s = S.find(x => x.id === id);
+function openSheet(html, slideEl) {
   from = slideEl;
-  sheet.innerHTML = `<div class="grab" aria-hidden="true"></div>
-    <button class="x" type="button" id="sheet-x" aria-label="Close">×</button>
-    <p class="meta">${s.cat} · ${s.min} min read</p>
-    <h2 id="sheet-t">${s.title}</h2><p class="dek">${s.dek}</p>
-    <div class="text">${prose(s)}</div>${notes(s)}
-    <div class="sheet-end"><button class="btn" type="button" id="sheet-next">Next story ↓</button><a class="back" href="#${s.id}">Open as a page</a></div>`;
+  sheet.innerHTML = `<div class="grab" aria-hidden="true"></div><button class="x" type="button" id="sheet-x" aria-label="Close">×</button>${html}`;
   sheet.hidden = scrim.hidden = false;
   sheet.scrollTop = 0;
   requestAnimationFrame(() => document.body.classList.add('reading'));
@@ -150,7 +216,7 @@ sheet.addEventListener('pointermove', e => {
 addEventListener('pointerup', () => { if (!drag) return; drag.dy > 90 ? closeSheet() : sheet.style.transform = ''; drag = null; });
 
 /* ---------- browse + story ---------- */
-const card = s => `<a class="card" href="#${s.id}" data-cat="${s.cat}">
+const card = s => `<a class="card" href="${url(s.id)}" data-cat="${s.cat}">
   <div class="tile" style="--tile:${A[s.id].tile}">${A[s.id].svg}</div>
   <span class="tag">${s.cat} · ${s.min} min</span>
   <h3>${s.title}</h3><p>${s.dek}</p></a>`;
@@ -161,8 +227,11 @@ function browse() {
   <section class="hero">
     <h1>Every <span class="squig">little<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12q12-10 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0"/></svg></span> thing has a footnote.</h1>
     <p>Short, true stories behind the details you pass every day. Poke the pictures, they move.</p>
-    <button class="btn" id="shuffle" type="button">Surprise me
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/></svg></button>
+    <div class="row">
+      <button class="btn" id="shuffle" type="button">Surprise me
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/></svg></button>
+      <button class="btn ghost add install-only" type="button">Install the app</button>
+    </div>
   </section>
   <div class="chips" role="group" aria-label="Filter by topic">${cats.map(c => `<button type="button" aria-pressed="${c === cat}">${c}</button>`).join('')}</div>
   <div class="grid" id="grid">${S.map(card).join('')}</div>`;
@@ -170,25 +239,34 @@ function browse() {
 }
 
 function filter() {
+  if (!S.some(s => s.cat === cat)) cat = 'All';
   app.querySelectorAll('#grid .card').forEach(c => c.hidden = cat !== 'All' && c.dataset.cat !== cat);
   app.querySelectorAll('.chips button').forEach(b => b.setAttribute('aria-pressed', b.textContent === cat));
+  try { sessionStorage.setItem('cat', cat); } catch {}
 }
 
 const prose = s => s.body.map(p => `<p>${p.replace(/\{(\d+)\}/g, (_, n) =>
   `<button class="fn" type="button" data-id="${s.id}" data-n="${n}" aria-label="Note ${n}" aria-expanded="false">${n}</button>`)}</p>`).join('');
-const notes = s => `<section class="notes"><h2>Notes</h2><ol>${s.notes.map(t => `<li>${t}</li>`).join('')}</ol></section>`;
+const notes = s => `<section class="notes">
+  <h2>Notes</h2><ol>${s.notes.map(t => `<li>${t}</li>`).join('')}</ol>
+  <h2>Sources</h2><ul>${s.src.map(x => `<li><a href="${x.u}" target="_blank" rel="noopener">${x.t}</a></li>`).join('')}</ul></section>`;
 
-function story(s, back) {
+function story(s, inSheet) {
+  if (inSheet) return `<p class="meta">${s.cat} · ${s.min} min read</p>
+    <h2 id="sheet-t">${s.title}</h2><p class="dek">${s.dek}</p>
+    <div class="text">${prose(s)}</div>${notes(s)}
+    <div class="sheet-end"><button class="btn" type="button" id="sheet-next">Next story ↓</button><a class="back" href="${url(s.id)}">Open as a page</a></div>`;
   const i = S.indexOf(s), a = A[s.id];
   const next = [1, 2].map(d => S[(i + d) % S.length]);
   app.innerHTML = `<article class="story">
-    <a class="back" href="#${back}">← ${back === 'feed' ? 'Back to the feed' : 'All stories'}</a>
+    <a class="back" id="back" href="browse/">← All stories</a>
     <button class="stage tile" type="button" style="--tile:${a.tile}" aria-label="${a.hint}" aria-pressed="false">${a.svg}<span class="say">${a.hint}</span></button>
     <h1>${s.title}</h1>
     <p class="dek">${s.dek}</p>
     <p class="meta">${s.cat} · ${s.min} min read</p>
     <div class="text">${prose(s)}</div>
     ${notes(s)}
+    <div class="tip"><button class="btn ghost share" type="button" data-id="${s.id}">Share this story</button></div>
   </article>
   <section class="more"><h2>Up next</h2><div class="grid">${next.map(card).join('')}</div></section>`;
 }
@@ -210,23 +288,19 @@ function open(b) {
 
 /* ---------- routing ---------- */
 const wide = matchMedia('(min-width: 900px)');
-const home = id => id === 'feed' || (!id && !wide.matches) ? 'feed' : 'browse';
 
 function route() {
   close(); closeSheet();
-  const id = location.hash.slice(1), back = prev;
-  prev = id;
-  cur = S.findIndex(s => s.id === id);
-  const v = cur >= 0 ? 'story' : home(id);
+  cur = S.findIndex(s => s.id === page);
+  const v = page ? 'story' : forced || (wide.matches ? 'browse' : 'feed');
   document.body.classList.toggle('feeding', v === 'feed');
   feed.hidden = v !== 'feed';
   document.querySelectorAll('.top nav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.r === v));
   if (v === 'feed') { app.innerHTML = ''; if (!feed.firstChild) startFeed(); }
-  else { v === 'story' ? story(S[cur], home(back)) : browse(); scrollTo(0, 0); }
-  document.title = cur >= 0 ? `${S[cur].title} · Footnote` : 'Footnote';
+  else v === 'story' ? story(S[cur]) : browse();
   progress();
 }
-wide.addEventListener('change', () => { if (!location.hash.slice(1)) route(); });
+if (!page && !forced) wide.addEventListener('change', route);
 
 function progress() {
   const h = root.scrollHeight - innerHeight;
@@ -236,15 +310,19 @@ function progress() {
 function setTheme(t) {
   root.dataset.theme = t;
   themeBtn.setAttribute('aria-pressed', t === 'dark');
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', t === 'dark' ? '#17161b' : '#fbf8f3');
   try { localStorage.setItem('theme', t); } catch {}
 }
 
 app.addEventListener('click', e => {
-  const fn = e.target.closest('.fn'), stage = e.target.closest('.stage'), chip = e.target.closest('.chips button');
+  const t = e.target, fn = t.closest('.fn'), stage = t.closest('.stage'), chip = t.closest('.chips button');
   if (fn) { e.stopPropagation(); fn.getAttribute('aria-expanded') === 'true' ? close() : open(fn); }
   if (stage) { const on = stage.classList.toggle('play'); stage.setAttribute('aria-pressed', on); }
   if (chip) { cat = chip.textContent; filter(); }
-  if (e.target.closest('#shuffle')) location.hash = S[Math.random() * S.length | 0].id;
+  if (t.closest('#shuffle')) location.href = url(S[Math.random() * S.length | 0].id);
+  if (t.closest('.add')) install();
+  if (t.closest('.share')) share(t.closest('.share').dataset.id);
+  if (t.closest('#back') && document.referrer.startsWith(location.origin) && history.length > 1) { e.preventDefault(); history.back(); }
 });
 document.addEventListener('click', e => { if (!pop.contains(e.target)) close(); });
 themeBtn.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
@@ -256,15 +334,18 @@ addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
   if (!feed.hidden) {
     const d = { ArrowDown: 1, j: 1, PageDown: 1, ' ': 1, ArrowUp: -1, k: -1, PageUp: -1 }[e.key];
-    if (d) { e.preventDefault(); feed.scrollBy({ top: d * feed.clientHeight, behavior: still ? 'auto' : 'smooth' }); }
-    if (e.key === 'l') { const s = [...feed.querySelectorAll('.slide[data-id]')].find(x => Math.abs(x.offsetTop - feed.scrollTop) < 10); if (s) like(s.dataset.id); }
+    if (d) { e.preventDefault(); feed.scrollBy({ top: d * feed.clientHeight, behavior: still ? 'auto' : 'smooth' }); return; }
+    const on = feed.querySelector('.slide.on');
+    if (e.key === 'l' && on?.dataset.id) like(on.dataset.id);
+    if (/^[123]$/.test(e.key)) { const o = on?.querySelectorAll('.opt')[e.key - 1]; if (o) answer(o); }
     return;
   }
   if (cur < 0) return;
   const t = S[cur + (e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : NaN)];
-  if (t) location.hash = t.id;
+  if (t) location.href = url(t.id);
 });
-addEventListener('hashchange', route);
 setTheme(root.dataset.theme);
+score();
 route();
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js');
 }
