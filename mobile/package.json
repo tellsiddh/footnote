@@ -1,0 +1,12 @@
+{
+  "name": "footnote-ios",
+  "private": true,
+  "scripts": {
+    "build": "node copy-site.js"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.0",
+    "@capacitor/core": "^9.1.0",
+    "@capacitor/ios": "^9.1.0"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "appId": "com.footnote.client",
+  "appName": "Footnote",
+  "webDir": "www",
+  "backgroundColor": "#fbf8f3",
+  "ios": { "contentInset": "never" }
+}

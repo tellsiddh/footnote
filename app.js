@@ -13,9 +13,10 @@ const I = {
 };
 const page = document.body.dataset.story, forced = document.body.dataset.view;
 const url = id => `s/${id}/`;
-const abs = id => new URL(url(id), document.baseURI).href;
+const native = !!window.Capacitor?.isNativePlatform?.();
+const abs = id => new URL(url(id), native ? 'https://footnote.tellsiddh.com/' : document.baseURI).href;
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const standalone = native || matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 let cur = -1, lastRound, installer;
 let cat = (() => { try { return sessionStorage.getItem('cat') || 'All'; } catch { return 'All'; } })();
@@ -347,5 +348,5 @@ addEventListener('keydown', e => {
 setTheme(root.dataset.theme);
 score();
 route();
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js');
+if (!native && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js');
 }

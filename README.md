@@ -20,6 +20,15 @@ python3 -m http.server 8000   # then open http://localhost:8000
 Serve over `localhost` rather than opening `index.html` as a file. The page addresses and offline mode only work when served.
 If a change doesn't show up, the offline cache is serving old files: rerun the build or hard-refresh (Cmd+Shift+R).
 
+## iOS app
+
+`mobile/` is a Capacitor shell that bundles a copy of the built site, so the app works offline. The web build doesn't depend on it.
+
+```sh
+cd mobile && npm ci && npm run build && npx cap sync ios && npx cap open ios   # run in Xcode
+./testflight.sh                                                               # from the repo root; needs ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_DIR in .env
+```
+
 ## What's in the repo
 
 | You edit | What it is |
