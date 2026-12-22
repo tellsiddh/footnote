@@ -16,12 +16,21 @@
 <div id="bar" aria-hidden="true"></div>
 <header class="top">
   <a class="logo" href="#">footnote<span class="blip" aria-hidden="true"></span></a>
-  <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="5"/><g class="rays"><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></g><circle class="moon" cx="17" cy="8" r="5"/></svg>
-  </button>
+  <nav aria-label="Main">
+    <span class="seen" title="Cards you've seen"><b id="seen">0</b> read</span>
+    <a href="#feed" data-r="feed">Feed</a>
+    <a href="#browse" data-r="browse">Browse</a>
+    <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="5"/><g class="rays"><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></g><circle class="moon" cx="17" cy="8" r="5"/></svg>
+    </button>
+  </nav>
 </header>
+<div id="feed" aria-label="Footnote feed" hidden></div>
 <main id="app"></main>
+<div id="scrim" hidden></div>
+<aside id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t" hidden></aside>
 <div id="pop" role="note" hidden></div>
+<div id="toast" role="status" hidden></div>
 <footer class="foot">
   <p>footnote · the detail you almost skipped turns out to have the best story.</p>
 </footer>
