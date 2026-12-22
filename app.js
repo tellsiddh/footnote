@@ -40,6 +40,7 @@ function round() {
 
 const watch = new IntersectionObserver(es => es.forEach(e => {
   const art = e.target.querySelector('.art');
+  e.target.classList.toggle('on', e.isIntersecting);
   if (e.isIntersecting) {
     if (!e.target.dataset.seen) { e.target.dataset.seen = 1; seenEl.textContent = ++seen; save('seen', seen); }
     if (art && !still) art.t = setTimeout(() => art.classList.add('play'), 400);
