@@ -1,6 +1,6 @@
 // build.js rewrites the next two lines
-const VERSION = '6032254d3a';
-const PRECACHE = ["./","style.css","app.js","stories.js","art.js","manifest.webmanifest","icons/icon.svg","icons/icon-192.png","icons/icon-512.png","feed/","browse/","s/command-key/","s/round-windows/","s/pen-cap/","s/watch-pocket/","s/tittle/","s/save-icon/","s/golf-dimples/","s/window-hole/","s/at-sign/","s/ykk-zipper/","s/bubble-wrap/","s/power-symbol/","s/ok-word/","s/velcro/","s/post-it/","s/corn-flakes/","s/hollywood-sign/","s/slinky/"];
+const VERSION = '5838924e7a';
+const PRECACHE = ["./","style.css","app.js","stories.js","art.js","manifest.webmanifest","icons/icon.svg","icons/icon-192.png","icons/icon-512.png","feed/","browse/","s/command-key/","s/round-windows/","s/pen-cap/","s/watch-pocket/","s/tittle/","s/save-icon/","s/golf-dimples/","s/window-hole/","s/at-sign/","s/ykk-zipper/","s/bubble-wrap/","s/power-symbol/","s/ok-word/","s/velcro/","s/post-it/","s/corn-flakes/","s/hollywood-sign/","s/slinky/","s/barcode/","s/super-soaker/","s/computer-bug/","s/microwave/","s/popsicle/","s/chocolate-chip-cookie/"];
 
 const CACHE = 'footnote-' + VERSION;
 const FONTS = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;

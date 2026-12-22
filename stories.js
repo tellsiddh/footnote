@@ -366,5 +366,126 @@ window.STORIES = [
       'Betty James later ran the company herself and kept it going for decades.',
       'The next year it was shown at the American Toy Fair, and it went on to become a classic.'
     ]
+  },
+  {
+    id: "barcode",
+    cat: "Inventions",
+    min: 2,
+    q: "What inspired the barcode?",
+    a: "Morse code drawn in the sand",
+    w: ["The keys on a piano", "The marks on a ruler"],
+    src: [{ t: "Barcode, Wikipedia", u: "https://en.wikipedia.org/wiki/Barcode" }, { t: "Norman Joseph Woodland, Wikipedia", u: "https://en.wikipedia.org/wiki/Norman_Joseph_Woodland" }],
+    title: "The barcode was first drawn in sand",
+    dek: "An engineer sitting on a beach stretched Morse code into lines with his fingers.",
+    body: [
+      "In the late 1940s Norman Joseph Woodland and Bernard Silver were looking for a way for shops to read product details automatically at the checkout.",
+      "Woodland knew Morse code. Sitting on a beach, he drew its dots and dashes in the sand, then dragged them downwards with his fingers. “I just extended the dots and dashes downwards and made narrow lines and wide lines out of them,” he said later.{1}",
+      "They patented the idea in 1952, but the technology of the day couldn’t read it reliably. It took lasers, computers and an industry standard, the Universal Product Code, before barcodes reached shops.",
+      "On June 26, 1974, at Marsh’s Supermarket in Troy, Ohio, a 10-pack of Wrigley’s Juicy Fruit gum became the first product sold by scanning a UPC barcode.{2}"
+    ],
+    notes: [
+      "Woodland’s first design was round, like a bullseye, so it could be read from any direction.",
+      "The test system went into Marsh’s because the store was near the factory building the scanners."
+    ]
+  },
+  {
+    id: "super-soaker",
+    cat: "Inventions",
+    min: 2,
+    q: "How did the Super Soaker begin?",
+    a: "A cooling experiment sprayed water across a bathroom",
+    w: ["A firefighter’s training hose", "A garden sprinkler that broke"],
+    src: [{ t: "Super Soaker, Wikipedia", u: "https://en.wikipedia.org/wiki/Super_Soaker" }, { t: "Lonnie Johnson, Wikipedia", u: "https://en.wikipedia.org/wiki/Lonnie_Johnson_(inventor)" }],
+    title: "The Super Soaker started in a NASA engineer’s bathroom",
+    dek: "Testing a new kind of cooling system, Lonnie Johnson fired a jet of water across the room and saw a toy.",
+    body: [
+      "In 1985 Lonnie Johnson, an engineer who had worked for the US Air Force and NASA’s Jet Propulsion Laboratory, was experimenting at home with a new kind of refrigeration system. One test shot a powerful stream of water across his bathroom.",
+      "He saw a toy in it. A few months later he built a prototype in his basement from Plexiglas, PVC pipe and a two-litre soda bottle.{1}",
+      "Finding a partner took years. In 1989 he pitched it to the toy company Larami, and the first version reached shops in 1990 as the Power Drencher. Renamed the Super Soaker in 1991, it took over summer.{2}"
+    ],
+    notes: [
+      "He wanted to make it himself at first, but the costs were too high.",
+      "The Super Soaker brand has since brought in more than a billion dollars in sales."
+    ]
+  },
+  {
+    id: "computer-bug",
+    cat: "Language",
+    min: 2,
+    q: "What was found in the computer in 1947?",
+    a: "A moth stuck in a relay",
+    w: ["A cockroach in the keyboard", "A mouse chewing a cable"],
+    src: [{ t: "Software bug, Wikipedia", u: "https://en.wikipedia.org/wiki/Software_bug" }, { t: "Grace Hopper, Wikipedia", u: "https://en.wikipedia.org/wiki/Grace_Hopper" }],
+    title: "The first computer bug was a real moth",
+    dek: "In 1947 engineers found a moth in a relay and taped it into the logbook. The joke was that the word already existed.",
+    body: [
+      "Engineers had called glitches “bugs” for a long time. Thomas Edison used the word in a letter in 1878 for the little faults that show up in any new invention.{1}",
+      "Around 1947, operators running the Harvard Mark II computer traced an error to a moth trapped in one of its relays. They took it out and taped it into the logbook with a note: “First actual case of bug being found.”",
+      "The computer pioneer Grace Hopper, who worked on the machine, loved telling the story, and it helped the word stick to computers for good.{2}"
+    ],
+    notes: [
+      "That’s why the logbook says “actual”: everyone already knew the slang, and here was a literal one.",
+      "Hopper didn’t find the moth herself. The operators running the machine did."
+    ]
+  },
+  {
+    id: "microwave",
+    cat: "Inventions",
+    min: 2,
+    q: "What gave away the microwave’s heating effect?",
+    a: "A candy bar melted in someone’s pocket",
+    w: ["A radar dish set a bird’s nest smoking", "A cup of coffee boiled on a desk"],
+    src: [{ t: "Microwave oven, Wikipedia", u: "https://en.wikipedia.org/wiki/Microwave_oven" }, { t: "Percy Spencer, Wikipedia", u: "https://en.wikipedia.org/wiki/Percy_Spencer" }],
+    title: "A melted candy bar led to the microwave oven",
+    dek: "A radar engineer stood next to a working magnetron and noticed the snack in his pocket had gone soft.",
+    body: [
+      "Around the end of the Second World War, Percy Spencer worked at Raytheon on magnetrons, the tubes that produce microwaves for radar.",
+      "In 1945, standing near one that was switched on, he noticed the candy bar in his pocket had started to melt.{1} So he tried it on purpose. The first food he deliberately cooked was popcorn. The second was an egg, which exploded in the face of one of the experimenters.",
+      "Raytheon sold the first commercial microwave oven, the Radarange, in 1947.{2}"
+    ],
+    notes: [
+      "Others noticed the heating effect too, but Spencer turned it into an oven and patented it.",
+      "It was built on British radar technology developed before and during the war."
+    ]
+  },
+  {
+    id: "popsicle",
+    cat: "Food",
+    min: 2,
+    q: "Who invented the Popsicle?",
+    a: "An 11-year-old boy",
+    w: ["An ice cream truck driver", "A dentist"],
+    src: [{ t: "Popsicle (brand), Wikipedia", u: "https://en.wikipedia.org/wiki/Popsicle_(brand)" }],
+    title: "The Popsicle was invented by an 11-year-old",
+    dek: "A boy left a cup of flavoured water on the porch overnight with the stirring stick still in it.",
+    body: [
+      "In 1905, in Oakland, California, 11-year-old Frank Epperson mixed a powdered soft-drink flavouring with water and left it on the back porch, with the stirring stick still in the cup.",
+      "That night the temperature dropped below freezing. In the morning he found a frozen drink on a stick.",
+      "Years later he served them at a firemen’s ball in 1922, and the next year started selling them at an amusement park in Alameda.{1} He patented his “Epsicle” and later renamed it Popsicle, reportedly because his children insisted.{2}"
+    ],
+    notes: [
+      "The park was Neptune Beach, a seaside amusement park across the bay from San Francisco.",
+      "The story goes that his kids called it “Pop’s ’sicle.”"
+    ]
+  },
+  {
+    id: "chocolate-chip-cookie",
+    cat: "Food",
+    min: 2,
+    q: "How did Ruth Wakefield say she made the first chocolate chip cookies?",
+    a: "On purpose, to serve with ice cream",
+    w: ["She ran out of nuts", "A mixer shook chocolate into the dough"],
+    src: [{ t: "Chocolate chip cookie, Wikipedia", u: "https://en.wikipedia.org/wiki/Chocolate_chip_cookie" }, { t: "Ruth Graves Wakefield, Wikipedia", u: "https://en.wikipedia.org/wiki/Ruth_Graves_Wakefield" }],
+    title: "The chocolate chip cookie probably wasn’t an accident",
+    dek: "The famous story says Ruth Wakefield ran out of nuts. She told it differently.",
+    body: [
+      "In the 1930s Ruth Wakefield and her husband Kenneth ran the Toll House Inn, a well-known restaurant in Whitman, Massachusetts. Her chocolate chip cookies were first printed in her 1938 cookbook as Toll House Chocolate Crunch Cookies.{1}",
+      "The popular story is that she ran out of nuts, chopped up a chocolate bar instead and expected it to melt. Another version blames a vibrating mixer that knocked chocolate into the dough.",
+      "Wakefield, who trained in home economics and ran a famously organised kitchen, described something deliberate: she wanted something new to serve with ice cream, so she broke up a Nestlé semi-sweet bar into a brown sugar dough.{2} Most food writers today side with her."
+    ],
+    notes: [
+      "Sources disagree on the exact year she first made them, and earlier recipes with chocolate pieces exist.",
+      "She said she broke the bar up with an ice pick."
+    ]
   }
 ];
