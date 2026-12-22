@@ -180,5 +180,80 @@ window.ART = {
         <path d="M219.5 122.1A34 34 0 1 1 180.5 122.1M200 106V148" fill="none" stroke="#1d1b18" stroke-width="12" stroke-linecap="round"/>
       </g>
     </svg>`
+  },
+  'ok-word': {
+    tile: '#ffd1dc',
+    hint: 'Say OK',
+    svg: `<svg viewBox="0 0 400 300" role="img" aria-label="A speech bubble that says OK">
+      <g class="wobble">
+        <path d="M130 56h140a40 40 0 0 1 40 40v70a40 40 0 0 1-40 40h-90l-42 36 8-36h-16a40 40 0 0 1-40-40V96a40 40 0 0 1 40-40z" fill="#fff" stroke="#1d1b18" stroke-width="5" stroke-linejoin="round"/>
+        <text x="200" y="168" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="96" fill="#1d1b18">OK</text>
+      </g>
+      <g stroke="#ff5a3c" stroke-width="5" stroke-linecap="round"><path d="M322 64l18-14M330 100h22M70 70l-16-12"/></g>
+    </svg>`
+  },
+  'velcro': {
+    tile: '#ffeaa0',
+    hint: 'Drop the burr',
+    svg: `<svg viewBox="0 0 400 300" role="img" aria-label="A spiky burr dropping onto a strip of looped fabric">
+      <rect x="60" y="200" width="280" height="56" rx="12" fill="#5b7fd6" stroke="#1d1b18" stroke-width="5"/>
+      <path d="${Array.from({ length: 15 }, (_, i) => `M${76 + i * 18} 202q6-16 12 0`).join('')}" fill="none" stroke="#ffd36b" stroke-width="3.5" stroke-linecap="round"/>
+      <g class="burr">
+        <g stroke="#1d1b18" stroke-width="4" stroke-linecap="round" fill="none">${Array.from({ length: 14 }, (_, i) => { const a = i / 14 * Math.PI * 2, c = Math.cos(a), s = Math.sin(a); return `<path d="M${200 + c * 38} ${100 + s * 38}L${200 + c * 56} ${100 + s * 56}q${-s * 6} ${c * 6} ${-c * 6} ${-s * 6}"/>`; }).join('')}</g>
+        <circle cx="200" cy="100" r="40" fill="#8cc56a" stroke="#1d1b18" stroke-width="5"/>
+        <circle cx="186" cy="88" r="9" fill="#b6e09a"/>
+      </g>
+    </svg>`
+  },
+  'post-it': {
+    tile: '#cfe3ff',
+    hint: 'Peel one off',
+    svg: `<svg viewBox="0 0 400 300" role="img" aria-label="A stack of yellow sticky notes with the top one peeling up">
+      <ellipse cx="204" cy="252" rx="96" ry="9" fill="#1d1b18" opacity=".12"/>
+      <rect x="132" y="92" width="140" height="140" rx="4" fill="#f5cf3c" stroke="#1d1b18" stroke-width="5" transform="rotate(6 202 162)"/>
+      <rect x="130" y="86" width="140" height="140" rx="4" fill="#ffe066" stroke="#1d1b18" stroke-width="5" transform="rotate(-3 200 156)"/>
+      <g class="peel">
+        <rect x="128" y="80" width="140" height="140" rx="4" fill="#fff07a" stroke="#1d1b18" stroke-width="5"/>
+        <rect x="128" y="80" width="140" height="24" rx="4" fill="#ffe066"/>
+        <path d="M150 136h96M150 160h96M150 184h60" stroke="#c9a52a" stroke-width="5" stroke-linecap="round"/>
+      </g>
+    </svg>`
+  },
+  'corn-flakes': {
+    tile: '#ffd8c2',
+    hint: 'Shake the bowl',
+    svg: `<svg viewBox="0 0 400 300" role="img" aria-label="A bowl of corn flakes with flakes jumping out">
+      <ellipse cx="200" cy="262" rx="110" ry="10" fill="#1d1b18" opacity=".12"/>
+      <g class="flakes" fill="#f2b544" stroke="#1d1b18" stroke-width="3.5" stroke-linejoin="round">
+        <path d="M150 140l22-16 20 8-6 18-26 4z"/><path d="M196 126l24-8 14 14-14 14-20-6z"/><path d="M238 142l20-12 18 10-8 16-22-2z"/><path d="M176 112l14-12 16 4-2 14-18 2z"/>
+      </g>
+      <path d="M90 156A110 100 0 0 0 310 156Z" fill="#fff" stroke="#1d1b18" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M110 190q90 40 180 0" fill="none" stroke="#9bb8ff" stroke-width="6" stroke-linecap="round"/>
+      <rect x="300" y="96" width="14" height="96" rx="7" transform="rotate(30 307 144)" fill="#c9ced6" stroke="#1d1b18" stroke-width="4"/>
+    </svg>`
+  },
+  'hollywood-sign': {
+    tile: '#e3d7ff',
+    hint: 'Drop the LAND',
+    svg: `<svg viewBox="0 0 400 300" role="img" aria-label="A hillside sign reading HOLLYWOODLAND whose last four letters fall away">
+      <circle cx="330" cy="70" r="26" fill="#ffd36b"/>
+      <path d="M0 300V170q100-70 220-40t180 50v120z" fill="#b5c98a" stroke="#1d1b18" stroke-width="5"/>
+      <path d="M0 300v-70q120-40 230-10t170 30v50z" fill="#93b06a"/>
+      <g font-family="DM Sans, system-ui, sans-serif" font-weight="700" font-size="36" fill="#fff" stroke="#1d1b18" stroke-width="4.5" paint-order="stroke" text-anchor="middle">
+        <text x="34" y="204" textLength="236" lengthAdjust="spacing" text-anchor="start">HOLLYWOOD</text>
+        <g class="land"><text x="282" y="214" textLength="96" lengthAdjust="spacing" text-anchor="start">LAND</text></g>
+      </g>
+    </svg>`
+  },
+  'slinky': {
+    tile: '#cdeedd',
+    hint: 'Send it down the stairs',
+    svg: `<svg viewBox="0 0 400 300" role="img" aria-label="A Slinky flipping down a step">
+      <path d="M30 140h160v60h180v70H30z" fill="#f4efe6" stroke="#1d1b18" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M30 140h160M190 200h180" stroke="#d8cfbf" stroke-width="6"/>
+      <g class="slink" fill="none" stroke="#1d1b18" stroke-width="4">
+        ${Array.from({ length: 8 }, (_, i) => `<ellipse cx="110" cy="${132 - i * 7}" rx="34" ry="9" fill="#c9ced6"/>`).join('')}
+      </g>
+    </svg>`
   }
 };

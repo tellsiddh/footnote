@@ -198,5 +198,101 @@ window.STORIES = [
       'The symbols are in the IEC 60417 standard. Unicode added them as characters in 2016, after a public campaign.',
       'A line fully inside a closed circle is a different symbol again: a single button that toggles power on and off.'
     ]
+  },
+  {
+    id: 'ok-word',
+    cat: 'Language',
+    min: 2,
+    title: 'OK started as a joke',
+    dek: 'In 1839 a Boston newspaper misspelled “all correct” on purpose. A presidential campaign did the rest.',
+    body: [
+      'In the late 1830s, young newspaper writers in Boston had a fad for abbreviating deliberately misspelled phrases. “O.W.” stood for “oll wright.” “K.Y.” was “know yuse.” And “O.K.” was “oll korrect.”{1}',
+      'Most of those jokes vanished. O.K. got lucky. In 1840 President Martin Van Buren ran for re-election, and his supporters leaned on his nickname, Old Kinderhook, after his home town in New York. They formed O.K. Clubs, and the letters spread across the country.',
+      'Van Buren lost, but the word won. OK is now used in languages all over the world, often by people who speak no other English at all.{2}'
+    ],
+    notes: [
+      'The first known appearance was in the Boston Morning Post on March 23, 1839. The linguist Allen Walker Read traced it there in the 1960s.',
+      'Before Read’s research, people credited OK to everything from the Choctaw word okeh to a biscuit brand. None of those theories hold up.'
+    ]
+  },
+  {
+    id: 'velcro',
+    cat: 'Inventions',
+    min: 2,
+    title: 'Velcro was copied from a burr',
+    dek: 'A Swiss engineer came home from a walk covered in seeds and wondered why they stuck so well.',
+    body: [
+      'In 1941 the Swiss engineer George de Mestral went hiking with his dog and came back with both of them covered in burdock burrs. Instead of just picking them off, he looked at one under a microscope.',
+      'Each burr was covered in tiny hooks that caught on anything with a loop: fur, wool, the fabric of his trousers. He spent years trying to copy that in cloth, with one strip of stiff hooks and one strip of soft loops.{1}',
+      'He patented the idea in the 1950s and named it Velcro, from the French velours, velvet, and crochet, hook. NASA later helped make it famous by using it to stop things floating away inside spacecraft.{2}'
+    ],
+    notes: [
+      'Cotton wore out quickly. Nylon turned out to be the answer, because its hooks held their shape after many uses.',
+      'Velcro is a brand name. The company asks people to call the generic stuff “hook and loop”, and once released a music video to make the point.'
+    ]
+  },
+  {
+    id: 'post-it',
+    cat: 'Inventions',
+    min: 2,
+    title: 'Post-it Notes came from a glue that failed',
+    dek: 'A weak adhesive sat around for years until a choir singer needed a bookmark that stayed put.',
+    body: [
+      'In 1968 Spencer Silver, a chemist at 3M, was trying to make a very strong adhesive. He made the opposite: a glue that stuck lightly, peeled off cleanly and could stick again.',
+      'Nobody knew what to do with it, and Silver spent years showing it around the company.{1} Then his colleague Art Fry, who sang in his church choir, got fed up with paper bookmarks falling out of his hymn book. A strip of Silver’s glue fixed it.',
+      'After plenty of testing and a few false starts, 3M launched Post-it Notes across the United States in 1980.{2}'
+    ],
+    notes: [
+      'Inside 3M he became known as “Mr. Persistent.”',
+      'They’re yellow by accident: the lab next door happened to have yellow scrap paper, and the colour stuck.'
+    ]
+  },
+  {
+    id: 'corn-flakes',
+    cat: 'Food',
+    min: 2,
+    title: 'Corn flakes were a kitchen accident',
+    dek: 'Two brothers left cooked wheat out too long, rolled it anyway, and invented a breakfast.',
+    body: [
+      'In the 1890s John Harvey Kellogg ran a health sanitarium in Battle Creek, Michigan. He and his younger brother, Will Keith Kellogg, experimented with plain, easy-to-digest food for the patients.',
+      'In 1894 a batch of boiled wheat was left sitting out. When the stale dough went through the rollers it didn’t come out as a sheet. It broke into thin flakes, which they toasted, and the patients loved them.{1}',
+      'Corn came later and worked even better. The brothers fell out, partly over whether to add sugar, and in 1906 Will started his own company to sell the flakes. It became Kellogg’s.{2}'
+    ],
+    notes: [
+      'That’s the story as it’s usually told. Exactly who did what was argued over for years, including in court.',
+      'It was first called the Battle Creek Toasted Corn Flake Company.'
+    ]
+  },
+  {
+    id: 'hollywood-sign',
+    cat: 'Places',
+    min: 2,
+    title: 'The Hollywood sign used to say Hollywoodland',
+    dek: 'It went up as a temporary billboard for a housing development. Four letters came down and the rest stayed.',
+    body: [
+      'In 1923 a housing development called Hollywoodland was built in the hills above Los Angeles. To advertise it, the developers put up giant white letters on the slope of Mount Lee, lit with thousands of light bulbs.{1}',
+      'The sign was only meant to stand for about a year and a half. Instead it stayed, slowly falling apart, while Hollywood became the centre of the film business.',
+      'In 1949 the local chamber of commerce agreed to repair it on one condition: the last four letters had to go. LAND came down, and the sign has said HOLLYWOOD ever since.{2}'
+    ],
+    notes: [
+      'Each letter was about 50 feet tall, and the bulbs flashed HOLLY, then WOOD, then LAND.',
+      'The letters you see today are replacements, put up in 1978 after the originals had decayed. Donors each paid for one letter.'
+    ]
+  },
+  {
+    id: 'slinky',
+    cat: 'Inventions',
+    min: 2,
+    title: 'The Slinky fell off a shelf first',
+    dek: 'A naval engineer knocked over a spring and watched it walk. His wife found its name in the dictionary.',
+    body: [
+      'In 1943 Richard James, a naval engineer in Philadelphia, was working on springs to steady delicate equipment on ships. One fell off a shelf and, instead of just landing, it flipped end over end across the floor.',
+      'He spent the next couple of years finding the right steel and the right coil to make it walk reliably. His wife, Betty, searched the dictionary for a name and chose slinky, meaning sleek and graceful.{1}',
+      'In late 1945 they showed it off at Gimbels department store in Philadelphia. All 400 sold in about 90 minutes.{2}'
+    ],
+    notes: [
+      'Betty James later ran the company herself and kept it going for decades.',
+      'The Slinky is now the official state toy of Pennsylvania.'
+    ]
   }
 ];
