@@ -81,6 +81,22 @@ svg{display:block;max-width:100%}
 .card:hover .shutter,.play .shutter{transform:translateX(-44px)}
 .card:hover .dot,.play .dot{animation:bounce .9s ease infinite}
 @keyframes bounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-34px)}70%{transform:translateY(4px) scale(1.15,.85)}}
+.trail,.air,.glow{opacity:0;transition:opacity .3s}
+.ball,.snail,.slider,.knob,.bub{transform-box:fill-box;transform-origin:center}
+.snail{transition:transform 1.4s ease-in-out}
+.slider{transition:transform .8s cubic-bezier(.5,0,.3,1)}
+.knob{transition:transform .2s}
+.bub{transition:transform .2s var(--d),opacity .2s var(--d)}
+.card:hover .ball,.play .ball{animation:fly 1.1s ease-in-out forwards}
+@keyframes fly{50%{transform:translate(64px,-120px) scale(.8) rotate(200deg)}100%{transform:translate(130px,30px) scale(.5) rotate(400deg)}}
+.card:hover .trail,.play .trail{opacity:.5}
+.card:hover .air,.play .air{opacity:1;animation:rise 1.2s ease-in infinite}
+@keyframes rise{from{transform:translateY(14px);opacity:0}30%{opacity:1}to{transform:translateY(-40px);opacity:0}}
+.card:hover .snail,.play .snail{transform:translateX(36px)}
+.card:hover .slider,.play .slider{transform:translateY(128px)}
+.card:hover .glow,.play .glow{opacity:1}
+.card:hover .knob,.play .knob{transform:scale(.94)}
+.card:hover .bub,.play .bub{transform:scale(.5);opacity:.35}
 
 /* story */
 .story{max-width:720px;margin:0 auto;padding:20px 0 40px}

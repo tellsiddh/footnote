@@ -100,5 +100,85 @@ window.ART = {
       <rect x="134" y="142" width="132" height="104" rx="8" fill="#fff" stroke="#1d1b18" stroke-width="5"/>
       <path d="M152 172h96M152 194h96M152 216h60" stroke="#9bb8ff" stroke-width="5" stroke-linecap="round"/>
     </svg>`
+  },
+  'golf-dimples': {
+    tile: '#cdeedd',
+    hint: 'Take the shot',
+    svg: `<svg viewBox="0 0 400 300" role="img" aria-label="A dimpled golf ball on a tee that flies toward a flag">
+      <path d="M0 246q200-34 400 0v60H0z" fill="#8fd3a8" stroke="#1d1b18" stroke-width="5"/>
+      <path d="M330 222V96" stroke="#1d1b18" stroke-width="5" stroke-linecap="round"/>
+      <path d="M332 98l44 16-44 16z" fill="#ff5a3c" stroke="#1d1b18" stroke-width="4" stroke-linejoin="round"/>
+      <ellipse cx="330" cy="226" rx="14" ry="4" fill="#1d1b18"/>
+      <path class="trail" d="M200 190q60-130 128 20" fill="none" stroke="#1d1b18" stroke-width="4" stroke-dasharray="4 10" stroke-linecap="round"/>
+      <path d="M188 222h24l-8 6v20h-8v-20z" fill="#ff5a3c" stroke="#1d1b18" stroke-width="4" stroke-linejoin="round"/>
+      <g class="ball">
+        <circle cx="200" cy="196" r="26" fill="#fff" stroke="#1d1b18" stroke-width="5"/>
+        <g fill="#e2ddd4">${[[190,186],[204,182],[214,192],[192,200],[206,198],[198,210],[212,206],[186,212]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.2"/>`).join('')}</g>
+      </g>
+    </svg>`
+  },
+  'window-hole': {
+    tile: '#cfe3ff',
+    hint: 'Let the air through',
+    svg: `<svg viewBox="0 0 400 300" role="img" aria-label="A three-pane airplane window with a tiny hole letting air through">
+      <rect x="118" y="30" width="164" height="240" rx="78" fill="#d8d2c8" stroke="#1d1b18" stroke-width="5"/>
+      <rect x="136" y="48" width="128" height="204" rx="62" fill="#8ec5ff" stroke="#1d1b18" stroke-width="4"/>
+      <rect x="146" y="58" width="108" height="184" rx="54" fill="#fff" fill-opacity=".35" stroke="#1d1b18" stroke-width="3"/>
+      <rect x="156" y="68" width="88" height="164" rx="44" fill="#fff" fill-opacity=".25" stroke="#1d1b18" stroke-width="3" stroke-dasharray="6 6"/>
+      <circle cx="200" cy="212" r="5" fill="#1d1b18"/>
+      <g class="air" fill="#fff" stroke="#1d1b18" stroke-width="2.5"><circle cx="200" cy="200" r="4"/><circle cx="196" cy="186" r="3"/><circle cx="204" cy="172" r="3.5"/></g>
+      <path d="M210 216q40 20 76 10" fill="none" stroke="#1d1b18" stroke-width="3" stroke-linecap="round"/>
+      <text x="292" y="232" font-family="DM Sans, system-ui, sans-serif" font-size="17" font-weight="700" fill="#1d1b18">tiny hole</text>
+    </svg>`
+  },
+  'at-sign': {
+    tile: '#ffeaa0',
+    hint: 'Nudge the snail',
+    svg: `<svg viewBox="0 0 400 300" role="img" aria-label="A snail whose shell is an at sign">
+      <ellipse cx="200" cy="258" rx="130" ry="8" fill="#1d1b18" opacity=".12"/>
+      <g class="snail">
+        <path d="M96 160q4-24 22-24t22 24v58h-44z" fill="#ffd36b" stroke="#1d1b18" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="80" y="212" width="236" height="36" rx="18" fill="#ffd36b" stroke="#1d1b18" stroke-width="5"/>
+        <path d="M108 140l-12-36M128 140l10-36" stroke="#1d1b18" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="95" cy="100" r="7" fill="#1d1b18"/><circle cx="139" cy="100" r="7" fill="#1d1b18"/>
+        <path d="M108 176q10 8 20 0" fill="none" stroke="#1d1b18" stroke-width="4" stroke-linecap="round"/>
+        <text x="236" y="224" text-anchor="middle" font-family="DM Sans, system-ui, sans-serif" font-size="200" font-weight="700" fill="#ff5a3c" stroke="#1d1b18" stroke-width="5" paint-order="stroke">@</text>
+      </g>
+    </svg>`
+  },
+  'ykk-zipper': {
+    tile: '#ffd1dc',
+    hint: 'Pull the zip',
+    svg: `<svg viewBox="0 0 400 300" role="img" aria-label="A zipper with a YKK pull that slides down">
+      <rect x="104" y="20" width="90" height="270" rx="10" fill="#5b7fd6" stroke="#1d1b18" stroke-width="5"/>
+      <rect x="206" y="20" width="90" height="270" rx="10" fill="#5b7fd6" stroke="#1d1b18" stroke-width="5"/>
+      <g fill="#e6c15a" stroke="#1d1b18" stroke-width="2.5">${Array.from({ length: 17 }, (_, i) => `<rect x="182" y="${26 + i * 15}" width="20" height="8" rx="3"/><rect x="198" y="${33 + i * 15}" width="20" height="8" rx="3"/>`).join('')}</g>
+      <g class="slider">
+        <rect x="180" y="40" width="40" height="44" rx="12" fill="#d2d6de" stroke="#1d1b18" stroke-width="5"/>
+        <rect x="186" y="78" width="28" height="70" rx="12" fill="#f1f2f5" stroke="#1d1b18" stroke-width="5"/>
+        <text x="200" y="122" text-anchor="middle" font-family="DM Sans, system-ui, sans-serif" font-size="11" font-weight="700" fill="#1d1b18">YKK</text>
+      </g>
+    </svg>`
+  },
+  'bubble-wrap': {
+    tile: '#e3d7ff',
+    hint: 'Pop them all',
+    svg: `<svg viewBox="0 0 400 300" role="img" aria-label="A sheet of bubble wrap whose bubbles pop">
+      <rect x="66" y="46" width="268" height="208" rx="18" fill="#f4f6ff" stroke="#1d1b18" stroke-width="5"/>
+      ${Array.from({ length: 20 }, (_, i) => { const x = 104 + (i % 5) * 48, y = 84 + Math.floor(i / 5) * 44; return `<g class="bub" style="--d:${(i * 37 % 20) * 40}ms"><circle cx="${x}" cy="${y}" r="18" fill="#fff" stroke="#1d1b18" stroke-width="3.5"/><circle cx="${x - 6}" cy="${y - 6}" r="4" fill="#dfe6ff"/></g>`; }).join('')}
+    </svg>`
+  },
+  'power-symbol': {
+    tile: '#ffd8c2',
+    hint: 'Switch it on',
+    svg: `<svg viewBox="0 0 400 300" role="img" aria-label="A round power button that lights up">
+      <ellipse cx="200" cy="262" rx="96" ry="10" fill="#1d1b18" opacity=".12"/>
+      <circle cx="200" cy="150" r="104" fill="#fff" stroke="#1d1b18" stroke-width="5"/>
+      <circle class="glow" cx="200" cy="150" r="86" fill="none" stroke="#3ddc84" stroke-width="12"/>
+      <g class="knob">
+        <circle cx="200" cy="150" r="72" fill="#ece6dc" stroke="#1d1b18" stroke-width="5"/>
+        <path d="M219.5 122.1A34 34 0 1 1 180.5 122.1M200 106V148" fill="none" stroke="#1d1b18" stroke-width="12" stroke-linecap="round"/>
+      </g>
+    </svg>`
   }
 };
