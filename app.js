@@ -1,5 +1,5 @@
 {
-const S = window.STORIES, A = window.ART;
+const S = window.STORIES, A = window.ART, F = window.FIGS;
 const $ = id => document.getElementById(id);
 const app = $('app'), feed = $('feed'), pop = $('pop'), bar = $('bar'), toast = $('toast');
 const root = document.documentElement, themeBtn = $('theme');
@@ -13,7 +13,23 @@ const I = {
 };
 const page = document.body.dataset.story, forced = document.body.dataset.view;
 const url = id => `s/${id}/`;
+const day = d => new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 const native = !!window.Capacitor?.isNativePlatform?.();
+const bundled = new Set(S.map(s => s.id));
+const fresh = d => {
+  if (!Array.isArray(d?.stories) || !d.stories.length || !d.stories.every(s => s?.id && Array.isArray(s.body) && d.art?.[s.id]?.svg)) return false;
+  S.splice(0, S.length, ...d.stories);
+  Object.assign(A, d.art);
+  Object.assign(F, d.figs);
+  figStyles();
+  return true;
+};
+if (native) fresh(load('stories', null));
+const go = id => {
+  const s = S.find(x => x.id === id);
+  if (native && !bundled.has(id)) openSheet(story(s, true));
+  else location.href = url(id);
+};
 const abs = id => new URL(url(id), native ? 'https://footnote.tellsiddh.com/' : document.baseURI).href;
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const standalone = native || matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -22,6 +38,9 @@ let cur = -1, lastRound, installer;
 let cat = (() => { try { return sessionStorage.getItem('cat') || 'All'; } catch { return 'All'; } })();
 const liked = new Set(load('liked', []));
 const quiz = load('quiz', {});
+const seen = new Set(load('seen', []));
+const read = id => seen.has(id) || id in quiz || liked.has(id);
+let replay = false, ended = false;
 
 function score() {
   const v = Object.values(quiz), el = $('score');
@@ -39,7 +58,8 @@ const device = (async () => {
 })();
 let outbox = load('outbox', null) ?? [
   ...[...liked].map(id => ({ t: 'like', id, on: true })),
-  ...Object.entries(quiz).map(([id, ok]) => ({ t: 'quiz', id, ok }))
+  ...Object.entries(quiz).map(([id, ok]) => ({ t: 'quiz', id, ok })),
+  ...[...seen].map(id => ({ t: 'seen', id }))
 ];
 let syncing = Promise.resolve();
 let likes = {};
@@ -63,8 +83,22 @@ function apply(s) {
   liked.clear(); s.liked.forEach(id => liked.add(id)); save('liked', s.liked);
   for (const k in quiz) delete quiz[k];
   Object.assign(quiz, s.quiz); save('quiz', quiz);
+  if (s.seen) { seen.clear(); s.seen.forEach(id => seen.add(id)); save('seen', s.seen); }
   document.querySelectorAll('.like[data-id]').forEach(b => b.setAttribute('aria-pressed', liked.has(b.dataset.id)));
+  marks();
   score();
+}
+
+function view(id) {
+  if (!id || seen.has(id)) return;
+  seen.add(id); save('seen', [...seen]);
+  sync({ t: 'seen', id });
+  marks();
+}
+
+function marks() {
+  document.querySelectorAll('.card[data-id]').forEach(c => c.classList.toggle('read', read(c.dataset.id)));
+  if ($('grid')) filter();
 }
 
 function sync(op) {
@@ -148,18 +182,23 @@ const kinds = {
     <p class="sub">Full screen, works offline, one tap away.</p>
     <p class="how ios-only">In Safari, tap <b>Share</b> ${I.share} then <b>Add to Home Screen</b>.</p>
     <div class="row"><button class="btn add" type="button">Install</button><button class="skip nope" type="button">Not now</button></div></div>`,
-  loop: () => `<div class="sl loop"><p class="big">That’s every footnote so far.</p><p class="sub">Going round again, shuffled. New stories show up here first.</p></div>`
+  loop: () => `<div class="sl loop"><p class="big">That’s every footnote so far.</p><p class="sub">Going round again, shuffled.</p></div>`,
+  done: () => `<div class="sl get"><p class="big">You’re all caught up.</p><p class="sub">That’s every footnote you haven’t read. New ones show up here first.</p>
+    <div class="row"><a class="btn" href="browse/">See what you’ve read</a><button class="btn ghost again" type="button">Go round again</button></div></div>`
 };
 const slide = (k, s) => `<section class="slide k-${k}" ${s ? `data-id="${s.id}"` : ''}>${kinds[k](s)}</section>`;
 
 function round() {
-  const a = shuffle(S);
-  if (a[0] === lastRound) a.push(a.shift());
+  const pool = replay ? S : S.filter(s => !read(s.id));
+  if (!pool.length) { ended = true; return slide('done'); }
+  const a = shuffle(pool);
+  if (a[0] === lastRound && a.length > 1) a.push(a.shift());
   const first = !lastRound;
   lastRound = a.at(-1);
   const out = a.map(s => slide('hook', s));
-  if (first && !standalone && !load('noinstall', false)) out.splice(4, 0, slide('install'));
-  return out.join('') + slide('loop');
+  if (first && !standalone && !load('noinstall', false)) out.splice(Math.min(4, out.length), 0, slide('install'));
+  if (!replay) ended = true;
+  return out.join('') + slide(replay ? 'loop' : 'done');
 }
 
 const watch = new IntersectionObserver(es => es.forEach(e => {
@@ -168,11 +207,12 @@ const watch = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) {
     if (art && !still) art.t = setTimeout(() => art.classList.add('play'), 400);
     const all = feed.querySelectorAll('.slide');
-    if (e.target === all[all.length - 4]) grow();
+    if ([...all].indexOf(e.target) >= all.length - 4) grow();
   } else if (art) { clearTimeout(art.t); art.classList.remove('play'); }
 }), { root: feed, threshold: .6 });
 
 function grow() {
+  if (ended) return;
   feed.insertAdjacentHTML('beforeend', round());
   feed.querySelectorAll('.slide:not([data-w])').forEach(s => { s.dataset.w = 1; watch.observe(s); });
 }
@@ -188,6 +228,7 @@ function answer(b) {
   if (sl.classList.contains('done') || sl.classList.contains('picked')) return;
   const skip = b.classList.contains('skip'), ok = b.dataset.ok === 'true';
   sl.classList.add('picked');
+  view(id);
   sl.querySelectorAll('.opt').forEach(o => { o.disabled = true; if (o.dataset.ok === 'true') o.classList.add('right'); });
   if (!skip) {
     quiz[id] = ok; save('quiz', quiz); score(); sync({ t: 'quiz', id, ok });
@@ -257,7 +298,8 @@ feed.addEventListener('click', e => {
   const art = t.closest('.art'), opt = t.closest('.opt, .hook .skip'), rd = t.closest('.read');
   if (art) art.classList.toggle('play');
   if (opt) answer(opt);
-  if (rd) openSheet(story(S.find(x => x.id === rd.dataset.id), true), rd.closest('.slide'));
+  if (rd) { view(rd.dataset.id); openSheet(story(S.find(x => x.id === rd.dataset.id), true), rd.closest('.slide')); }
+  if (t.closest('.again')) { replay = true; ended = false; const d = t.closest('.slide'); grow(); d.nextElementSibling?.scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); }
   if (t.closest('.like')) like(t.closest('.like').dataset.id);
   if (t.closest('.share')) share(t.closest('.share').dataset.id);
   if (t.closest('.add')) install();
@@ -285,6 +327,7 @@ function openSheet(html, slideEl) {
   sheet.scrollTop = 0;
   requestAnimationFrame(() => document.body.classList.add('reading'));
   $('sheet-x').focus({ preventScroll: true });
+  figs(sheet);
 }
 function closeSheet() {
   if (sheet.hidden) return;
@@ -316,13 +359,13 @@ sheet.addEventListener('pointermove', e => {
 addEventListener('pointerup', () => { if (!drag) return; drag.dy > 90 ? closeSheet() : sheet.style.transform = ''; drag = null; });
 
 /* ---------- browse + story ---------- */
-const card = s => `<a class="card" href="${url(s.id)}" data-cat="${s.cat}">
+const card = s => `<a class="card${read(s.id) ? ' read' : ''}" href="${url(s.id)}" data-id="${s.id}" data-cat="${s.cat}">
   <div class="tile" style="--tile:${A[s.id].tile}">${A[s.id].svg}</div>
   <span class="tag">${s.cat} · ${s.min} min</span>
   <h3>${s.title}</h3><p>${s.dek}</p></a>`;
 
 function browse() {
-  const cats = ['All', ...new Set(S.map(s => s.cat))];
+  const cats = ['All', ...new Set(S.map(s => s.cat)), 'Read'];
   app.innerHTML = `
   <section class="hero">
     <h1>Every <span class="squig">little<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12q12-10 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0"/></svg></span> thing has a footnote.</h1>
@@ -339,36 +382,73 @@ function browse() {
 }
 
 function filter() {
-  if (!S.some(s => s.cat === cat)) cat = 'All';
-  app.querySelectorAll('#grid .card').forEach(c => c.hidden = cat !== 'All' && c.dataset.cat !== cat);
+  if (cat !== 'Read' && !S.some(s => s.cat === cat)) cat = 'All';
+  app.querySelectorAll('#grid .card').forEach(c => c.hidden = cat === 'Read' ? !c.classList.contains('read') : cat !== 'All' && c.dataset.cat !== cat);
+  const g = $('grid'), none = cat === 'Read' && !g.querySelector('.card.read');
+  g.dataset.empty = none ? 'Nothing read yet. Answer a quiz or open a story and it shows up here.' : '';
   app.querySelectorAll('.chips button').forEach(b => b.setAttribute('aria-pressed', b.textContent === cat));
   try { sessionStorage.setItem('cat', cat); } catch {}
 }
 
-const prose = s => s.body.map(p => `<p>${p.replace(/\{(\d+)\}/g, (_, n) =>
+function figStyles() {
+  let el = $('figcss');
+  if (!el) { el = document.createElement('style'); el.id = 'figcss'; document.head.append(el); }
+  el.textContent = Object.values(F).map(f => f.css || '').join('\n');
+}
+const figure = (s, name) => {
+  const f = F[name];
+  if (!f) return '';
+  return `<figure class="fig f-${name}" data-step="0" style="--tile:${A[s.id].tile}">
+    <button class="fig-art" type="button" aria-label="Show the next step">${f.svg}<span class="fig-tap" aria-hidden="true">Tap ›</span></button>
+    <figcaption aria-live="polite"><span class="fig-n">1/${f.steps.length}</span> <span class="fig-cap">${f.steps[0]}</span></figcaption></figure>`;
+};
+function step(fig, to) {
+  const f = F[[...fig.classList].find(c => c.startsWith('f-')).slice(2)], n = f.steps.length;
+  const i = to ?? (+fig.dataset.step + 1) % n;
+  fig.dataset.step = i;
+  fig.querySelector('.fig-n').textContent = `${i + 1}/${n}`;
+  fig.querySelector('.fig-cap').textContent = f.steps[i];
+}
+const figWatch = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  figWatch.unobserve(e.target);
+  if (!still && e.target.dataset.step === '0') setTimeout(() => e.target.dataset.step === '0' && !e.target.dataset.tapped && step(e.target, 1), 700);
+}), { threshold: .7 });
+const figs = el => el.querySelectorAll('.fig').forEach(f => figWatch.observe(f));
+document.addEventListener('click', e => {
+  const b = e.target.closest('.fig-art');
+  if (!b) return;
+  const fig = b.closest('.fig');
+  fig.dataset.tapped = 1;
+  step(fig);
+});
+
+const prose = s => s.body.map(p => typeof p !== 'string' ? figure(s, p.fig) : `<p>${p.replace(/\{(\d+)\}/g, (_, n) =>
   `<button class="fn" type="button" data-id="${s.id}" data-n="${n}" aria-label="Note ${n}" aria-expanded="false">${n}</button>`)}</p>`).join('');
 const notes = s => `<section class="notes">
   <h2>Notes</h2><ol>${s.notes.map(t => `<li>${t}</li>`).join('')}</ol>
   <h2>Sources</h2><ul>${s.src.map(x => `<li><a href="${x.u}" target="_blank" rel="noopener">${x.t}</a></li>`).join('')}</ul></section>`;
 
 function story(s, inSheet) {
-  if (inSheet) return `<p class="meta">${s.cat} · ${s.min} min read</p>
+  if (inSheet) return `<p class="meta">${s.cat} · ${s.min} min read · <time datetime="${s.date}">${day(s.date)}</time></p>
     <h2 id="sheet-t">${s.title}</h2><p class="dek">${s.dek}</p>
     <div class="text">${prose(s)}</div>${notes(s)}
-    <div class="sheet-end"><button class="btn" type="button" id="sheet-next">Next story ↓</button><a class="back" href="${url(s.id)}">Open as a page</a></div>`;
+    <div class="sheet-end"><button class="btn" type="button" id="sheet-next">Next story ↓</button>${native && !bundled.has(s.id) ? '' : `<a class="back" href="${url(s.id)}">Open as a page</a>`}</div>`;
   const i = S.indexOf(s), a = A[s.id];
-  const next = [1, 2].map(d => S[(i + d) % S.length]);
+  const order = [...S.slice(i + 1), ...S.slice(0, i)];
+  const next = [...order.filter(x => !read(x.id)), ...order.filter(x => read(x.id))].slice(0, 2);
   app.innerHTML = `<article class="story">
     <a class="back" id="back" href="browse/">← All stories</a>
     <button class="stage tile" type="button" style="--tile:${a.tile}" aria-label="${a.hint}" aria-pressed="false">${a.svg}<span class="say">${a.hint}</span></button>
     <h1>${s.title}</h1>
     <p class="dek">${s.dek}</p>
-    <p class="meta">${s.cat} · ${s.min} min read</p>
+    <p class="meta">${s.cat} · ${s.min} min read · <time datetime="${s.date}">${day(s.date)}</time></p>
     <div class="text">${prose(s)}</div>
     ${notes(s)}
     <div class="tip"><button class="btn ghost share" type="button" data-id="${s.id}">Share this story</button></div>
   </article>
   <section class="more"><h2>Up next</h2><div class="grid">${next.map(card).join('')}</div></section>`;
+  figs(app);
 }
 
 function close() {
@@ -397,7 +477,7 @@ function route() {
   feed.hidden = v !== 'feed';
   document.querySelectorAll('.top nav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.r === v));
   if (v === 'feed') { app.innerHTML = ''; if (!feed.firstChild) startFeed(); }
-  else if (v === 'story') story(S[cur]);
+  else if (v === 'story') { view(page); story(S[cur]); }
   else if (v === 'browse') browse();
   progress();
 }
@@ -420,7 +500,9 @@ app.addEventListener('click', e => {
   if (fn) { e.stopPropagation(); fn.getAttribute('aria-expanded') === 'true' ? close() : open(fn); }
   if (stage) { const on = stage.classList.toggle('play'); stage.setAttribute('aria-pressed', on); }
   if (chip) { cat = chip.textContent; filter(); }
-  if (t.closest('#shuffle')) location.href = url(S[Math.random() * S.length | 0].id);
+  if (t.closest('#shuffle')) go(S[Math.random() * S.length | 0].id);
+  const c = t.closest('a.card');
+  if (c && native && !bundled.has(c.dataset.id)) { e.preventDefault(); go(c.dataset.id); }
   if (t.closest('.add')) install();
   if (t.closest('.share')) share(t.closest('.share').dataset.id);
   if (t.closest('#back') && document.referrer.startsWith(location.origin) && history.length > 1) { e.preventDefault(); history.back(); }
@@ -445,12 +527,15 @@ addEventListener('keydown', e => {
   }
   if (cur < 0) return;
   const t = S[cur + (e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : NaN)];
-  if (t) location.href = url(t.id);
+  if (t) go(t.id);
 });
 setTheme(root.dataset.theme);
+figStyles();
 score();
 route();
 sync();
 counts();
+if (native) fetch('https://footnote.tellsiddh.com/stories.json', { cache: 'no-cache' })
+  .then(r => r.json()).then(d => { if (fresh(d)) { save('stories', d); if ($('grid')) browse(); } }).catch(() => {});
 if (!native && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js');
 }

@@ -8,6 +8,7 @@ const SCHEMA = [
   'CREATE INDEX IF NOT EXISTS devices_user ON devices (user)',
   'CREATE TABLE IF NOT EXISTS likes (user TEXT NOT NULL, story TEXT NOT NULL, PRIMARY KEY (user, story))',
   'CREATE TABLE IF NOT EXISTS answers (user TEXT NOT NULL, story TEXT NOT NULL, ok INTEGER NOT NULL, PRIMARY KEY (user, story))',
+  'CREATE TABLE IF NOT EXISTS seen (user TEXT NOT NULL, story TEXT NOT NULL, PRIMARY KEY (user, story))',
   'CREATE TABLE IF NOT EXISTS codes (code TEXT PRIMARY KEY, user TEXT NOT NULL, exp INTEGER NOT NULL)',
   'CREATE TABLE IF NOT EXISTS counts (story TEXT PRIMARY KEY, n INTEGER NOT NULL)',
   'CREATE TRIGGER IF NOT EXISTS likes_add AFTER INSERT ON likes BEGIN INSERT INTO counts (story, n) VALUES (NEW.story, 1) ON CONFLICT (story) DO UPDATE SET n = n + 1; END',
@@ -23,11 +24,12 @@ async function hash(s) {
 }
 
 async function state(db, user) {
-  const [l, a] = await db.batch([
+  const [l, a, v] = await db.batch([
     db.prepare('SELECT story FROM likes WHERE user = ?').bind(user),
-    db.prepare('SELECT story, ok FROM answers WHERE user = ?').bind(user)
+    db.prepare('SELECT story, ok FROM answers WHERE user = ?').bind(user),
+    db.prepare('SELECT story FROM seen WHERE user = ?').bind(user)
   ]);
-  return { liked: l.results.map(r => r.story), quiz: Object.fromEntries(a.results.map(r => [r.story, !!r.ok])) };
+  return { liked: l.results.map(r => r.story), quiz: Object.fromEntries(a.results.map(r => [r.story, !!r.ok])), seen: v.results.map(r => r.story) };
 }
 
 async function counts(req, db) {
@@ -63,6 +65,7 @@ async function handle(req, db) {
           ? db.prepare('INSERT OR IGNORE INTO likes (user, story) VALUES (?, ?)').bind(user, o.id)
           : db.prepare('DELETE FROM likes WHERE user = ? AND story = ?').bind(user, o.id)]
         : o.t === 'quiz' ? [db.prepare('INSERT OR IGNORE INTO answers (user, story, ok) VALUES (?, ?, ?)').bind(user, o.id, o.ok ? 1 : 0)]
+        : o.t === 'seen' ? [db.prepare('INSERT OR IGNORE INTO seen (user, story) VALUES (?, ?)').bind(user, o.id)]
         : []);
       if (stmts.length) await db.batch(stmts);
       return state(db, user);
@@ -82,9 +85,11 @@ async function handle(req, db) {
       if (to !== user) await db.batch([
         'INSERT OR IGNORE INTO likes (user, story) SELECT ?1, story FROM likes WHERE user = ?2',
         'INSERT OR IGNORE INTO answers (user, story, ok) SELECT ?1, story, ok FROM answers WHERE user = ?2',
+        'INSERT OR IGNORE INTO seen (user, story) SELECT ?1, story FROM seen WHERE user = ?2',
         'UPDATE devices SET user = ?1 WHERE user = ?2',
         'DELETE FROM likes WHERE user = ?2',
         'DELETE FROM answers WHERE user = ?2',
+        'DELETE FROM seen WHERE user = ?2',
         'DELETE FROM codes WHERE user = ?2'
       ].map(q => db.prepare(q).bind(to, user)));
       return state(db, to);
@@ -92,7 +97,7 @@ async function handle(req, db) {
     case '/forget': {
       await db.batch([
         db.prepare('DELETE FROM devices WHERE token = ?').bind(dev),
-        ...['likes', 'answers', 'codes'].map(t =>
+        ...['likes', 'answers', 'seen', 'codes'].map(t =>
           db.prepare(`DELETE FROM ${t} WHERE user = ?1 AND NOT EXISTS (SELECT 1 FROM devices WHERE user = ?1)`).bind(user))
       ]);
       return { liked: [], quiz: {} };

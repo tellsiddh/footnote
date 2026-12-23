@@ -51,6 +51,8 @@ cd mobile && npm ci && npm run build && npx cap sync ios && npx cap open ios   #
 | `og/*.png` | Share-preview images (1200×630) for iMessage, Slack, WhatsApp and others |
 | `icons/*.png` | App icons at the sizes Android and iOS require |
 | `sitemap.xml`, `robots.txt` | For search engines |
+| `rss.xml` | RSS feed of every story, newest first |
+| `stories.json` | Every story and picture, which the iOS app downloads so new stories don't need an app build |
 
 Generated files are committed because GitHub Pages serves the repo exactly as it is. Always run `node build.js` before committing.
 
@@ -87,6 +89,7 @@ Add an object to the end of the `STORIES` array:
 ```js
 {
   id: 'velcro',                       // URL slug: lowercase, hyphens, unique. Becomes /s/velcro/
+  date: '2026-12-22T09:00:00-07:00',  // when it's published: shown on the story and used by the RSS feed
   cat: 'Inventions',                  // one topic (see the list below)
   min: 2,                             // reading time in minutes (about 200 words a minute, rounded up)
   q: 'What gave someone the idea for Velcro?',             // quiz question
@@ -183,7 +186,7 @@ Then check:
 - [ ] Every note marker opens the right note, and every source link opens.
 - [ ] `/s/<id>/` loads, and `og/<id>.png` looks right (it's the link preview).
 
-Commit the story, its picture, and everything `build.js` regenerated.
+Commit the story, its picture, and everything `build.js` regenerated. Once it's pushed, the iOS app picks it up the next time it opens: it downloads `stories.json` from the site. There's no TestFlight build. Only changes to the app's code or design need `./testflight.sh`.
 
 ## Deploying
 

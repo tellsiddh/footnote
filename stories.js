@@ -1,6 +1,7 @@
 window.STORIES = [
   {
     id: 'command-key',
+    date: '2026-12-21T21:21:03-07:00',
     cat: 'Design',
     min: 3,
     q: "Where did the ⌘ symbol come from?",
@@ -24,6 +25,7 @@ window.STORIES = [
   },
   {
     id: 'round-windows',
+    date: '2026-12-21T21:21:03-07:00',
     cat: 'Engineering',
     min: 4,
     q: "Why do plane windows have rounded corners?",
@@ -46,6 +48,7 @@ window.STORIES = [
   },
   {
     id: 'pen-cap',
+    date: '2026-12-21T21:21:03-07:00',
     cat: 'Everyday',
     min: 2,
     q: "What is the hole in a pen cap for?",
@@ -67,6 +70,7 @@ window.STORIES = [
   },
   {
     id: 'watch-pocket',
+    date: '2026-12-21T21:21:03-07:00',
     cat: 'Clothing',
     min: 3,
     q: "What was the tiny pocket on jeans made for?",
@@ -87,6 +91,7 @@ window.STORIES = [
   },
   {
     id: 'tittle',
+    date: '2026-12-21T21:21:03-07:00',
     cat: 'Language',
     min: 3,
     q: "Why does the letter i have a dot?",
@@ -97,6 +102,7 @@ window.STORIES = [
     dek: 'Medieval scribes needed to tell one stroke from another. The dot they added even has a name: the tittle.',
     body: [
       'In medieval handwriting, many lowercase letters were built from the same short vertical stroke, called a minim. An i was one minim, an n or u was two, and an m was three. Write a word like minimum and you get a picket fence of nearly identical strokes.{1}',
+      { fig: 'tittle-minims' },
       'Scribes began marking the i with a small slanted stroke above it so readers could pick it out of the crowd. Over the centuries, and with the arrival of printing type, that mark settled into a round dot.{2}',
       'The dot is called a tittle. It appears in the King James Bible’s “one jot or one tittle,” meaning the very smallest detail. Which is, more or less, what this whole site is about.{3}'
     ],
@@ -108,6 +114,7 @@ window.STORIES = [
   },
   {
     id: 'save-icon',
+    date: '2026-12-21T21:21:03-07:00',
     cat: 'Design',
     min: 2,
     q: "Why is “save” still a floppy disk?",
@@ -128,6 +135,7 @@ window.STORIES = [
   },
   {
     id: 'golf-dimples',
+    date: '2026-12-21T21:21:03-07:00',
     cat: 'Sports',
     min: 3,
     q: "Why are golf balls covered in dimples?",
@@ -149,6 +157,7 @@ window.STORIES = [
   },
   {
     id: 'window-hole',
+    date: '2026-12-21T21:21:03-07:00',
     cat: 'Engineering',
     min: 2,
     q: "What is the tiny hole in a plane window for?",
@@ -169,6 +178,7 @@ window.STORIES = [
   },
   {
     id: 'at-sign',
+    date: '2026-12-21T21:21:03-07:00',
     cat: 'Language',
     min: 3,
     q: "Why did email pick the @ sign?",
@@ -189,6 +199,7 @@ window.STORIES = [
   },
   {
     id: 'ykk-zipper',
+    date: '2026-12-21T21:21:03-07:00',
     cat: 'Clothing',
     min: 2,
     q: "What does YKK on a zipper stand for?",
@@ -209,6 +220,7 @@ window.STORIES = [
   },
   {
     id: 'bubble-wrap',
+    date: '2026-12-21T21:21:03-07:00',
     cat: 'Everyday',
     min: 2,
     q: "What was bubble wrap first meant to be?",
@@ -229,6 +241,7 @@ window.STORIES = [
   },
   {
     id: 'power-symbol',
+    date: '2026-12-21T21:21:03-07:00',
     cat: 'Design',
     min: 2,
     q: "What do the line and circle on a power button mean?",
@@ -249,6 +262,7 @@ window.STORIES = [
   },
   {
     id: 'ok-word',
+    date: '2026-12-21T21:59:06-07:00',
     cat: 'Language',
     min: 2,
     q: "What did O.K. first stand for?",
@@ -269,6 +283,7 @@ window.STORIES = [
   },
   {
     id: 'velcro',
+    date: '2026-12-21T21:59:06-07:00',
     cat: 'Inventions',
     min: 2,
     q: "What gave someone the idea for Velcro?",
@@ -289,6 +304,7 @@ window.STORIES = [
   },
   {
     id: 'post-it',
+    date: '2026-12-21T21:59:06-07:00',
     cat: 'Inventions',
     min: 2,
     q: "How did Post-it Notes start?",
@@ -309,6 +325,7 @@ window.STORIES = [
   },
   {
     id: 'corn-flakes',
+    date: '2026-12-21T21:59:06-07:00',
     cat: 'Food',
     min: 2,
     q: "How were flaked breakfast cereals invented?",
@@ -329,6 +346,7 @@ window.STORIES = [
   },
   {
     id: 'hollywood-sign',
+    date: '2026-12-21T21:59:06-07:00',
     cat: 'Places',
     min: 2,
     q: "What did the Hollywood sign first say?",
@@ -349,6 +367,7 @@ window.STORIES = [
   },
   {
     id: 'slinky',
+    date: '2026-12-21T21:59:06-07:00',
     cat: 'Inventions',
     min: 2,
     q: "How was the Slinky discovered?",
@@ -369,6 +388,7 @@ window.STORIES = [
   },
   {
     id: "barcode",
+    date: '2026-12-21T22:23:00-07:00',
     cat: "Inventions",
     min: 2,
     q: "What inspired the barcode?",
@@ -390,6 +410,7 @@ window.STORIES = [
   },
   {
     id: "super-soaker",
+    date: '2026-12-21T22:23:00-07:00',
     cat: "Inventions",
     min: 2,
     q: "How did the Super Soaker begin?",
@@ -410,6 +431,7 @@ window.STORIES = [
   },
   {
     id: "computer-bug",
+    date: '2026-12-21T22:23:00-07:00',
     cat: "Language",
     min: 2,
     q: "What was found in the computer in 1947?",
@@ -430,6 +452,7 @@ window.STORIES = [
   },
   {
     id: "microwave",
+    date: '2026-12-21T22:23:00-07:00',
     cat: "Inventions",
     min: 2,
     q: "What gave away the microwave’s heating effect?",
@@ -450,6 +473,7 @@ window.STORIES = [
   },
   {
     id: "popsicle",
+    date: '2026-12-21T22:23:00-07:00',
     cat: "Food",
     min: 2,
     q: "Who invented the Popsicle?",
@@ -470,6 +494,7 @@ window.STORIES = [
   },
   {
     id: "chocolate-chip-cookie",
+    date: '2026-12-21T22:23:00-07:00',
     cat: "Food",
     min: 2,
     q: "How did Ruth Wakefield say she made the first chocolate chip cookies?",

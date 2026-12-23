@@ -19,8 +19,13 @@ const write = (f, s) => { fs.mkdirSync(path.dirname(path.join(DIR, f)), { recurs
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const ctx = { window: {} };
-vm.runInNewContext(read('stories.js') + read('art.js'), ctx);
-const S = ctx.window.STORIES, A = ctx.window.ART;
+vm.runInNewContext(read('stories.js') + read('art.js') + read('figs.js'), ctx);
+const S = ctx.window.STORIES, A = ctx.window.ART, F = ctx.window.FIGS;
+const missing = S.flatMap(s => s.body.filter(p => typeof p !== 'string' && !F[p.fig]?.steps?.length).map(p => `${s.id}: ${p.fig}`));
+if (missing.length) { console.error(`Missing figure: ${missing.join(', ')}`); process.exit(1); }
+const bad = S.filter(s => isNaN(Date.parse(s.date)));
+if (bad.length) { console.error(`Missing or invalid date: ${bad.map(s => s.id).join(', ')}`); process.exit(1); }
+const day = d => new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
 const index = read('index.html');
 const head = index.match(/<!--meta-->[\s\S]*?<!--\/meta-->/)[0];
@@ -43,13 +48,15 @@ function meta({ title, desc, url, image, type }) {
 }
 
 function article(s) {
-  const prose = s.body.map(p => `<p>${p.replace(/\{(\d+)\}/g, '<sup>$1</sup>')}</p>`).join('\n');
+  const prose = s.body.map(p => typeof p !== 'string'
+    ? `<figure class="fig f-${p.fig}" data-step="0" style="--tile:${A[s.id].tile}"><div class="fig-art">${F[p.fig].svg}</div><figcaption>${F[p.fig].steps[0]}</figcaption></figure>`
+    : `<p>${p.replace(/\{(\d+)\}/g, '<sup>$1</sup>')}</p>`).join('\n');
   return `<article class="story">
     <a class="back" href="browse/">← All stories</a>
     <div class="stage tile" style="--tile:${A[s.id].tile}">${A[s.id].svg}</div>
     <h1>${s.title}</h1>
     <p class="dek">${s.dek}</p>
-    <p class="meta">${s.cat} · ${s.min} min read</p>
+    <p class="meta">${s.cat} · ${s.min} min read · <time datetime="${s.date}">${day(s.date)}</time></p>
     <div class="text">${prose}</div>
     <section class="notes"><h2>Notes</h2><ol>${s.notes.map(n => `<li>${n}</li>`).join('')}</ol>
     <h2>Sources</h2><ul>${s.src.map(x => `<li><a href="${x.u}">${x.t}</a></li>`).join('')}</ul></section>
@@ -58,7 +65,7 @@ function article(s) {
 
 for (const s of S) {
   const url = `${SITE}s/${s.id}/`;
-  const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: s.title, description: s.dek, image: `${SITE}og/${s.id}.png`, url, publisher: { '@type': 'Organization', name: 'Footnote' } };
+  const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: s.title, description: s.dek, image: `${SITE}og/${s.id}.png`, url, datePublished: s.date, publisher: { '@type': 'Organization', name: 'Footnote' } };
   const html = index
     .replace('<head>', '<head>\n<base href="../../">')
     .replace(head, meta({ title: `${s.title} · Footnote`, desc: s.dek, url, image: `${SITE}og/${s.id}.png`, type: 'article' })
@@ -82,14 +89,14 @@ const policy = `<article class="story policy">
     <p class="meta">Last updated 22 December 2026</p>
     <div class="text">
     <h2>What’s stored</h2>
-    <p>The first time you open Footnote, your device makes a random ID. The iOS app keeps it in your iPhone’s Keychain, and the website keeps it in your browser’s storage. Footnote sends that ID to its server along with the stories you like and your quiz answers. That lets your likes follow you to devices you link, and lets each story show how many people liked it. The server stores a scrambled (hashed) form of the ID, never the ID itself.</p>
+    <p>The first time you open Footnote, your device makes a random ID. The iOS app keeps it in your iPhone’s Keychain, and the website keeps it in your browser’s storage. Footnote sends that ID to its server along with the stories you like, your quiz answers and which stories you’ve read. That lets your likes follow you to devices you link, and lets each story show how many people liked it. The server stores a scrambled (hashed) form of the ID, never the ID itself.</p>
     <h2>What isn’t</h2>
     <p>No name, email, account, password, location, contacts or photos. No ads, no analytics and no tracking across other apps or websites. Nothing is sold or shared.</p>
     <h2>Who can see it</h2>
     <p>Like counts are public totals only. Nobody can see who liked what. Sync codes are shown only on your screen, work once and expire after 10 minutes.</p>
     <p>The server and database run on Cloudflare. Like any web server, it sees your IP address when your device connects and may keep short-lived request logs to keep the service running.</p>
     <h2>Deleting your data</h2>
-    <p>Tap the sync button (the circular arrows at the top), then <b>Erase my data</b>. That removes this device from Footnote’s server and clears your likes and answers on it. If you linked other devices, they keep their copy until you erase them too. Deleting the app removes the copy on your phone, but not the one on the server, so erase first.</p>
+    <p>Tap the sync button (the circular arrows at the top), then <b>Erase my data</b>. That removes this device from Footnote’s server and clears your likes, answers and reading history on it. If you linked other devices, they keep their copy until you erase them too. Deleting the app removes the copy on your phone, but not the one on the server, so erase first.</p>
     <h2>Changes</h2>
     <p>If this changes, this page changes with it, and the date above moves.</p>
     </div>
@@ -99,6 +106,31 @@ write('privacy/index.html', index
   .replace(head, meta({ title: 'Privacy · Footnote', desc: 'What Footnote stores, and how to erase it.', url: `${SITE}privacy/`, image: `${SITE}og/default.png`, type: 'website' }))
   .replace('<body>', '<body data-view="privacy">')
   .replace('<main id="app"></main>', `<main id="app">${policy}</main>`));
+
+const newest = [...S].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+write('rss.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Footnote</title>
+  <link>${SITE}</link>
+  <description>Short, true stories behind the details you pass every day.</description>
+  <language>en</language>
+  <atom:link href="${SITE}rss.xml" rel="self" type="application/rss+xml"/>
+  <lastBuildDate>${new Date(newest[0].date).toUTCString()}</lastBuildDate>
+${newest.map(s => `  <item>
+    <title>${esc(s.title)}</title>
+    <link>${SITE}s/${s.id}/</link>
+    <guid isPermaLink="true">${SITE}s/${s.id}/</guid>
+    <pubDate>${new Date(s.date).toUTCString()}</pubDate>
+    <category>${esc(s.cat)}</category>
+    <description>${esc(s.dek)}</description>
+    <enclosure url="${SITE}og/${s.id}.png" length="${fs.existsSync(path.join(DIR, `og/${s.id}.png`)) ? fs.statSync(path.join(DIR, `og/${s.id}.png`)).size : 0}" type="image/png"/>
+  </item>`).join('\n')}
+</channel>
+</rss>
+`);
+
+write('stories.json', JSON.stringify({ stories: S, art: A, figs: F }));
 
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -154,8 +186,8 @@ if (!process.argv.includes('--no-images')) {
 }
 
 /* service worker: precache every page and bump the version whenever content changes */
-const assets = ['./', 'style.css', 'app.js', 'stories.js', 'art.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'feed/', 'browse/', 'privacy/', ...S.map(s => `s/${s.id}/`)];
-const files = ['index.html', 'style.css', 'app.js', 'stories.js', 'art.js', 'manifest.webmanifest', 'feed/index.html', 'browse/index.html', 'privacy/index.html', ...S.map(s => `s/${s.id}/index.html`)];
+const assets = ['./', 'style.css', 'app.js', 'stories.js', 'art.js', 'figs.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'feed/', 'browse/', 'privacy/', ...S.map(s => `s/${s.id}/`)];
+const files = ['index.html', 'style.css', 'app.js', 'stories.js', 'art.js', 'figs.js', 'manifest.webmanifest', 'feed/index.html', 'browse/index.html', 'privacy/index.html', ...S.map(s => `s/${s.id}/index.html`)];
 const version = crypto.createHash('sha1').update(files.map(read).join('')).digest('hex').slice(0, 10);
 write('sw.js', read('sw.js')
   .replace(/const VERSION = .*;/, `const VERSION = '${version}';`)

@@ -37,13 +37,14 @@ let s = await call(phone, '/ops', { ops: [{ t: 'like', id: 'pen-cap', on: true }
 assert.deepEqual(s.liked, ['pen-cap']);
 assert.deepEqual(s.quiz, { tittle: true });
 
-await call(laptop, '/ops', { ops: [{ t: 'like', id: 'velcro', on: true }, { t: 'quiz', id: 'tittle', ok: false }] });
+await call(laptop, '/ops', { ops: [{ t: 'like', id: 'velcro', on: true }, { t: 'quiz', id: 'tittle', ok: false }, { t: 'seen', id: 'slinky' }] });
 
 const { code } = await call(phone, '/pair');
 assert.match(code, /^[A-Z2-9]{8}$/);
 s = await call(laptop, '/join', { code: code.slice(0, 4) + '-' + code.slice(4).toLowerCase() });
 assert.deepEqual(s.liked.sort(), ['pen-cap', 'velcro']);
 assert.deepEqual(s.quiz, { tittle: true }, 'the code owner’s answer wins');
+assert.deepEqual(s.seen, ['slinky'], 'read stories merge when linking');
 
 assert.equal((await call(laptop, '/join', { code })).status, 404, 'codes work once');
 
