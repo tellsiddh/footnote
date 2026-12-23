@@ -26,6 +26,9 @@ if (missing.length) { console.error(`Missing figure: ${missing.join(', ')}`); pr
 const bad = S.filter(s => isNaN(Date.parse(s.date)));
 if (bad.length) { console.error(`Missing or invalid date: ${bad.map(s => s.id).join(', ')}`); process.exit(1); }
 const day = d => new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+const words = t => t.replace(/\{\d+\}/g, '').split(/\s+/).filter(Boolean).length;
+const slow = S.filter(s => s.min !== Math.ceil([...s.body.filter(p => typeof p === 'string'), ...s.notes].reduce((n, p) => n + words(p), 0) / 200));
+if (slow.length) { console.error(`Wrong min (body + notes words / 200, rounded up): ${slow.map(s => s.id).join(', ')}`); process.exit(1); }
 
 const index = read('index.html');
 const head = index.match(/<!--meta-->[\s\S]*?<!--\/meta-->/)[0];

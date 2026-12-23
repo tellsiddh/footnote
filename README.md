@@ -5,9 +5,12 @@ Short, true stories behind the details you pass every day.
 
 Live at <https://footnote.tellsiddh.com>. It's a static site: plain HTML, CSS and JavaScript, with no framework and no dependencies. It's served by GitHub Pages and can be installed as an app.
 
-- **Feed** (`/feed/`, the default on phones): one swipeable card per story. Each card asks a guess-first question, then reveals the answer, and **Read** slides the full story up.
-- **Browse** (`/browse/`, the default on large screens): a grid of every story, with topic filters.
-- **Story pages** (`/s/<id>/`): one real page per story, with its own share preview.
+- **Feed** (`/feed/`, the default on phones): one swipeable card per story you haven't read yet. Each card asks a guess-first question, then reveals the answer, and **Read** slides the full story up. When you've seen them all it says so and offers **Go round again**.
+- **Browse** (`/browse/`, the default on large screens): a grid of every story, with topic filters and a **Read** filter. Stories you've read carry a ✓ Read badge.
+- **Story pages** (`/s/<id>/`): one real page per story, with its own share preview, date and tappable step-by-step figures.
+- **RSS** (`/rss.xml`) and **Privacy** (`/privacy/`), linked from the footer.
+
+A story counts as read once you answer its quiz, tap **Show me the answer**, open it or like it. Likes, answers and read stories sync between devices you link (see [Sync API](#sync-api)).
 
 ## Run it locally
 
@@ -22,7 +25,7 @@ If a change doesn't show up, the offline cache is serving old files: rerun the b
 
 ## iOS app
 
-`mobile/` is a Capacitor shell that bundles a copy of the built site, so the app works offline. The web build doesn't depend on it.
+`mobile/` is a Capacitor shell that bundles a copy of the built site, so the app works offline. The web build doesn't depend on it. When the app opens it also downloads `stories.json` from the site, so new or corrected stories, pictures and figures reach it without a new build. Changes to `app.js`, `style.css` or the native code still need `./testflight.sh`. Stories added after a build have no page file in the app, so they open in the reading sheet.
 
 ```sh
 cd mobile && npm ci && npm run build && npx cap sync ios && npx cap open ios   # run in Xcode
@@ -35,8 +38,9 @@ cd mobile && npm ci && npm run build && npx cap sync ios && npx cap open ios   #
 | --- | --- |
 | `stories.js` | Every story: text, notes, sources, quiz |
 | `art.js` | Every story's picture (an inline SVG) and its tile colour |
+| `figs.js` | Tappable figures shown inside stories: SVG, their own CSS, and a caption per step |
 | `style.css` | All styling, including the picture animations |
-| `app.js` | Feed, browse, story pages, quiz, install prompt, sync |
+| `app.js` | Feed, browse, story pages, quiz, figures, read tracking, install prompt, sync |
 | `api/worker.js` | Sync API (Cloudflare Worker + D1); `node api/test.mjs` tests it |
 | `infra/main.tf` | OpenTofu for the Worker, its D1 database and `footnote-api.tellsiddh.com` |
 | `index.html` | The page shell that every generated page is built from |
@@ -48,11 +52,12 @@ cd mobile && npm ci && npm run build && npx cap sync ios && npx cap open ios   #
 | --- | --- |
 | `s/<id>/index.html` | A real page per story, so links, search engines and share previews work |
 | `feed/index.html`, `browse/index.html` | The two views as real addresses |
+| `privacy/index.html` | The privacy policy (its text lives in `build.js`) |
 | `og/*.png` | Share-preview images (1200×630) for iMessage, Slack, WhatsApp and others |
 | `icons/*.png` | App icons at the sizes Android and iOS require |
 | `sitemap.xml`, `robots.txt` | For search engines |
 | `rss.xml` | RSS feed of every story, newest first |
-| `stories.json` | Every story and picture, which the iOS app downloads so new stories don't need an app build |
+| `stories.json` | Every story, picture and figure, which the iOS app downloads so new stories don't need an app build |
 
 Generated files are committed because GitHub Pages serves the repo exactly as it is. Always run `node build.js` before committing.
 
@@ -91,7 +96,7 @@ Add an object to the end of the `STORIES` array:
   id: 'velcro',                       // URL slug: lowercase, hyphens, unique. Becomes /s/velcro/
   date: '2026-12-22T09:00:00-07:00',  // when it's published: shown on the story and used by the RSS feed
   cat: 'Inventions',                  // one topic (see the list below)
-  min: 2,                             // reading time in minutes (about 200 words a minute, rounded up)
+  min: 1,                             // reading time: body + notes words ÷ 200, rounded up (the build checks it)
   q: 'What gave someone the idea for Velcro?',             // quiz question
   a: 'Burrs stuck to a dog’s fur',                         // the right answer
   w: ['A bird’s feather', 'A cat’s tongue'],               // exactly two wrong answers
@@ -101,6 +106,7 @@ Add an object to the end of the `STORIES` array:
   body: [
     'First paragraph…',
     'Second paragraph, with a note marker at the end of a sentence.{1}',
+    { fig: 'velcro-hooks' },          // optional figure from figs.js, shown between paragraphs
     'Third paragraph.{2}'
   ],
   notes: [
@@ -114,7 +120,9 @@ Add an object to the end of the `STORIES` array:
 | --- | --- |
 | `title` | States the surprise as a fact, in sentence case: "Velcro was copied from a burr", not "The Fascinating History of Velcro". Under about 60 characters. |
 | `dek` | One or two sentences, under about 130 characters, that make you want the rest. Don't repeat the title. |
-| `body` | 3–4 short paragraphs, 150–250 words in total. Set up the ordinary thing, tell the moment, then land on why it matters today. |
+| `body` | 3–4 short paragraphs, 150–250 words in total. Set up the ordinary thing, tell the moment, then land on why it matters today. Place a `{ fig: 'name' }` between paragraphs to show a figure from `figs.js`. |
+| `date` | ISO date and time it's published. Shown on the story and used for RSS ordering. The build fails if it's missing. |
+| `min` | Words in `body` and `notes` ÷ 200, rounded up. The build checks it. |
 | `{1}`, `{2}` | Note markers, numbered in order. Each marker needs a matching entry in `notes`, and each note needs a marker. Put them after the sentence's full stop. |
 | `notes` | 1–3 short asides: a related fact, a name, a "the story goes". Never something the main text needs. |
 | `src` | 1–3 sources, named `Title, Publisher`. They should back up the main claims. |
@@ -172,7 +180,36 @@ Reuse an existing class if it fits. Useful ones:
 
 Reduced-motion users never see animation, which is handled globally.
 
-### 6. Build, check, commit
+### 6. Add a figure in `figs.js` (recommended)
+
+A figure explains the story's key mechanism or moment better than words: stress spreading round a curved window, hooks catching loops. Readers tap it to step through. The first step plays by itself when the figure scrolls into view.
+
+```js
+'velcro-hooks': {                     // name: <story id>-<word>
+  steps: [                            // 2–4 steps, one short accurate sentence each; shown as the caption
+    'A burr is covered in tiny hooks.',
+    'Fabric and fur are full of loops.',
+    'Hooks catch loops, and the burr hangs on.'
+  ],
+  svg: `<svg viewBox="0 0 400 200" role="img" aria-label="…">…</svg>`,
+  css: `.f-velcro-hooks .hook{transition:transform .4s}
+.f-velcro-hooks[data-step="2"] .hook{transform:rotate(20deg)}`
+}
+```
+
+Figure rules:
+- **Canvas:** width 400, height 160–260 in the `viewBox`. The background stays transparent: the figure sits on the story's tile colour.
+- **Style:** same as the pictures in `art.js`: chunky outlines (`#1d1b18`, width 3–5), the same accent colours, labels in `DM Sans` at 15px or more.
+- **State:** the figure carries `data-step="0"`, `"1"`, and so on. Drive every change with `.f-<name>[data-step="N"] …` rules, using transitions or keyframes.
+- **CSS scope:** every selector starts with `.f-<name>`, and keyframe names start with the figure name too, so figures never affect each other.
+- **Class names:** prefix the parts' classes with `fx-` (`fx-ball`, `fx-air`). `style.css` styles generic names such as `.tag`, `.air`, `.ball` and `.slider` for the story pictures, and those rules would leak into a figure.
+- **Transforms:** use `transform-box:fill-box;transform-origin:center` when scaling or rotating parts.
+- **Content:** no external images, scripts or `<style>` inside the SVG. Keep each figure to a few KB. Loops in `${…}` template expressions are fine.
+- **Accuracy:** every step must be backed by the sources, with no invented numbers.
+
+The build fails if a story points at a figure that doesn't exist. Reduced-motion users get the steps without animation.
+
+### 7. Build, check, commit
 
 ```sh
 node build.js
@@ -182,6 +219,7 @@ python3 -m http.server 8000
 Then check:
 - [ ] The card looks right in Browse and in the feed, on a phone width and on desktop, in light and dark mode.
 - [ ] The animation plays and doesn't leave the tile.
+- [ ] Every figure step looks right on a phone width, in light and dark mode, and its caption is accurate.
 - [ ] The quiz has one right answer and two wrong ones, and the reveal reads well.
 - [ ] Every note marker opens the right note, and every source link opens.
 - [ ] `/s/<id>/` loads, and `og/<id>.png` looks right (it's the link preview).
@@ -192,18 +230,30 @@ Commit the story, its picture, and everything `build.js` regenerated. Once it's 
 
 Push to `main`. GitHub Pages serves the repo root at `footnote.tellsiddh.com` (see `CNAME`). DNS is a Cloudflare CNAME, `footnote` → `tellsiddh.github.io`, proxied.
 
-The offline cache version changes automatically whenever pages change, so installed copies update on their next visit.
+The offline cache version changes automatically whenever pages change, so installed copies update on their next visit. A Cloudflare cache rule (in `infra/main.tf`) makes browsers follow GitHub Pages' 10-minute cache, so a push reaches readers within about 10 minutes.
+
+When a change touches both the Worker and the site, run `tofu apply` before pushing the site. The app removes a change from its queue once the server accepts it, so a change sent to an old Worker that doesn't store it is lost.
 
 ## Sync API
 
-Likes and quiz answers are saved on the device and also sent to `footnote-api.tellsiddh.com`, so they can be shared with another device. Each heart in the feed shows the public like count from `GET /counts` (cached for 60 seconds); linked devices count as one person. Nobody signs in. Each device makes a random id once (kept in the iOS Keychain in the app, so it survives reinstalls, and in `localStorage` on the web) and sends it with each request. The server stores only its hash. **Sync** in the header shows a one-time code that expires after 10 minutes. Typing it on another device merges both devices' likes and answers.
+Likes, quiz answers and read stories are saved on the device and also sent to `footnote-api.tellsiddh.com`, so they can be shared with another device. Each heart in the feed shows the public like count from `GET /counts` (cached for 60 seconds); linked devices count as one person. Nobody signs in. Each device makes a random id once (kept in the iOS Keychain in the app, so it survives reinstalls, and in `localStorage` on the web) and sends it with each request. The server stores only its hash. **Sync** in the header shows a one-time code that expires after 10 minutes. Typing it on another device merges both devices' likes, answers and read stories. **Erase my data** on the same screen deletes this device's data from the server; linked devices keep theirs. The server keeps its data in D1 and creates its own tables on first use.
+
+| Endpoint | What it does |
+| --- | --- |
+| `GET /counts` | Public like totals per story |
+| `POST /ops` | Applies queued likes, answers and reads, and returns this device's state |
+| `POST /pair` | Creates a one-time code for this device |
+| `POST /join` | Links this device to the code's owner and merges their data |
+| `POST /forget` | Erases this device from the server |
+
+Every `POST` sends `Authorization: Bearer <device id>`.
 
 Deploy it with OpenTofu from `infra/`. You need a Cloudflare API token with Account › Workers Scripts: Edit and D1: Edit, plus Zone › Zone: Read, DNS: Edit, Workers Routes: Edit and Cache Rules: Edit for `tellsiddh.com`:
 
 ```sh
 cd infra
-export CLOUDFLARE_API_TOKEN=...
+read -s -x CLOUDFLARE_API_TOKEN   # fish: paste the token, it won't echo or land in history
 tofu init && tofu apply
 ```
 
-State is committed as `infra/terraform.tfstate` (the repo is private); commit it after every apply. The D1 database has `prevent_destroy` set.
+State is committed as `infra/terraform.tfstate`; commit it after every apply. The repo is public, and the state holds only Cloudflare IDs, which aren't secrets without a token. If the Worker ever gets a secret, turn on OpenTofu state encryption before committing state again. The D1 database has `prevent_destroy` set.
