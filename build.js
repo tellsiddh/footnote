@@ -92,14 +92,15 @@ const policy = `<article class="story policy">
     <p class="meta">Last updated 22 December 2026</p>
     <div class="text">
     <h2>What’s stored</h2>
-    <p>The first time you open Footnote, your device makes a random ID. The iOS app keeps it in your iPhone’s Keychain, and the website keeps it in your browser’s storage. Footnote sends that ID to its server along with the stories you like, your quiz answers and which stories you’ve read. That lets your likes follow you to devices you link, and lets each story show how many people liked it. The server stores a scrambled (hashed) form of the ID, never the ID itself.</p>
+    <p>The first time you open Footnote, your device makes a random ID. The iOS app keeps it in your iPhone’s Keychain, and the website keeps it in your browser’s storage. Footnote sends that ID to its server along with the stories you like, your quiz answers, which stories you’ve read and the days you read them (for your streak). That lets your likes follow you to devices you link, and lets each story show how many people liked it. The server stores a scrambled (hashed) form of the ID, never the ID itself.</p>
+    <p>If you send a story idea or feedback, Footnote keeps what you write, linked to that same random ID, so it can be read. Please leave out names and contact details. There’s no way to reply.</p>
     <h2>What isn’t</h2>
     <p>No name, email, account, password, location, contacts or photos. No ads, no analytics and no tracking across other apps or websites. Nothing is sold or shared.</p>
     <h2>Who can see it</h2>
     <p>Like counts are public totals only. Nobody can see who liked what. Sync codes are shown only on your screen, work once and expire after 10 minutes.</p>
     <p>The server and database run on Cloudflare. Like any web server, it sees your IP address when your device connects and may keep short-lived request logs to keep the service running.</p>
     <h2>Deleting your data</h2>
-    <p>Tap the sync button (the circular arrows at the top), then <b>Erase my data</b>. That removes this device from Footnote’s server and clears your likes, answers and reading history on it. If you linked other devices, they keep their copy until you erase them too. Deleting the app removes the copy on your phone, but not the one on the server, so erase first.</p>
+    <p>Tap the sync button (the circular arrows at the top), then <b>Erase my data</b>. That removes this device from Footnote’s server and clears your likes, answers, reading history, streak and anything you sent us from it. If you linked other devices, they keep their copy until you erase them too. Deleting the app removes the copy on your phone, but not the one on the server, so erase first.</p>
     <h2>Changes</h2>
     <p>If this changes, this page changes with it, and the date above moves.</p>
     </div>

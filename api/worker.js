@@ -1,5 +1,6 @@
 const ORIGINS = ['https://footnote.tellsiddh.com', 'capacitor://localhost', 'http://localhost:8000'];
 const STORY = /^[a-z0-9-]{1,40}$/;
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const CODE_TTL = 10 * 60 * 1000;
 const COUNTS_TTL = 60;
@@ -9,6 +10,9 @@ const SCHEMA = [
   'CREATE TABLE IF NOT EXISTS likes (user TEXT NOT NULL, story TEXT NOT NULL, PRIMARY KEY (user, story))',
   'CREATE TABLE IF NOT EXISTS answers (user TEXT NOT NULL, story TEXT NOT NULL, ok INTEGER NOT NULL, PRIMARY KEY (user, story))',
   'CREATE TABLE IF NOT EXISTS seen (user TEXT NOT NULL, story TEXT NOT NULL, PRIMARY KEY (user, story))',
+  'CREATE TABLE IF NOT EXISTS days (user TEXT NOT NULL, day TEXT NOT NULL, PRIMARY KEY (user, day))',
+  'CREATE TABLE IF NOT EXISTS feedback (id INTEGER PRIMARY KEY, user TEXT NOT NULL, kind TEXT NOT NULL, story TEXT, text TEXT NOT NULL, at TEXT NOT NULL)',
+  'CREATE INDEX IF NOT EXISTS feedback_user ON feedback (user, at)',
   'CREATE TABLE IF NOT EXISTS codes (code TEXT PRIMARY KEY, user TEXT NOT NULL, exp INTEGER NOT NULL)',
   'CREATE TABLE IF NOT EXISTS counts (story TEXT PRIMARY KEY, n INTEGER NOT NULL)',
   'CREATE TRIGGER IF NOT EXISTS likes_add AFTER INSERT ON likes BEGIN INSERT INTO counts (story, n) VALUES (NEW.story, 1) ON CONFLICT (story) DO UPDATE SET n = n + 1; END',
@@ -24,12 +28,13 @@ async function hash(s) {
 }
 
 async function state(db, user) {
-  const [l, a, v] = await db.batch([
+  const [l, a, v, d] = await db.batch([
     db.prepare('SELECT story FROM likes WHERE user = ?').bind(user),
     db.prepare('SELECT story, ok FROM answers WHERE user = ?').bind(user),
-    db.prepare('SELECT story FROM seen WHERE user = ?').bind(user)
+    db.prepare('SELECT story FROM seen WHERE user = ?').bind(user),
+    db.prepare('SELECT day FROM days WHERE user = ? ORDER BY day DESC LIMIT 400').bind(user)
   ]);
-  return { liked: l.results.map(r => r.story), quiz: Object.fromEntries(a.results.map(r => [r.story, !!r.ok])), seen: v.results.map(r => r.story) };
+  return { liked: l.results.map(r => r.story), quiz: Object.fromEntries(a.results.map(r => [r.story, !!r.ok])), seen: v.results.map(r => r.story), days: d.results.map(r => r.day) };
 }
 
 async function counts(req, db) {
@@ -66,6 +71,7 @@ async function handle(req, db) {
           : db.prepare('DELETE FROM likes WHERE user = ? AND story = ?').bind(user, o.id)]
         : o.t === 'quiz' ? [db.prepare('INSERT OR IGNORE INTO answers (user, story, ok) VALUES (?, ?, ?)').bind(user, o.id, o.ok ? 1 : 0)]
         : o.t === 'seen' ? [db.prepare('INSERT OR IGNORE INTO seen (user, story) VALUES (?, ?)').bind(user, o.id)]
+        : o.t === 'day' && DAY.test(o.id) ? [db.prepare('INSERT OR IGNORE INTO days (user, day) VALUES (?, ?)').bind(user, o.id)]
         : []);
       if (stmts.length) await db.batch(stmts);
       return state(db, user);
@@ -86,18 +92,30 @@ async function handle(req, db) {
         'INSERT OR IGNORE INTO likes (user, story) SELECT ?1, story FROM likes WHERE user = ?2',
         'INSERT OR IGNORE INTO answers (user, story, ok) SELECT ?1, story, ok FROM answers WHERE user = ?2',
         'INSERT OR IGNORE INTO seen (user, story) SELECT ?1, story FROM seen WHERE user = ?2',
+        'INSERT OR IGNORE INTO days (user, day) SELECT ?1, day FROM days WHERE user = ?2',
         'UPDATE devices SET user = ?1 WHERE user = ?2',
         'DELETE FROM likes WHERE user = ?2',
         'DELETE FROM answers WHERE user = ?2',
         'DELETE FROM seen WHERE user = ?2',
+        'DELETE FROM days WHERE user = ?2',
+        'UPDATE feedback SET user = ?1 WHERE user = ?2',
         'DELETE FROM codes WHERE user = ?2'
       ].map(q => db.prepare(q).bind(to, user)));
       return state(db, to);
     }
+    case '/feedback': {
+      const text = String(body.text ?? '').trim();
+      if (text.length < 3 || text.length > 1000) throw fail(400, 'Write between 3 and 1,000 characters.');
+      const recent = await db.prepare("SELECT COUNT(*) n FROM feedback WHERE user = ? AND at > datetime('now', '-1 day')").bind(user).first('n');
+      if (recent >= 20) throw fail(429, 'That’s a lot of notes for one day. Try again tomorrow.');
+      await db.prepare("INSERT INTO feedback (user, kind, story, text, at) VALUES (?, ?, ?, ?, datetime('now'))")
+        .bind(user, body.kind === 'feedback' ? 'feedback' : 'idea', STORY.test(body.story ?? '') ? body.story : null, text).run();
+      return { ok: true };
+    }
     case '/forget': {
       await db.batch([
         db.prepare('DELETE FROM devices WHERE token = ?').bind(dev),
-        ...['likes', 'answers', 'seen', 'codes'].map(t =>
+        ...['likes', 'answers', 'seen', 'days', 'feedback', 'codes'].map(t =>
           db.prepare(`DELETE FROM ${t} WHERE user = ?1 AND NOT EXISTS (SELECT 1 FROM devices WHERE user = ?1)`).bind(user))
       ]);
       return { liked: [], quiz: {} };

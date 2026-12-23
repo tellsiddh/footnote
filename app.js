@@ -9,6 +9,7 @@ const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } cat
 const I = {
   heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.6-4.6-9.4-9.4C1.2 7.4 3.6 4 7.1 4c2 0 3.4 1 4.9 2.9C13.5 5 14.9 4 16.9 4c3.5 0 5.9 3.4 4.5 7.1-1.8 4.8-9.4 9.4-9.4 9.4z"/></svg>',
   share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
+  flame: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2.5c.6 3.4 5.5 5.6 5.5 11a6 6 0 0 1-12 0c0-2.6 1.4-4.6 2.8-5.8.1 1.8.9 3 2.1 3.4-.4-3.6-.1-6.2 1.6-8.6z"/></svg>',
   mark: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ffd1dc"/><circle cx="32" cy="17" r="8" fill="#ff5a3c" stroke="#1d1b18" stroke-width="3"/><rect x="25" y="29" width="14" height="25" rx="7" fill="#fff" stroke="#1d1b18" stroke-width="3"/></svg>'
 };
 const page = document.body.dataset.story, forced = document.body.dataset.view;
@@ -40,6 +41,9 @@ const liked = new Set(load('liked', []));
 const quiz = load('quiz', {});
 const seen = new Set(load('seen', []));
 const read = id => seen.has(id) || id in quiz || liked.has(id);
+const days = new Set(load('days', []));
+const ago = n => { const d = new Date(); d.setDate(d.getDate() - n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const run = () => { let n = 0; const from = days.has(ago(0)) ? 0 : 1; while (days.has(ago(from + n))) n++; return n; };
 let replay = false, ended = false;
 
 function score() {
@@ -84,12 +88,34 @@ function apply(s) {
   for (const k in quiz) delete quiz[k];
   Object.assign(quiz, s.quiz); save('quiz', quiz);
   if (s.seen) { seen.clear(); s.seen.forEach(id => seen.add(id)); save('seen', s.seen); }
+  if (s.days) { days.clear(); s.days.forEach(d => days.add(d)); save('days', s.days); streak(); }
   document.querySelectorAll('.like[data-id]').forEach(b => b.setAttribute('aria-pressed', liked.has(b.dataset.id)));
   marks();
   score();
 }
 
+function streak() {
+  const n = run(), el = $('streak'), done = days.has(ago(0));
+  el.hidden = !n;
+  el.classList.toggle('cold', !done);
+  el.innerHTML = `${I.flame}<b>${n}</b>`;
+  el.title = `${n}-day reading streak` + (done ? '' : '. Read a story today to keep it going.');
+}
+
+function today() {
+  const d = ago(0);
+  if (days.has(d)) return;
+  days.add(d); save('days', [...days]);
+  sync({ t: 'day', id: d });
+  const n = run(), el = $('streak');
+  streak();
+  el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+  say(n === 1 ? 'Day one. Read one tomorrow to start a streak.' : `${n} days in a row. Your streak is safe for today.`, 2600);
+  if ([3, 7, 14, 30, 50, 100, 365].includes(n)) { const r = el.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 2); navigator.vibrate?.([12, 60, 12]); }
+}
+
 function view(id) {
+  if (id) today();
   if (!id || seen.has(id)) return;
   seen.add(id); save('seen', [...seen]);
   sync({ t: 'seen', id });
@@ -144,6 +170,31 @@ async function erase(b) {
   } catch { say('Couldn’t reach Footnote. Check your connection.', 2600); b.disabled = false; }
 }
 
+const hints = { idea: 'Why do pencils have erasers on top?', feedback: 'What should we fix, add or change?' };
+function suggestSheet(id) {
+  const s = S.find(x => x.id === id), kind = s ? 'feedback' : 'idea';
+  openSheet(`<h2 id="sheet-t">Tell us something</h2>
+    <p class="sub">Wondered about an everyday thing, or spotted something we got wrong? It goes straight to the person who writes Footnote.</p>
+    <form class="suggest" id="suggest" data-story="${s ? s.id : ''}">
+      <div class="kinds" role="radiogroup" aria-label="What is it?">${['idea', 'feedback'].map(k => `<label><input type="radio" name="kind" value="${k}"${k === kind ? ' checked' : ''}><span>${k === 'idea' ? 'Story idea' : 'Feedback'}</span></label>`).join('')}</div>
+      <textarea id="sg-text" name="text" rows="5" maxlength="1000" placeholder="${hints[kind]}" aria-label="Your note"></textarea>
+      <p class="fine">${s ? `About “${s.title}”. ` : ''}Leave out names and contact details: we don’t know who you are, and we can’t reply.</p>
+      <button class="btn" type="submit">Send</button>
+    </form>`);
+  $('sg-text').focus({ preventScroll: true });
+}
+
+async function suggest(f) {
+  const b = f.querySelector('[type=submit]'), text = $('sg-text').value.trim();
+  if (text.length < 3) return $('sg-text').focus();
+  b.disabled = true;
+  try {
+    await api('/feedback', { kind: f.kind.value, text, story: f.dataset.story || undefined });
+    closeSheet(); say('Thanks. It’s in the inbox.', 2400);
+    const r = b.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top);
+  } catch (e) { say(e.status === 400 || e.status === 429 ? e.message : 'Couldn’t send. Check your connection and try again.', 3000); b.disabled = false; }
+}
+
 async function pairJoin(f) {
   const b = f.querySelector('button'), code = $('pair-in').value.trim();
   if (!code) return $('pair-in').focus();
@@ -183,8 +234,9 @@ const kinds = {
     <p class="how ios-only">In Safari, tap <b>Share</b> ${I.share} then <b>Add to Home Screen</b>.</p>
     <div class="row"><button class="btn add" type="button">Install</button><button class="skip nope" type="button">Not now</button></div></div>`,
   loop: () => `<div class="sl loop"><p class="big">That’s every footnote so far.</p><p class="sub">Going round again, shuffled.</p></div>`,
-  done: () => `<div class="sl get"><p class="big">You’re all caught up.</p><p class="sub">That’s every footnote you haven’t read. New ones show up here first.</p>
-    <div class="row"><a class="btn" href="browse/">See what you’ve read</a><button class="btn ghost again" type="button">Go round again</button></div></div>`
+  done: () => `<div class="sl get"><p class="big">You’re all caught up.</p><p class="sub">That’s every footnote you haven’t read. New ones show up here first, so come back tomorrow to keep your streak going.</p>
+    <div class="row"><a class="btn" href="browse/">See what you’ve read</a><button class="btn ghost again" type="button">Go round again</button></div>
+    <button class="skip suggest-open" type="button">Wondering about something? Suggest a story</button></div>`
 };
 const slide = (k, s) => `<section class="slide k-${k}" ${s ? `data-id="${s.id}"` : ''}>${kinds[k](s)}</section>`;
 
@@ -344,9 +396,12 @@ sheet.addEventListener('click', e => {
   if (e.target.closest('#sheet-x')) closeSheet();
   if (e.target.closest('#pair-get')) pairGet(e.target.closest('#pair-get'));
   if (e.target.closest('#erase')) erase(e.target.closest('#erase'));
+  const kind = e.target.closest('.kinds input');
+  if (kind) $('sg-text').placeholder = hints[kind.value];
   if (e.target.closest('#sheet-next')) { closeSheet(); const n = from?.nextElementSibling; if (n) feed.scrollTo({ top: n.offsetTop, behavior: still ? 'auto' : 'smooth' }); }
 });
-sheet.addEventListener('submit', e => { e.preventDefault(); pairJoin(e.target); });
+sheet.addEventListener('submit', e => { e.preventDefault(); e.target.id === 'suggest' ? suggest(e.target) : pairJoin(e.target); });
+document.addEventListener('click', e => { const b = e.target.closest('.suggest-open'); if (b) suggestSheet(b.dataset.id); });
 sheet.addEventListener('scroll', close, { passive: true });
 scrim.addEventListener('click', closeSheet);
 let drag;
@@ -433,7 +488,8 @@ function story(s, inSheet) {
   if (inSheet) return `<p class="meta">${s.cat} · ${s.min} min read · <time datetime="${s.date}">${day(s.date)}</time></p>
     <h2 id="sheet-t">${s.title}</h2><p class="dek">${s.dek}</p>
     <div class="text">${prose(s)}</div>${notes(s)}
-    <div class="sheet-end"><button class="btn" type="button" id="sheet-next">Next story ↓</button>${native && !bundled.has(s.id) ? '' : `<a class="back" href="${url(s.id)}">Open as a page</a>`}</div>`;
+    <div class="sheet-end"><button class="btn" type="button" id="sheet-next">Next story ↓</button>${native && !bundled.has(s.id) ? '' : `<a class="back" href="${url(s.id)}">Open as a page</a>`}</div>
+    <p class="fine"><button class="suggest-open" type="button" data-id="${s.id}">Spotted a mistake? Have an idea?</button></p>`;
   const i = S.indexOf(s), a = A[s.id];
   const order = [...S.slice(i + 1), ...S.slice(0, i)];
   const next = [...order.filter(x => !read(x.id)), ...order.filter(x => read(x.id))].slice(0, 2);
@@ -445,7 +501,7 @@ function story(s, inSheet) {
     <p class="meta">${s.cat} · ${s.min} min read · <time datetime="${s.date}">${day(s.date)}</time></p>
     <div class="text">${prose(s)}</div>
     ${notes(s)}
-    <div class="tip"><button class="btn ghost share" type="button" data-id="${s.id}">Share this story</button></div>
+    <div class="tip"><button class="btn ghost share" type="button" data-id="${s.id}">Share this story</button><button class="btn ghost suggest-open" type="button" data-id="${s.id}">Spotted a mistake? Have an idea?</button></div>
   </article>
   <section class="more"><h2>Up next</h2><div class="grid">${next.map(card).join('')}</div></section>`;
   figs(app);
@@ -509,7 +565,7 @@ app.addEventListener('click', e => {
 });
 document.addEventListener('click', e => { if (!pop.contains(e.target)) close(); });
 $('sync').addEventListener('click', syncSheet);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { sync(); counts(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { sync(); counts(); streak(); } });
 themeBtn.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
 addEventListener('resize', close);
 addEventListener('scroll', progress, { passive: true });
@@ -531,6 +587,7 @@ addEventListener('keydown', e => {
 });
 setTheme(root.dataset.theme);
 figStyles();
+streak();
 score();
 route();
 sync();

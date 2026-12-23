@@ -10,7 +10,7 @@ Live at <https://footnote.tellsiddh.com>. It's a static site: plain HTML, CSS an
 - **Story pages** (`/s/<id>/`): one real page per story, with its own share preview, date and tappable step-by-step figures.
 - **RSS** (`/rss.xml`) and **Privacy** (`/privacy/`), linked from the footer.
 
-A story counts as read once you answer its quiz, tap **Show me the answer**, open it or like it. Likes, answers and read stories sync between devices you link (see [Sync API](#sync-api)).
+A story counts as read once you answer its quiz, tap **Show me the answer**, open it or like it. Reading at least one story a day builds a **streak**, shown as a flame in the header: it dims when today's read is still missing, pops with a toast each new day, and throws confetti at 3, 7, 14, 30, 50, 100 and 365 days. Likes, answers, read stories and reading days sync between devices you link (see [Sync API](#sync-api)).
 
 ## Run it locally
 
@@ -234,17 +234,30 @@ The offline cache version changes automatically whenever pages change, so instal
 
 When a change touches both the Worker and the site, run `tofu apply` before pushing the site. The app removes a change from its queue once the server accepts it, so a change sent to an old Worker that doesn't store it is lost.
 
+## Reading feedback
+
+**Suggest a story** (footer, the feed's end card, and the end of every story) sends story ideas and feedback to D1. They're anonymous and can't be replied to. Read them in the Cloudflare dashboard: **Storage & databases → D1 → footnote → Console**:
+
+```sql
+select at, kind, story, text from feedback order by at desc limit 50;
+select text from feedback where kind = 'idea' order by at desc;
+select story, count(*) n from feedback where story is not null group by story order by n desc;
+```
+
+`at` is UTC. `story` is set when the note was sent from a story's page or reading sheet.
+
 ## Sync API
 
-Likes, quiz answers and read stories are saved on the device and also sent to `footnote-api.tellsiddh.com`, so they can be shared with another device. Each heart in the feed shows the public like count from `GET /counts` (cached for 60 seconds); linked devices count as one person. Nobody signs in. Each device makes a random id once (kept in the iOS Keychain in the app, so it survives reinstalls, and in `localStorage` on the web) and sends it with each request. The server stores only its hash. **Sync** in the header shows a one-time code that expires after 10 minutes. Typing it on another device merges both devices' likes, answers and read stories. **Erase my data** on the same screen deletes this device's data from the server; linked devices keep theirs. The server keeps its data in D1 and creates its own tables on first use.
+Likes, quiz answers, read stories and reading days are saved on the device and also sent to `footnote-api.tellsiddh.com`, so they can be shared with another device. Each heart in the feed shows the public like count from `GET /counts` (cached for 60 seconds); linked devices count as one person. Nobody signs in. Each device makes a random id once (kept in the iOS Keychain in the app, so it survives reinstalls, and in `localStorage` on the web) and sends it with each request. The server stores only its hash. **Sync** in the header shows a one-time code that expires after 10 minutes. Typing it on another device merges both devices' likes, answers, read stories and reading days. **Erase my data** on the same screen deletes this device's data from the server; linked devices keep theirs. The server keeps its data in D1 and creates its own tables on first use.
 
 | Endpoint | What it does |
 | --- | --- |
 | `GET /counts` | Public like totals per story |
-| `POST /ops` | Applies queued likes, answers and reads, and returns this device's state |
+| `POST /ops` | Applies queued likes, answers, reads and reading days, and returns this device's state |
 | `POST /pair` | Creates a one-time code for this device |
 | `POST /join` | Links this device to the code's owner and merges their data |
-| `POST /forget` | Erases this device from the server |
+| `POST /feedback` | Stores a story idea or feedback (3–1,000 characters, 20 a day per device) |
+| `POST /forget` | Erases this device from the server, including its feedback |
 
 Every `POST` sends `Authorization: Bearer <device id>`.
 
