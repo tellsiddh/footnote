@@ -66,6 +66,24 @@ resource "cloudflare_workers_custom_domain" "api" {
   service    = cloudflare_workers_script.api.script_name
 }
 
+resource "cloudflare_ruleset" "cache" {
+  zone_id = data.cloudflare_zone.site.id
+  name    = "Cache rules"
+  kind    = "zone"
+  phase   = "http_request_cache_settings"
+  rules = [{
+    ref         = "footnote_browser_ttl"
+    description = "Footnote: let browsers follow GitHub Pages' cache headers"
+    expression  = "(http.host eq \"footnote.tellsiddh.com\")"
+    action      = "set_cache_settings"
+    action_parameters = {
+      browser_ttl = {
+        mode = "respect_origin"
+      }
+    }
+  }]
+}
+
 output "api_url" {
   value = "https://${var.api_hostname}"
 }

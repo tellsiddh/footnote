@@ -195,7 +195,7 @@ The offline cache version changes automatically whenever pages change, so instal
 
 Likes and quiz answers are saved on the device and also sent to `footnote-api.tellsiddh.com`, so they can be shared with another device. Each heart in the feed shows the public like count from `GET /counts` (cached for 60 seconds); linked devices count as one person. Nobody signs in. Each device makes a random id once (kept in the iOS Keychain in the app, so it survives reinstalls, and in `localStorage` on the web) and sends it with each request. The server stores only its hash. **Sync** in the header shows a one-time code that expires after 10 minutes. Typing it on another device merges both devices' likes and answers.
 
-Deploy it with OpenTofu from `infra/`. You need a Cloudflare API token with Account › Workers Scripts: Edit and D1: Edit, plus Zone › Zone: Read, DNS: Edit and Workers Routes: Edit for `tellsiddh.com`:
+Deploy it with OpenTofu from `infra/`. You need a Cloudflare API token with Account › Workers Scripts: Edit and D1: Edit, plus Zone › Zone: Read, DNS: Edit, Workers Routes: Edit and Cache Rules: Edit for `tellsiddh.com`:
 
 ```sh
 cd infra
