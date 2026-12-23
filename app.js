@@ -123,7 +123,7 @@ const kinds = {
     <div class="ask">
       <h2>${s.q}</h2>
       <div class="opts" role="group" aria-label="Pick an answer">${shuffle([s.a, ...s.w]).map(o => `<button class="opt" type="button" data-ok="${o === s.a}">${o}</button>`).join('')}</div>
-      <button class="skip" type="button">Just tell me</button>
+      <button class="skip" type="button">Show me the answer</button>
     </div>
     <div class="reveal">
       <p class="verdict">${verdict(s)}</p>
