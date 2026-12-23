@@ -29,9 +29,89 @@ function score() {
   el.innerHTML = `<b>${v.filter(Boolean).length}</b>/${v.length} right`;
 }
 
+/* ---------- sync ---------- */
+const API = 'https://footnote-api.tellsiddh.com';
+const device = (async () => {
+  if (native) try { return (await window.Capacitor.nativePromise('Keychain', 'deviceId', {})).id; } catch {}
+  let id = load('device', null);
+  if (!id) save('device', id = crypto.randomUUID());
+  return id;
+})();
+let outbox = load('outbox', null) ?? [
+  ...[...liked].map(id => ({ t: 'like', id, on: true })),
+  ...Object.entries(quiz).map(([id, ok]) => ({ t: 'quiz', id, ok }))
+];
+let syncing = Promise.resolve();
+let likes = {};
+const fmt = n => !n ? '' : n < 1000 ? n : n < 1e6 ? +(n / 1e3).toFixed(n < 1e4 ? 1 : 0) + 'k' : +(n / 1e6).toFixed(1) + 'm';
+const label = id => likes[id] ? `Like (${likes[id]} likes)` : 'Like';
+function tally() {
+  document.querySelectorAll('.like[data-id]').forEach(b => { b.querySelector('.n').textContent = fmt(likes[b.dataset.id]); b.setAttribute('aria-label', label(b.dataset.id)); });
+}
+async function counts() {
+  try { likes = await (await fetch(API + '/counts')).json(); tally(); } catch {}
+}
+
+async function api(path, body = {}) {
+  const r = await fetch(API + path, { method: 'POST', headers: { Authorization: 'Bearer ' + await device, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json();
+  if (!r.ok) throw Object.assign(new Error(j.error), { status: r.status });
+  return j;
+}
+
+function apply(s) {
+  liked.clear(); s.liked.forEach(id => liked.add(id)); save('liked', s.liked);
+  for (const k in quiz) delete quiz[k];
+  Object.assign(quiz, s.quiz); save('quiz', quiz);
+  document.querySelectorAll('.like[data-id]').forEach(b => b.setAttribute('aria-pressed', liked.has(b.dataset.id)));
+  score();
+}
+
+function sync(op) {
+  if (op) { outbox = outbox.filter(o => o.t !== op.t || o.id !== op.id); outbox.push(op); }
+  save('outbox', outbox);
+  return syncing = syncing.then(async () => {
+    const sent = outbox.slice();
+    try {
+      const s = await api('/ops', { ops: sent });
+      outbox = outbox.filter(o => !sent.includes(o)); save('outbox', outbox);
+      if (!outbox.length) apply(s);
+    } catch {}
+  });
+}
+
+function syncSheet() {
+  openSheet(`<h2 id="sheet-t">Sync your likes</h2>
+    <p class="sub">Likes and quiz answers live on this device. To bring them to your other phone or computer, show a code here and type it in there.</p>
+    <div class="pair"><button class="btn" type="button" id="pair-get">Show a code</button><p class="code" id="pair-code" hidden></p></div>
+    <form class="pair" id="pair-join"><label for="pair-in">Got a code from your other device?</label>
+      <div class="row"><input id="pair-in" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="9" placeholder="ABCD-2345"><button class="btn ghost" type="submit">Link</button></div></form>`);
+}
+
+async function pairGet(b) {
+  b.disabled = true;
+  try {
+    await sync();
+    const { code } = await api('/pair'), out = $('pair-code');
+    out.innerHTML = `<b>${code.slice(0, 4)}-${code.slice(4)}</b><span>Type this on your other device. It works once, for 10 minutes.</span>`;
+    out.hidden = false; b.remove();
+  } catch { say('Couldn’t reach Footnote. Check your connection.', 2600); b.disabled = false; }
+}
+
+async function pairJoin(f) {
+  const b = f.querySelector('button'), code = $('pair-in').value.trim();
+  if (!code) return $('pair-in').focus();
+  b.disabled = true;
+  try {
+    await sync();
+    apply(await api('/join', { code }));
+    closeSheet(); say('Linked. Your likes and answers are in sync.', 2600);
+  } catch (e) { say(e.status === 404 ? e.message : 'Couldn’t reach Footnote. Check your connection.', 3000); b.disabled = false; }
+}
+
 /* ---------- feed ---------- */
 const rail = s => `<div class="rail">
-  <button class="like" type="button" data-id="${s.id}" aria-pressed="${liked.has(s.id)}" aria-label="Like">${I.heart}</button>
+  <button class="like" type="button" data-id="${s.id}" aria-pressed="${liked.has(s.id)}" aria-label="${label(s.id)}">${I.heart}<span class="n" aria-hidden="true">${fmt(likes[s.id])}</span></button>
   <button class="share" type="button" data-id="${s.id}" aria-label="Share">${I.share}</button></div>`;
 
 const verdict = s => s.id in quiz ? (quiz[s.id] ? 'You got this one right.' : 'This one caught you out.') : '';
@@ -98,7 +178,7 @@ function answer(b) {
   sl.classList.add('picked');
   sl.querySelectorAll('.opt').forEach(o => { o.disabled = true; if (o.dataset.ok === 'true') o.classList.add('right'); });
   if (!skip) {
-    quiz[id] = ok; save('quiz', quiz); score();
+    quiz[id] = ok; save('quiz', quiz); score(); sync({ t: 'quiz', id, ok });
     if (!ok) b.classList.add('wrong');
     if (ok) { const r = b.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 2); navigator.vibrate?.(15); }
   }
@@ -119,9 +199,12 @@ function confetti(x, y) {
 }
 
 function like(id, on) {
-  on ??= !liked.has(id);
+  const was = liked.has(id);
+  on ??= !was;
   on ? liked.add(id) : liked.delete(id);
+  if (on !== was) { likes[id] = Math.max(0, (likes[id] || 0) + (on ? 1 : -1)); tally(); }
   save('liked', [...liked]);
+  sync({ t: 'like', id, on });
   document.querySelectorAll(`.like[data-id="${id}"]`).forEach(b => b.setAttribute('aria-pressed', on));
   if (on) navigator.vibrate?.(12);
 }
@@ -193,6 +276,7 @@ function openSheet(html, slideEl) {
 }
 function closeSheet() {
   if (sheet.hidden) return;
+  if ($('pair-code')) sync();
   close();
   document.body.classList.remove('reading');
   sheet.style.transform = '';
@@ -203,8 +287,10 @@ sheet.addEventListener('click', e => {
   const fn = e.target.closest('.fn');
   if (fn) { e.stopPropagation(); fn.getAttribute('aria-expanded') === 'true' ? close() : open(fn); }
   if (e.target.closest('#sheet-x')) closeSheet();
+  if (e.target.closest('#pair-get')) pairGet(e.target.closest('#pair-get'));
   if (e.target.closest('#sheet-next')) { closeSheet(); const n = from?.nextElementSibling; if (n) feed.scrollTo({ top: n.offsetTop, behavior: still ? 'auto' : 'smooth' }); }
 });
+sheet.addEventListener('submit', e => { e.preventDefault(); pairJoin(e.target); });
 sheet.addEventListener('scroll', close, { passive: true });
 scrim.addEventListener('click', closeSheet);
 let drag;
@@ -326,6 +412,8 @@ app.addEventListener('click', e => {
   if (t.closest('#back') && document.referrer.startsWith(location.origin) && history.length > 1) { e.preventDefault(); history.back(); }
 });
 document.addEventListener('click', e => { if (!pop.contains(e.target)) close(); });
+$('sync').addEventListener('click', syncSheet);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { sync(); counts(); } });
 themeBtn.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
 addEventListener('resize', close);
 addEventListener('scroll', progress, { passive: true });
@@ -348,5 +436,7 @@ addEventListener('keydown', e => {
 setTheme(root.dataset.theme);
 score();
 route();
+sync();
+counts();
 if (!native && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js');
 }

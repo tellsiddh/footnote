@@ -31,6 +31,9 @@ svg{display:block;max-width:100%}
 .logo{font:600 26px/1 var(--head);font-variation-settings:"SOFT" 100,"WONK" 1;text-decoration:none;display:flex;align-items:flex-start;gap:3px;padding:8px 0}
 .blip{width:10px;height:10px;border-radius:50%;background:var(--red);animation:blip 2.6s ease-in-out infinite}
 @keyframes blip{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-8px)}90%{transform:translateY(0) scale(1.15,.85)}}
+#sync{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center;transition:transform .4s;margin-right:4px}
+#sync:hover{transform:rotate(180deg)}
+#sync svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #theme{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center;transition:transform .2s}
 #theme:hover{transform:rotate(-12deg)}
 #theme svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;overflow:visible}
@@ -233,10 +236,13 @@ body.can-install .install-only,body.ios .install-only{display:inline-flex}
 .loop .big{padding:0}
 .sub{color:var(--mute);margin:0;font-size:17px;padding-right:58px}
 .loop .sub{padding:0}
-.rail{position:absolute;right:14px;bottom:22px;display:flex;flex-direction:column;gap:12px;z-index:2}
+.rail{position:absolute;right:14px;bottom:22px;display:flex;flex-direction:column;gap:16px;z-index:2}
 .rail button,.rail a{width:48px;height:48px;border-radius:50%;background:rgb(255 255 255 / .9);border:1.5px solid #1d1b18;color:#1d1b18;display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .15s}
 .rail button:active,.rail a:active{transform:scale(.85)}
 .rail svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.like{position:relative}
+.like .n{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);min-width:22px;padding:1px 6px;border-radius:99px;background:#1d1b18;color:#fff;font:700 11px/1.4 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
+.like .n:empty{display:none}
 .like[aria-pressed=true]{animation:thump .35s}
 .like[aria-pressed=true] svg{fill:var(--red);stroke:var(--red)}
 @keyframes thump{50%{transform:scale(1.25)}}
@@ -270,3 +276,11 @@ body.reading #sheet{transform:translateY(0)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .squig path{stroke-dashoffset:0}
 }
+.pair{margin-top:28px}
+.pair label{display:block;font-weight:700;margin-bottom:10px}
+.pair .row{display:flex;gap:10px;flex-wrap:wrap}
+.pair input{height:52px;flex:1 1 180px;min-width:0;padding:0 20px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 20px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.pair input:focus{outline:none;border-color:var(--ink)}
+.code{margin:0;display:grid;gap:8px;animation:popin .3s cubic-bezier(.3,1.6,.5,1)}
+.code b{font:600 clamp(40px,11vw,60px)/1 var(--head);letter-spacing:.06em;color:var(--red);font-variant-numeric:tabular-nums}
+.code span{color:var(--mute)}

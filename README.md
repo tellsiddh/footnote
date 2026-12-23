@@ -36,7 +36,9 @@ cd mobile && npm ci && npm run build && npx cap sync ios && npx cap open ios   #
 | `stories.js` | Every story: text, notes, sources, quiz |
 | `art.js` | Every story's picture (an inline SVG) and its tile colour |
 | `style.css` | All styling, including the picture animations |
-| `app.js` | Feed, browse, story pages, quiz, install prompt |
+| `app.js` | Feed, browse, story pages, quiz, install prompt, sync |
+| `api/worker.js` | Sync API (Cloudflare Worker + D1); `node api/test.mjs` tests it |
+| `infra/main.tf` | OpenTofu for the Worker, its D1 database and `footnote-api.tellsiddh.com` |
 | `index.html` | The page shell that every generated page is built from |
 | `sw.js` | Offline cache (`build.js` rewrites its first two lines) |
 | `manifest.webmanifest`, `icons/icon.svg` | App name, colours and source icon |
@@ -188,3 +190,17 @@ Commit the story, its picture, and everything `build.js` regenerated.
 Push to `main`. GitHub Pages serves the repo root at `footnote.tellsiddh.com` (see `CNAME`). DNS is a Cloudflare CNAME, `footnote` → `tellsiddh.github.io`, proxied.
 
 The offline cache version changes automatically whenever pages change, so installed copies update on their next visit.
+
+## Sync API
+
+Likes and quiz answers are saved on the device and also sent to `footnote-api.tellsiddh.com`, so they can be shared with another device. Each heart in the feed shows the public like count from `GET /counts` (cached for 60 seconds); linked devices count as one person. Nobody signs in. Each device makes a random id once (kept in the iOS Keychain in the app, so it survives reinstalls, and in `localStorage` on the web) and sends it with each request. The server stores only its hash. **Sync** in the header shows a one-time code that expires after 10 minutes. Typing it on another device merges both devices' likes and answers.
+
+Deploy it with OpenTofu from `infra/`. You need a Cloudflare API token with Account › Workers Scripts: Edit and D1: Edit, plus Zone › Zone: Read, DNS: Edit and Workers Routes: Edit for `tellsiddh.com`:
+
+```sh
+cd infra
+export CLOUDFLARE_API_TOKEN=...
+tofu init && tofu apply
+```
+
+State is committed as `infra/terraform.tfstate` (the repo is private); commit it after every apply. The D1 database has `prevent_destroy` set.
