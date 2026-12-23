@@ -359,7 +359,7 @@ feed.addEventListener('click', e => {
 });
 
 /* ---------- install ---------- */
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); installer = e; document.body.classList.add('can-install'); });
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); if (standalone) return; installer = e; document.body.classList.add('can-install'); });
 addEventListener('appinstalled', () => { installer = null; document.body.classList.remove('can-install'); say('Installed. Footnote is on your home screen.', 2600); });
 if (ios && !standalone) document.body.classList.add('ios');
 async function install() {

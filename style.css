@@ -331,3 +331,5 @@ body.reading #sheet{transform:translateY(0)}
 .suggest .fine{margin:0}
 .suggest .btn{justify-self:start}
 .suggest .btn:disabled{opacity:.5}
+#toast{width:max-content;max-width:calc(100vw - 40px);text-align:center;line-height:1.35}
+@media(max-width:560px){.seen{display:none}}
