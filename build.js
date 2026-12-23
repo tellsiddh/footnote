@@ -76,9 +76,33 @@ for (const v of ['feed', 'browse']) {
     .replace('<body>', `<body data-view="${v}">`));
 }
 
+const policy = `<article class="story policy">
+    <h1>Privacy</h1>
+    <p class="dek">Footnote doesn’t ask who you are. Here is everything it keeps.</p>
+    <p class="meta">Last updated 22 December 2026</p>
+    <div class="text">
+    <h2>What’s stored</h2>
+    <p>The first time you open Footnote, your device makes a random ID. The iOS app keeps it in your iPhone’s Keychain, and the website keeps it in your browser’s storage. Footnote sends that ID to its server along with the stories you like and your quiz answers. That lets your likes follow you to devices you link, and lets each story show how many people liked it. The server stores a scrambled (hashed) form of the ID, never the ID itself.</p>
+    <h2>What isn’t</h2>
+    <p>No name, email, account, password, location, contacts or photos. No ads, no analytics and no tracking across other apps or websites. Nothing is sold or shared.</p>
+    <h2>Who can see it</h2>
+    <p>Like counts are public totals only. Nobody can see who liked what. Sync codes are shown only on your screen, work once and expire after 10 minutes.</p>
+    <p>The server and database run on Cloudflare. Like any web server, it sees your IP address when your device connects and may keep short-lived request logs to keep the service running.</p>
+    <h2>Deleting your data</h2>
+    <p>Tap the sync button (the circular arrows at the top), then <b>Erase my data</b>. That removes this device from Footnote’s server and clears your likes and answers on it. If you linked other devices, they keep their copy until you erase them too. Deleting the app removes the copy on your phone, but not the one on the server, so erase first.</p>
+    <h2>Changes</h2>
+    <p>If this changes, this page changes with it, and the date above moves.</p>
+    </div>
+  </article>`;
+write('privacy/index.html', index
+  .replace('<head>', '<head>\n<base href="../">')
+  .replace(head, meta({ title: 'Privacy · Footnote', desc: 'What Footnote stores, and how to erase it.', url: `${SITE}privacy/`, image: `${SITE}og/default.png`, type: 'website' }))
+  .replace('<body>', '<body data-view="privacy">')
+  .replace('<main id="app"></main>', `<main id="app">${policy}</main>`));
+
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[SITE, `${SITE}browse/`, ...S.map(s => `${SITE}s/${s.id}/`)].map(u => `  <url><loc>${u}</loc></url>`).join('\n')}
+${[SITE, `${SITE}browse/`, `${SITE}privacy/`, ...S.map(s => `${SITE}s/${s.id}/`)].map(u => `  <url><loc>${u}</loc></url>`).join('\n')}
 </urlset>
 `);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
@@ -130,8 +154,8 @@ if (!process.argv.includes('--no-images')) {
 }
 
 /* service worker: precache every page and bump the version whenever content changes */
-const assets = ['./', 'style.css', 'app.js', 'stories.js', 'art.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'feed/', 'browse/', ...S.map(s => `s/${s.id}/`)];
-const files = ['index.html', 'style.css', 'app.js', 'stories.js', 'art.js', 'manifest.webmanifest', 'feed/index.html', 'browse/index.html', ...S.map(s => `s/${s.id}/index.html`)];
+const assets = ['./', 'style.css', 'app.js', 'stories.js', 'art.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'feed/', 'browse/', 'privacy/', ...S.map(s => `s/${s.id}/`)];
+const files = ['index.html', 'style.css', 'app.js', 'stories.js', 'art.js', 'manifest.webmanifest', 'feed/index.html', 'browse/index.html', 'privacy/index.html', ...S.map(s => `s/${s.id}/index.html`)];
 const version = crypto.createHash('sha1').update(files.map(read).join('')).digest('hex').slice(0, 10);
 write('sw.js', read('sw.js')
   .replace(/const VERSION = .*;/, `const VERSION = '${version}';`)

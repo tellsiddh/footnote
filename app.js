@@ -85,7 +85,8 @@ function syncSheet() {
     <p class="sub">Likes and quiz answers live on this device. To bring them to your other phone or computer, show a code here and type it in there.</p>
     <div class="pair"><button class="btn" type="button" id="pair-get">Show a code</button><p class="code" id="pair-code" hidden></p></div>
     <form class="pair" id="pair-join"><label for="pair-in">Got a code from your other device?</label>
-      <div class="row"><input id="pair-in" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="9" placeholder="ABCD-2345"><button class="btn ghost" type="submit">Link</button></div></form>`);
+      <div class="row"><input id="pair-in" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="9" placeholder="ABCD-2345"><button class="btn ghost" type="submit">Link</button></div></form>
+    <p class="fine"><button type="button" id="erase">Erase my data</button> · <a href="privacy/">Privacy</a></p>`);
 }
 
 async function pairGet(b) {
@@ -95,6 +96,17 @@ async function pairGet(b) {
     const { code } = await api('/pair'), out = $('pair-code');
     out.innerHTML = `<b>${code.slice(0, 4)}-${code.slice(4)}</b><span>Type this on your other device. It works once, for 10 minutes.</span>`;
     out.hidden = false; b.remove();
+  } catch { say('Couldn’t reach Footnote. Check your connection.', 2600); b.disabled = false; }
+}
+
+async function erase(b) {
+  if (!confirm('Erase your likes and quiz answers from this device and from Footnote’s server? Devices you linked keep theirs.')) return;
+  b.disabled = true;
+  try {
+    await syncing;
+    outbox = []; save('outbox', outbox);
+    apply(await api('/forget'));
+    closeSheet(); counts(); say('Erased.');
   } catch { say('Couldn’t reach Footnote. Check your connection.', 2600); b.disabled = false; }
 }
 
@@ -288,6 +300,7 @@ sheet.addEventListener('click', e => {
   if (fn) { e.stopPropagation(); fn.getAttribute('aria-expanded') === 'true' ? close() : open(fn); }
   if (e.target.closest('#sheet-x')) closeSheet();
   if (e.target.closest('#pair-get')) pairGet(e.target.closest('#pair-get'));
+  if (e.target.closest('#erase')) erase(e.target.closest('#erase'));
   if (e.target.closest('#sheet-next')) { closeSheet(); const n = from?.nextElementSibling; if (n) feed.scrollTo({ top: n.offsetTop, behavior: still ? 'auto' : 'smooth' }); }
 });
 sheet.addEventListener('submit', e => { e.preventDefault(); pairJoin(e.target); });
@@ -384,7 +397,8 @@ function route() {
   feed.hidden = v !== 'feed';
   document.querySelectorAll('.top nav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.r === v));
   if (v === 'feed') { app.innerHTML = ''; if (!feed.firstChild) startFeed(); }
-  else v === 'story' ? story(S[cur]) : browse();
+  else if (v === 'story') story(S[cur]);
+  else if (v === 'browse') browse();
   progress();
 }
 if (!page && !forced) wide.addEventListener('change', route);

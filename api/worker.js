@@ -89,6 +89,14 @@ async function handle(req, db) {
       ].map(q => db.prepare(q).bind(to, user)));
       return state(db, to);
     }
+    case '/forget': {
+      await db.batch([
+        db.prepare('DELETE FROM devices WHERE token = ?').bind(dev),
+        ...['likes', 'answers', 'codes'].map(t =>
+          db.prepare(`DELETE FROM ${t} WHERE user = ?1 AND NOT EXISTS (SELECT 1 FROM devices WHERE user = ?1)`).bind(user))
+      ]);
+      return { liked: [], quiz: {} };
+    }
   }
   throw fail(404, 'Not found');
 }
