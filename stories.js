@@ -772,7 +772,7 @@ window.STORIES = [
     title: 'The first postage stamp had an address of its own',
     dek: 'Look below Queen Victoria’s chin on a Penny Black. The two tiny letters tell you where that stamp used to be.',
     body: [
-      'On 5 May 1840 someone posted a letter to Miss Jones with a brand-new Penny Black on it. The sender paid cash anyway. Britain’s first adhesive postage stamp wouldn’t be valid until the following day. The Smithsonian has the letter, with Queen Victoria looking to the left and the price printed beneath her chin.',
+      'On 5 May 1840 someone posted a letter to Miss Jones with a brand-new Penny Black on it. The sender paid cash anyway. Britain’s first adhesive postage stamp wouldn’t be valid until the following day. The Smithsonian has shown the letter, with Queen Victoria looking to the left and the price printed beneath her chin.',
       'Look at a few of those black stamps side by side and something changes from one face to the next. Down in the bottom corners are two letters. Printers laid out the stamps in sheets of 240, in 20 rows of 12.{1} Each stamp carried its row on the left and its column on the right.',
       { fig: 'penny-black-sheet' },
       'So A A sat at the top left. One stamp to its right was A B. Just below that one was B B. A clerk could cut a stamp free, stick it to a letter and send it the length of Britain. You can still put it back in its old seat by reading those corners.'
