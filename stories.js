@@ -536,5 +536,304 @@ window.STORIES = [
       "Sources disagree on the exact year she first made them.",
       "She said she broke the bar up with an ice pick."
     ]
+  },
+  {
+    id: 'tennis-ball',
+    date: '2026-12-24T11:30:00-07:00',
+    cat: 'Sports',
+    min: 1,
+    q: 'Why are tennis balls yellow?',
+    a: 'To show up better on television',
+    w: ['To match the lines on clay courts', 'The dye made the felt last longer'],
+    src: [{ t: 'History of tennis balls, International Tennis Federation', u: 'https://www.itftennis.com/media/2280/balls-history-of-tennis-balls.pdf' }, { t: 'David Attenborough’s colorful impact on Wimbledon, NBC New York', u: 'https://www.nbcnewyork.com/news/sports/tennis/why-tennis-balls-are-yellow/5561395/' }, { t: 'Tennis ball, Wikipedia', u: 'https://en.wikipedia.org/wiki/Tennis_ball' }],
+    title: 'Tennis balls turned yellow for television',
+    dek: 'For about a century they were white or black. Then people started watching at home.',
+    body: [
+      'A tennis ball is such a familiar bright yellow that it’s easy to assume it always was. For about a century, though, lawn tennis was played with balls that were white or black, depending on the colour of the court behind them.',
+      'Television changed what counted as easy to see. In 1972 the International Tennis Federation added yellow balls to the rules, because research had shown that viewers at home could see them better.{1}',
+      { fig: 'tennis-ball-screen' },
+      'Wimbledon held out. It kept using white balls until 1986. By then the grass was part of the trouble: the tournament’s own yearbook said the white balls were getting stained green, “sometimes making them almost impossible to see on TV.”{2}',
+      'So the colour wasn’t picked for the people hitting the ball. It was picked for the people on the sofa.'
+    ],
+    notes: [
+      'The shade is known as “optic yellow”. In one poll, slightly more people called it green.',
+      'The All England Club counts David Attenborough among the people who inspired the switch. He worked at the BBC in the 1960s, when it was moving to colour.'
+    ]
+  },
+  {
+    id: 'stop-sign',
+    date: '2026-12-24T11:30:00-07:00',
+    cat: 'Design',
+    min: 1,
+    q: 'What color were most American stop signs before 1954?',
+    a: 'Yellow',
+    w: ['Blue', 'Green'],
+    src: [{ t: 'Stop sign history, AAA Northeast', u: 'https://magazine.northeast.aaa.com/daily/life/cars-trucks/auto-history/stop-sign-history/' }, { t: 'Were stop signs ever yellow?, Manual of Traffic Signs', u: 'https://trafficsign.us/yellowstop.html' }, { t: 'Stop sign, Wikipedia', u: 'https://en.wikipedia.org/wiki/Stop_sign' }],
+    title: 'Stop signs used to be yellow',
+    dek: 'Red was the obvious color. The trouble was finding a red that lasted outdoors.',
+    body: [
+      'The first American stop sign, put up in Detroit in 1915, was a white square with black letters. In the early 1920s highway officials gave it eight sides, so drivers could recognize it by its shape alone, even from behind.{1}',
+      'Color came next, and red lost. In 1924 officials settled on yellow for every sign that meant caution or danger, stop signs included. Red was too hard to see at night, and no red finish of the time would last long outdoors without fading.',
+      { fig: 'stop-sign-colors' },
+      'So for about 30 years, stop signs in nearly every state were yellow.{2} Then the paint caught up. By 1954 there were red finishes that didn’t fade, and the national sign manual switched to white letters on red. It finally matched the red that traffic lights had been using all along.'
+    ],
+    notes: [
+      'Shape was a code for danger. Railroad crossings, the most dangerous, got a circle. Stop signs, the next level down, got an octagon.',
+      'California was the exception. It already used red stop signs, made of porcelain enamel.'
+    ]
+  },
+  {
+    id: 'bluetooth',
+    date: '2026-12-24T11:30:00-07:00',
+    cat: 'Language',
+    min: 1,
+    q: 'Who is Bluetooth named after?',
+    a: 'A Viking king',
+    w: ['An engineer’s dog', 'A deep-sea fish'],
+    src: [{ t: 'Origin of the name, Bluetooth SIG', u: 'https://www.bluetooth.com/about-us/bluetooth-origin/' }, { t: 'Bluetooth, Wikipedia', u: 'https://en.wikipedia.org/wiki/Bluetooth' }, { t: 'Harald Bluetooth, Wikipedia', u: 'https://en.wikipedia.org/wiki/Harald_Bluetooth' }],
+    title: 'Bluetooth is named after a Viking king',
+    dek: 'Harald Bluetooth ruled Denmark a thousand years ago. His name was only meant to be a placeholder.',
+    body: [
+      'In the 1990s Ericsson, Intel and other companies were working on a short-range radio that would let phones and computers talk to each other without cables. For that to work, everyone had to agree on one standard.',
+      'In 1997 Jim Kardach of Intel suggested a temporary code name. He had been talking about Viking history with Sven Mattisson of Ericsson, and had read about Harald Bluetooth, the tenth-century king credited with uniting the Danes.{1} The new radio, he thought, would unite computers and phones in the same way.',
+      'A serious name was supposed to replace it. The favourite, PAN, already had tens of thousands of hits online. The other choice, RadioWire, couldn’t get through a trademark search in time for the launch. That left Bluetooth, and it caught on before anyone could change it.',
+      { fig: 'bluetooth-runes' },
+      'The king is in the logo too. That angular B is two runes laid on top of each other, the ones for H and B: Harald’s initials.{2}'
+    ],
+    notes: [
+      'The usual explanation for his nickname is a bad tooth that looked dark blue or black.',
+      'The runes are called Hagall and Bjarkan.'
+    ]
+  },
+  {
+    id: 'ketchup',
+    date: '2026-12-24T11:30:00-07:00',
+    cat: 'Food',
+    min: 1,
+    q: 'What was the original ketchup made from?',
+    a: 'Fermented fish',
+    w: ['Unripe tomatoes', 'Pickled plums'],
+    src: [{ t: 'How was ketchup invented?, National Geographic', u: 'https://www.nationalgeographic.com/culture/article/how-was-ketchup-invented' }, { t: 'There’s something fishy about ketchup, Smithsonian Magazine', u: 'https://www.smithsonianmag.com/smart-news/ketchup-fishy-origins-180963511/' }, { t: 'Ketchup, The Language of Food', u: 'http://languageoffood.blogspot.com/2009/09/ketchup.html' }],
+    title: 'Ketchup started out as fish sauce',
+    dek: 'The first ketchup had no tomatoes in it, and wouldn’t for more than a century.',
+    body: [
+      '“Tomato ketchup” sounds like saying the same thing twice. It didn’t always. The word most likely comes from Hokkien, a language of south-eastern China, where kê-tsiap was a sauce made from fermented fish.{1}',
+      'The British came across it in Asia and tried to copy the taste at home with what they had: anchovies, oysters, walnuts, mushrooms.{2} These ketchups were thin and dark, and went into soups and stews as well as over meat and fish.',
+      { fig: 'ketchup-bottle' },
+      'Tomatoes joined in America. The first known published recipe for tomato ketchup came from the scientist James Mease in 1812. It had spices and brandy in it, but no sugar and no vinegar. Those came later, and helped to stop it spoiling.{3}',
+      'By the time it had settled into the thick, sweet, red sauce we know, almost everything about ketchup had changed except the name.'
+    ],
+    notes: [
+      'The word’s origin is still argued over. This is the explanation given by the linguist Dan Jurafsky, among others.',
+      'Mushroom ketchup is said to have been a favourite of Jane Austen’s.',
+      'Henry J. Heinz started making ketchup in 1876. His company later switched to ripe tomatoes and much more vinegar, so it could leave out chemical preservatives.'
+    ]
+  },
+  {
+    id: 'bullet-train',
+    date: '2026-12-24T11:30:00-07:00',
+    cat: 'Engineering',
+    min: 2,
+    q: 'What does the nose of Japan’s 500 Series bullet train resemble?',
+    a: 'A kingfisher’s beak',
+    w: ['A swordfish’s bill', 'A falcon’s wing'],
+    src: [{ t: 'The story of Eiji Nakatsu, Japan for Sustainability', u: 'https://www.japanfs.org/en/news/archives/news_id027795.html' }, { t: '500 Series Shinkansen, Wikipedia', u: 'https://en.wikipedia.org/wiki/500_Series_Shinkansen' }],
+    title: 'This bullet train has a kingfisher’s beak',
+    dek: 'Fast trains were leaving tunnels with a boom. The engineer working on it happened to be a birdwatcher.',
+    body: [
+      'When engineers at JR West were developing a faster Shinkansen, Japan’s bullet train, speed wasn’t the hard part. Noise was. Half of the line from Osaka to Hakata runs through tunnels, and a train rushing into one pushes a wave of air ahead of it. The wave came out of the far end as a boom, strong enough to bring complaints from people 400 metres away.',
+      'Eiji Nakatsu, who was in charge of the test runs, was also a birdwatcher.{1} He asked himself whether any living thing had to cope with a sudden change in resistance. The kingfisher does. It dives from air into water to catch fish, and hardly makes a splash.',
+      'His team shot bullets of different shapes into a pipe, measured the pressure waves, and ran simulations on a supercomputer. The best shape turned out to be almost identical to a kingfisher’s beak.',
+      { fig: 'bullet-train-boom' },
+      'The 500 Series went into service in 1997 with a nose 15 metres long. By Nakatsu’s account, it cut air pressure by 30% and electricity use by 15%, while going 10% faster than the series before it.{2}'
+    ],
+    notes: [
+      'He belonged to the Wild Bird Society of Japan.',
+      'Owls helped too. Their feathers have tiny saw-teeth that break up noisy air, and the team copied them on the pantograph, the arm that collects power from the overhead wires.'
+    ]
+  },
+  {
+    id: 'play-doh',
+    date: '2026-12-24T11:30:00-07:00',
+    cat: 'Inventions',
+    min: 1,
+    q: 'What was Play-Doh first sold as?',
+    a: 'A wallpaper cleaner',
+    w: ['A putty for windows', 'A dough for bakers'],
+    src: [{ t: 'The accidental invention of Play-Doh, Smithsonian Magazine', u: 'https://www.smithsonianmag.com/innovation/accidental-invention-play-doh-180973527/' }, { t: 'The history of Play-Doh, The Strong National Museum of Play', u: 'https://www.museumofplay.org/blog/the-history-of-play-doh-good-clean-fun/' }, { t: 'Play-Doh, Wikipedia', u: 'https://en.wikipedia.org/wiki/Play-Doh' }],
+    title: 'Play-Doh was made to clean wallpaper',
+    dek: 'Coal fires left soot on the walls. When homes gave up coal, the cleaner needed a new job.',
+    body: [
+      'Homes heated with coal had a problem: soot settled on the wallpaper. In 1933 Kutol, a soap company in Cincinnati, began making a soft dough of water, salt and flour that you wiped over the wall to lift the dirt off.{1}',
+      'It kept the company going for 20 years. Then homes switched to cleaner oil, gas and electric heat, and the soot went away. So did the customers.',
+      'Joe McVicker was trying to save the business when his sister-in-law, Kay Zufall, read that wallpaper cleaner could be used to make decorations. She taught nursery school, and modeling clay was messy and hard for small hands. She tried the cleaner with her students instead, and they loved it.',
+      { fig: 'play-doh-soot' },
+      'Zufall and her husband came up with the name as well.{2} Play-Doh made its debut as a toy in 1956, and has since sold more than three billion cans.'
+    ],
+    notes: [
+      'It was made for the Kroger grocery chain. Noah McVicker, Joe’s uncle, worked out the recipe.',
+      'The McVickers had wanted to call it Rainbow Modeling Compound.'
+    ]
+  },
+  {
+    id: 'upside-down-light',
+    date: '2026-12-24T11:30:00-07:00',
+    cat: 'Places',
+    min: 2,
+    q: 'Why is one traffic light in Syracuse, New York, upside down?',
+    a: 'Irish residents wanted green on top',
+    w: ['A worker installed it the wrong way up', 'It was a test for color-blind drivers'],
+    src: [{ t: 'Tipp Hill’s green-on-top marker, Central Current', u: 'https://centralcurrent.org/sean-kirst-to-stone-thrower-descendants-tipp-hills-green-on-top-marker-celebrates-true-story/' }, { t: 'Green on Top, William G. Pomeroy Foundation', u: 'https://www.wgpfoundation.org/historic-markers/green-on-top/' }, { t: 'Tipperary Hill Heritage Memorial, Wikipedia', u: 'https://en.wikipedia.org/wiki/Tipperary_Hill_Heritage_Memorial' }],
+    title: 'In one corner of Syracuse, green sits above red',
+    dek: 'The story goes that the neighborhood kept breaking the traffic light until the city turned it over.',
+    body: [
+      'A traffic light has red at the top and green at the bottom. The famous exception hangs at Tompkins Street and Milton Avenue in Syracuse, New York, where green is on top.',
+      'The corner is on Tipperary Hill, home to a proud Irish community. When the city put up a signal there in the 1920s, the story goes, local boys saw British red sitting above Irish green and threw stones at the red lens until it broke. The city fixed it, and they broke it again. In the end the city gave in and flipped the light.{1}',
+      { fig: 'upside-down-light-flip' },
+      'How much of it happened just that way is hard to prove. A local columnist who went through the old records found almost nothing about the stone throwers, though families on the hill can still name the ones they’re descended from. The best evidence is the light itself.{2}',
+      'It’s still there, green over red. Every year, on the night before St. Patrick’s Day, someone paints a shamrock on the road beneath it.'
+    ],
+    notes: [
+      'Accounts disagree on when the switch happened, with years from 1924 to 1928.',
+      'A statue unveiled at the corner in 1997 shows an Irish family, with the father pointing out the light. His son has a slingshot in his back pocket.'
+    ]
+  },
+  {
+    id: 'smiley',
+    date: '2026-12-24T11:30:00-07:00',
+    cat: 'Language',
+    min: 1,
+    q: 'What was :-) first suggested for?',
+    a: 'Marking a message as a joke',
+    w: ['Signing off a love letter', 'Testing a new keyboard'],
+    src: [{ t: 'Smiley Lore, Scott E. Fahlman, Carnegie Mellon University', u: 'https://www.cs.cmu.edu/~sef/sefSmiley.htm' }, { t: 'Emoticon, Wikipedia', u: 'https://en.wikipedia.org/wiki/Emoticon' }],
+    title: 'The :-) was invented to label jokes',
+    dek: 'In 1982 a joke on a university message board was mistaken for a safety warning. Someone suggested a fix.',
+    body: [
+      'In the early 1980s, computer scientists at Carnegie Mellon University spent a lot of time on online message boards, and a lot of that time joking. The jokes kept going wrong. A few readers would miss the sarcasm and post long, angry replies, and the conversation would be buried. Once, a joke about a mercury spill in an elevator was taken as a real safety warning.',
+      'So people started suggesting ways to mark a joke, such as an asterisk or a percent sign. On September 19, 1982, Scott Fahlman proposed something you read with your head tilted: :-) for jokes, and :-( for anything serious.{1}',
+      { fig: 'smiley-tilt' },
+      'It spread to other universities, and within months there were lists of dozens of variations, Santa Claus and Abraham Lincoln included.{2}',
+      'Fahlman hadn’t kept a copy of his post, because it didn’t seem like a big deal. It was lost for years, until a team dug it out of old backup tapes just in time for its 20th birthday.'
+    ],
+    notes: [
+      'The sad face soon changed jobs, and came to mean unhappy or annoyed.',
+      'People had made one-off faces out of type long before this. Fahlman’s is the one that caught on.'
+    ]
+  },
+  {
+    id: 'bendy-straw',
+    date: '2026-12-24T11:20:00-07:00',
+    cat: 'Inventions',
+    min: 1,
+    q: 'What made the grooves in the first bendy straw?',
+    a: 'A screw and some dental floss',
+    w: ['Two little combs', 'A pencil sharpener blade'],
+    src: [{ t: 'The Straight Truth About the Flexible Drinking Straw, Smithsonian Lemelson Center', u: 'https://invention.si.edu/invention-stories/straight-truth-about-flexible-drinking-straw' }, { t: 'Drinking tube (US 2,094,268), Google Patents', u: 'https://patents.google.com/patent/US2094268A/en' }],
+    title: 'A screw and dental floss put the bend in a straw',
+    dek: 'Judith Friedman couldn’t quite reach her milkshake. Her father found a way to bring the straw to her.',
+    body: [
+      'At the Varsity Sweet Shop in San Francisco in the 1930s, Judith Friedman had a milkshake and a small problem. The paper straw stuck straight up out of the glass. From her spot at the counter she could hardly reach it. Her father Joseph, whose brother ran the shop, took the straw.{1}',
+      'He slipped a screw inside one end and wound dental floss around the outside. The floss pressed the paper into the grooves of the screw. When he took the screw out, the paper kept the creases. That little stretch could now bend over the rim of the glass without pinching the straw shut.',
+      { fig: 'bendy-straw-folds' },
+      'Friedman got a patent for his drinking tube in 1937. Ten years later he made his first sale, to a hospital. A patient lying in bed had much the same problem as a child at a soda counter: a drink within reach, but a straw pointing the wrong way.'
+    ],
+    notes: ['Years later, when a Smithsonian archivist came looking for Joseph’s papers, she found them in Judith’s garage.']
+  },
+  {
+    id: 'referee-cards',
+    date: '2026-12-24T11:21:00-07:00',
+    cat: 'Sports',
+    min: 1,
+    q: 'Where did football get the colours for its penalty cards?',
+    a: 'From a London traffic light',
+    w: ['From a pair of railway tickets', 'From the flags on a beach'],
+    src: [{ t: '1966 World Cup: Gripping tales and inspirational traffic lights, FIFA', u: 'https://inside.fifa.com/tournaments/mens/worldcup/1966england/news/1966-world-cup-gripping-tales-and-inspirational-traffic-lights-2812820' }, { t: 'Ken Aston, Wikipedia', u: 'https://en.wikipedia.org/wiki/Ken_Aston' }],
+    title: 'Football’s red card came from a traffic light',
+    dek: 'At the 1966 World Cup, one England player had to make a phone call to find out whether he’d been booked.',
+    body: [
+      'England’s Jack Charlton read in the paper that the referee had booked him during a World Cup match. This was news to Charlton. He rang the press office to check. He wasn’t the only one who’d had trouble understanding a decision at Wembley that day in 1966.',
+      'During the same quarter-final, referee Rudolf Kreitlein had ordered Argentina’s captain Antonio Rattín off the pitch. Kreitlein spoke no Spanish. Rattín spoke no German. Several minutes of argument later, Rattín left, but even the people commentating on the match were unsure what had happened.',
+      'Ken Aston, the English referee in charge of the tournament’s referees, had been there. The idea came to him at a traffic light on Kensington High Street in London. A referee could hold up yellow for a warning and red to tell a player to stop playing.{1}',
+      { fig: 'referee-cards-signal' },
+      'The cards made their World Cup debut in Mexico in 1970. Now a fan up in the stands could see a booking the moment it happened, and so could the player whose name was going in the book.'
+    ],
+    notes: ['Aston said his wife Hilda cut out cards small enough to fit in his shirt pocket.']
+  },
+  {
+    id: 'penny-black',
+    date: '2026-12-24T11:22:00-07:00',
+    cat: 'Design',
+    min: 1,
+    q: 'What do the corner letters on a Penny Black stamp tell you?',
+    a: 'Its place on the printed sheet',
+    w: ['The town where it was posted', 'The initials of its engraver'],
+    src: [{ t: 'The 1840 Penny Black, Smithsonian National Postal Museum', u: 'https://postalmuseum.si.edu/exhibition/the-queen%E2%80%99s-own-postal-reforms-that-transformed-the-mail-the-worlds-first-postage-stamps' }, { t: 'Penny Black, Wikipedia', u: 'https://en.wikipedia.org/wiki/Penny_Black' }],
+    title: 'The first postage stamp had an address of its own',
+    dek: 'Look below Queen Victoria’s chin on a Penny Black. The two tiny letters tell you where that stamp used to be.',
+    body: [
+      'On 5 May 1840 someone posted a letter to Miss Jones with a brand-new Penny Black on it. The sender paid cash anyway. Britain’s first adhesive postage stamp wouldn’t be valid until the following day. The Smithsonian has the letter, with Queen Victoria looking to the left and the price printed beneath her chin.',
+      'Look at a few of those black stamps side by side and something changes from one face to the next. Down in the bottom corners are two letters. Printers laid out the stamps in sheets of 240, in 20 rows of 12.{1} Each stamp carried its row on the left and its column on the right.',
+      { fig: 'penny-black-sheet' },
+      'So A A sat at the top left. One stamp to its right was A B. Just below that one was B B. A clerk could cut a stamp free, stick it to a letter and send it the length of Britain. You can still put it back in its old seat by reading those corners.'
+    ],
+    notes: ['A whole sheet cost one pound. A single row cost a shilling.']
+  },
+  {
+    id: 'tactile-paving',
+    date: '2026-12-24T11:31:00-07:00',
+    cat: 'Design',
+    min: 1,
+    q: 'What do the raised dots at the edge of a crossing tell a pedestrian?',
+    a: 'There’s an edge or hazard ahead',
+    w: ['The light is about to change', 'This is the direction to walk'],
+    src: [{ t: 'Did you know? Tactile blocks were born in Okayama (in Japanese), Okayama Prefectural Association for the Visually Impaired', u: 'https://www.ossk-33.jp/braille_block/' }, { t: 'Celebrating Seiichi Miyake, Google Doodles', u: 'https://doodles.google/doodle/celebrating-seiichi-miyake/' }],
+    title: 'A friend’s fading sight put bumps in the pavement',
+    dek: 'The first stretch went down near a school in Okayama. You could read the warning through the soles of your shoes.',
+    body: [
+      'At a street crossing, the pavement sometimes turns bumpy for the last step or two. Try standing still on that patch. You can feel where the pavement changes without once looking down. That was what a Japanese inventor named Seiichi Miyake wanted for a friend who was losing his sight.',
+      'In 1965 Miyake spent his own money developing paving blocks with raised patterns. On 18 March 1967 the first ones went into the ground at an intersection in Okayama, near a school for blind students.{1} A sign at eye level might tell a sighted person where the road began. These blocks put the message where a foot or the tip of a cane could find it.',
+      { fig: 'tactile-paving-patterns' },
+      'The two familiar patterns do different jobs. Long bars give a walker a direction to follow. Dots draw attention to a place that calls for caution, like a road crossing or the edge of a railway platform. They can tell you that you’ve reached the crossing. They don’t tell you when to cross.'
+    ],
+    notes: ['The road at that first crossing was National Route 2. That stretch is now part of Route 250.']
+  },
+  {
+    id: 'letter-case',
+    date: '2026-12-24T11:32:00-07:00',
+    cat: 'Language',
+    min: 1,
+    q: 'What was a “case” before we called capital letters uppercase?',
+    a: 'A tray of printing type',
+    w: ['A cover for a typewriter', 'A frame around a heading'],
+    src: [{ t: 'Fit to Print: Split-Level Storage Explains “Upper-Case” & “Lower-Case” Letters, 99% Invisible', u: 'https://99percentinvisible.org/article/fit-print-split-level-storage-explains-upper-case-lower-case-letters/' }, { t: 'The California job case, Briar Press', u: 'https://www.briarpress.org/typecase/about' }],
+    title: 'Uppercase letters lived in the upstairs tray',
+    dek: 'To set the word “Cat” by hand, a printer had to reach for the C in a different place from the a and the t.',
+    body: [
+      'Picture setting the word “Cat” one letter at a time. At a printer’s stand you’d pick up three pieces of type and put them in a little holder called a composing stick. You could get the a and the t from the case right in front of you. For the capital C you’d reach up.',
+      'Each case was a shallow tray divided into compartments. In a pair of cases, the small letters sat in the lower one, close to the printer’s hands because those letters did most of the work. The capitals went above and behind them. Upper case and lower case were directions to the pieces.{1}',
+      { fig: 'letter-case-trays' },
+      'In the nineteenth century, printers doing small jobs like trade cards took to cases that held both sets. In the popular California job case, the small letters went on the left and the capitals on the right. By then nobody needed to move the capitals upstairs to keep calling them uppercase.'
+    ],
+    notes: ['Even a space was a piece of metal. It sat too low to touch the ink or leave a mark on the page.']
+  },
+  {
+    id: 'granny-smith',
+    date: '2026-12-24T11:33:00-07:00',
+    cat: 'Food',
+    min: 1,
+    q: 'Who was the Granny Smith on the apple label?',
+    a: 'A grower who spotted a chance seedling',
+    w: ['A cook who won a pie competition', 'A grocer who shipped apples overseas'],
+    src: [{ t: 'Granny Smith apple appears, Australian Food Timeline', u: 'https://australianfoodtimeline.com.au/1868-granny-smith-apple-appears/' }, { t: 'Granny Smith, Wikipedia', u: 'https://en.wikipedia.org/wiki/Granny_Smith' }],
+    title: 'Granny Smith’s apple began as a chance seedling',
+    dek: 'Maria Ann Smith spotted a tree worth keeping. Saving its pips wouldn’t have been enough.',
+    body: [
+      'There really was a Granny Smith. Maria Ann Smith grew fruit near Sydney. In 1868, as a neighbour later recalled, she invited him and his father to look at a seedling growing beside a creek on her property. She’d thrown out the remains of some Tasmanian crab apples there. Now one of the trees was bearing fruit of its own.{1}',
+      'A pip from an apple is a poor way to get another apple just like it. The new tree can bear quite different fruit, which is how a seedling can surprise an orchardist in the first place. To keep a variety they like, growers graft a piece of the tree onto another tree’s roots. The graft goes on bearing the original kind of apple.',
+      { fig: 'granny-smith-graft' },
+      'Smith died in 1870, but other growers kept her apple going. At the Castle Hill show in 1891 it took a prize for cooking apples under the name “Granny Smith’s Seedling”. The supermarket label still tells you whose seedling it was.'
+    ],
+    notes: ['The creek story comes from a recollection published in 1924. Another version puts the seedling below her kitchen window.']
   }
 ];

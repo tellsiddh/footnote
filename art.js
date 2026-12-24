@@ -346,5 +346,240 @@ window.ART = {
       <g class="bite" fill="#ffd1dc"><circle cx="280" cy="84" r="26"/><circle cx="296" cy="118" r="20"/><circle cx="252" cy="62" r="20"/></g>
       <g class="drip" style="--d:.1s" fill="#e0a35c" stroke="#1d1b18" stroke-width="2"><circle cx="274" cy="130" r="5"/><circle cx="292" cy="146" r="4"/></g>
     </svg>`
+  },
+  'tennis-ball': {
+    tile: '#cfe3ff',
+    hint: 'Hit the ball',
+    svg: `<svg viewBox="0 0 400 300" role="img" aria-label="A tennis racket and a bright yellow ball">
+      <ellipse cx="170" cy="272" rx="96" ry="8" fill="#1d1b18" opacity=".12"/>
+      <g transform="rotate(38 200 150)">
+        <path d="M182 176l14 40h8l14-40" fill="none" stroke="#1d1b18" stroke-width="16" stroke-linejoin="round"/>
+        <path d="M182 176l14 40h8l14-40" fill="none" stroke="#ff5a3c" stroke-width="7" stroke-linejoin="round"/>
+        <rect x="190" y="208" width="20" height="78" rx="9" fill="#5b7fd6" stroke="#1d1b18" stroke-width="5"/>
+        <path d="M192 230l16 8M192 246l16 8M192 262l16 8" stroke="#1d1b18" stroke-width="3"/>
+        <ellipse cx="200" cy="112" rx="58" ry="74" fill="#fff" stroke="#1d1b18" stroke-width="18"/>
+        <ellipse cx="200" cy="112" rx="58" ry="74" fill="none" stroke="#ff5a3c" stroke-width="8"/>
+        <path d="M164 62v100M182 46v132M200 42v140M218 46v132M236 62v100M154 82h92M147 102h106M147 122h106M154 142h92" stroke="#1d1b18" stroke-width="2" opacity=".55"/>
+      </g>
+      <g class="ball">
+        <circle cx="92" cy="150" r="32" fill="#e4f04a" stroke="#1d1b18" stroke-width="5"/>
+        <path d="M72 127q18 22 2 47M114 128q-20 20-4 46" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      </g>
+    </svg>`
+  },
+  'stop-sign': {
+    tile: '#cdeedd',
+    hint: 'Drop the yellow',
+    svg: `<svg viewBox="0 0 400 300" role="img" aria-label="A yellow stop sign that falls away to show a red one">
+      <ellipse cx="200" cy="278" rx="60" ry="7" fill="#1d1b18" opacity=".12"/>
+      <rect x="191" y="190" width="18" height="88" rx="4" fill="#c9ced6" stroke="#1d1b18" stroke-width="5"/>
+      ${[['', '#ff5a3c', '#fff'], ['land', '#ffd36b', '#1d1b18']].map(([c, bg, ink]) => `<g class="${c}">
+        <path d="M165 34h70l50 50v70l-50 50h-70l-50-50V84z" fill="${bg}" stroke="#1d1b18" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M170 46h60l43 43v60l-43 43h-60l-43-43V89z" fill="none" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/>
+        <text x="200" y="136" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="46" font-weight="700" textLength="122" lengthAdjust="spacingAndGlyphs" fill="${ink}">STOP</text>
+      </g>`).join('')}
+    </svg>`
+  },
+  'bluetooth': {
+    tile: '#e3d7ff',
+    hint: 'Tip the crown',
+    svg: `<svg viewBox="0 0 400 300" role="img" aria-label="A bearded king with one blue tooth and a crown that tips up">
+      <path d="M96 282q8-62 104-62t104 62z" fill="#ff5a3c" stroke="#1d1b18" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M130 118h140v52q0 84-70 98-70-14-70-98z" fill="#e08a4a" stroke="#1d1b18" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M146 118h108v38q0 30-54 30t-54-30z" fill="#ffd8c2"/>
+      <path d="M130 118h140" stroke="#1d1b18" stroke-width="5" stroke-linecap="round"/>
+      <path d="M146 158q24-14 54 2 30-16 54-2-10 32-54 32t-54-32z" fill="#c9702f" stroke="#1d1b18" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M170 186h60q-4 32-30 32t-30-32z" fill="#7a2b22" stroke="#1d1b18" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M174 188h52v11h-52z" fill="#fff"/>
+      <rect x="200" y="188" width="14" height="15" rx="3" fill="#4f8dff" stroke="#1d1b18" stroke-width="3"/>
+      <g fill="#1d1b18"><circle cx="176" cy="136" r="6"/><circle cx="224" cy="136" r="6"/></g>
+      <path d="M192 150q8 8 16 0" fill="none" stroke="#1d1b18" stroke-width="4" stroke-linecap="round"/>
+      <g class="cap">
+        <path d="M134 118l-8-66 36 28 38-44 38 44 36-28-8 66z" fill="#ffd36b" stroke="#1d1b18" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="200" cy="96" r="8" fill="#ff5a3c" stroke="#1d1b18" stroke-width="3"/>
+        <g fill="#5b7fd6" stroke="#1d1b18" stroke-width="3"><circle cx="164" cy="101" r="6"/><circle cx="236" cy="101" r="6"/></g>
+      </g>
+      <g class="spark" fill="none" stroke="#4f8dff" stroke-width="6" stroke-linecap="round">
+        <path d="M300 122q16 22 0 44M318 106q28 38 0 76M100 122q-16 22 0 44M82 106q-28 38 0 76"/>
+      </g>
+    </svg>`
+  },
+  'ketchup': {
+    tile: '#ffeaa0',
+    hint: 'Shake the bottle',
+    svg: `<svg viewBox="0 0 400 300" role="img" aria-label="A bottle of ketchup with a fish on its label">
+      <ellipse cx="200" cy="276" rx="66" ry="8" fill="#1d1b18" opacity=".12"/>
+      <g class="wobble">
+        <path d="M178 66h44v34q0 14 14 28 16 16 16 40v88q0 16-16 16h-72q-16 0-16-16v-88q0-24 16-40 14-14 14-28z" fill="#e2402a" stroke="#1d1b18" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M162 158q2-14 12-24" fill="none" stroke="#ff9a86" stroke-width="6" stroke-linecap="round"/>
+        <rect x="172" y="32" width="56" height="38" rx="8" fill="#fff" stroke="#1d1b18" stroke-width="5"/>
+        <path d="M186 42v18M200 42v18M214 42v18" stroke="#1d1b18" stroke-width="3" stroke-linecap="round"/>
+        <path d="M148 178h104v66H148z" fill="#fff8e8" stroke="#1d1b18" stroke-width="5"/>
+        <path d="M222 211l18-15v30zM164 211q26-28 62 0-36 28-62 0z" fill="#5b7fd6" stroke="#1d1b18" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="180" cy="207" r="3.5" fill="#1d1b18"/>
+        <path d="M194 202q6 9 0 18" fill="none" stroke="#1d1b18" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </svg>`
+  },
+  'bullet-train': {
+    tile: '#ffd8c2',
+    hint: 'Send the train',
+    svg: `<svg viewBox="0 0 400 300" role="img" aria-label="A long-nosed bullet train leaving a tunnel, watched by a kingfisher with the same shape of beak">
+      <path d="M30 246h340" stroke="#1d1b18" stroke-width="6" stroke-linecap="round"/>
+      <path d="M50 254v10M90 254v10M130 254v10M170 254v10M210 254v10M250 254v10M290 254v10M330 254v10" stroke="#1d1b18" stroke-width="4" stroke-linecap="round"/>
+      <g class="snail">
+        <path d="M60 164h110q56 4 134 60 6 8-6 10H60z" fill="#fff" stroke="#1d1b18" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M62 208h214l22 16q4 8-4 8H62z" fill="#5b7fd6"/>
+        <path d="M60 164h110q56 4 134 60 6 8-6 10H60z" fill="none" stroke="#1d1b18" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M184 174q26 6 46 20h-40q-8 0-8-8z" fill="#1d1b18"/>
+        <g fill="#8ec5ff" stroke="#1d1b18" stroke-width="3"><rect x="118" y="178" width="20" height="16" rx="4"/><rect x="148" y="178" width="20" height="16" rx="4"/></g>
+      </g>
+      <path d="M34 246V130q0-40 40-40 36 0 36 40v116z" fill="#8cc56a" stroke="#1d1b18" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M96 246V142q0-24-20-24" fill="none" stroke="#1d1b18" stroke-width="4" opacity=".35"/>
+      <path d="M216 112h150" stroke="#8a5a36" stroke-width="10" stroke-linecap="round"/>
+      <path d="M216 112h150" stroke="#1d1b18" stroke-width="3" transform="translate(0 6)" stroke-linecap="round"/>
+      <path d="M270 106q-26-2-22-34 4-32 36-32 24 0 26 24 0 40-40 42z" fill="#4f8dff" stroke="#1d1b18" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M272 104q-8-20 8-32 16 0 28 0-4 30-36 32z" fill="#ff9a4a" stroke="#1d1b18" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M306 54l58 18-56 4z" fill="#1d1b18" stroke="#1d1b18" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="292" cy="58" r="4.5" fill="#1d1b18"/>
+      <path d="M252 92l-16 26" stroke="#4f8dff" stroke-width="9" stroke-linecap="round"/>
+    </svg>`
+  },
+  'play-doh': {
+    tile: '#ffd1dc',
+    hint: 'Pop the lid',
+    svg: `<svg viewBox="0 0 400 300" role="img" aria-label="A yellow tub of soft red modeling dough with a lid that pops off">
+      <ellipse cx="200" cy="270" rx="92" ry="9" fill="#1d1b18" opacity=".12"/>
+      <path d="M140 130q-4-44 30-40 10-20 34-14 28-8 34 16 28 0 22 38z" fill="#ff5a3c" stroke="#1d1b18" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M166 106q6-12 18-10" fill="none" stroke="#ff9a86" stroke-width="6" stroke-linecap="round"/>
+      <path d="M130 122h140v128q0 16-16 16H146q-16 0-16-16z" fill="#ffd36b" stroke="#1d1b18" stroke-width="5" stroke-linejoin="round"/>
+      <g fill="#fff" stroke="#1d1b18" stroke-width="4" stroke-linejoin="round"><path d="M200 156l12 25 27 4-20 19 5 27-24-13-24 13 5-27-20-19 27-4z"/></g>
+      <g class="cap">
+        <path d="M134 74q0-12 12-12h108q12 0 12 12v28H134z" fill="#5b7fd6"/>
+        <rect x="122" y="96" width="156" height="30" rx="10" fill="#5b7fd6" stroke="#1d1b18" stroke-width="5"/>
+        <path d="M134 98V74q0-12 12-12h108q12 0 12 12v24" fill="none" stroke="#1d1b18" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M148 76h40" stroke="#9db6ff" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <g class="spark" stroke="#1d1b18" stroke-width="5" stroke-linecap="round"><path d="M92 118l-20-8M96 90L80 74M308 118l20-8M304 90l16-16"/></g>
+    </svg>`
+  },
+  'upside-down-light': {
+    tile: '#cfe3ff',
+    hint: 'Light the green',
+    svg: `<svg viewBox="0 0 400 300" role="img" aria-label="A traffic light with green at the top and red at the bottom, beside a shamrock">
+      <path d="M40 34h320" stroke="#1d1b18" stroke-width="5" stroke-linecap="round"/>
+      <path d="M200 34v22" stroke="#1d1b18" stroke-width="8"/>
+      <rect x="150" y="54" width="100" height="220" rx="22" fill="#ffd36b" stroke="#1d1b18" stroke-width="5"/>
+      <circle class="glow" cx="200" cy="96" r="42" fill="#c9f7a8"/>
+      <circle cx="200" cy="96" r="26" fill="#5fae45" stroke="#1d1b18" stroke-width="5"/>
+      <circle cx="200" cy="164" r="26" fill="#ffb03a" stroke="#1d1b18" stroke-width="5"/>
+      <circle cx="200" cy="232" r="26" fill="#ff5a3c" stroke="#1d1b18" stroke-width="5"/>
+      <path d="M186 88q4-8 12-10M186 156q4-8 12-10M186 224q4-8 12-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+      <g class="wobble" stroke="#1d1b18" stroke-width="5" stroke-linejoin="round">
+        <path d="M312 176q4 34-12 56" fill="none" stroke-width="7" stroke-linecap="round"/>
+        <g fill="#8cc56a"><path d="M312 172q-34-18-24-38 12-16 24 2 12-18 24-2 10 20-24 38z"/><path d="M312 172q-18 34-38 24-16-12 2-24-18-12-2-24 20-10 38 24z"/><path d="M312 172q18 34 38 24 16-12-2-24 18-12 2-24-20-10-38 24z"/></g>
+      </g>
+      <g class="spark" stroke="#5fae45" stroke-width="5" stroke-linecap="round"><path d="M134 74l-20-10M130 98h-24M134 122l-20 10"/></g>
+    </svg>`
+  },
+  'smiley': {
+    tile: '#ffeaa0',
+    hint: 'Tell a joke',
+    svg: `<svg viewBox="0 0 400 300" role="img" aria-label="An old computer screen showing a sideways smiley face made of a colon, a hyphen and a bracket">
+      <ellipse cx="200" cy="276" rx="110" ry="8" fill="#1d1b18" opacity=".12"/>
+      <path d="M160 222h80l12 46H148z" fill="#d8d2c8" stroke="#1d1b18" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="84" y="40" width="232" height="188" rx="22" fill="#f4efe6" stroke="#1d1b18" stroke-width="5"/>
+      <rect x="106" y="62" width="188" height="130" rx="16" fill="#24382c" stroke="#1d1b18" stroke-width="5"/>
+      <path d="M122 82h54M122 96h34" stroke="#8cc56a" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+      <circle cx="288" cy="210" r="5" fill="#8cc56a" stroke="#1d1b18" stroke-width="3"/>
+      <g class="wobble">
+        <g fill="#b6f08a"><circle cx="164" cy="122" r="9"/><circle cx="164" cy="152" r="9"/></g>
+        <path d="M184 137h26M228 108q24 29 0 58" fill="none" stroke="#b6f08a" stroke-width="11" stroke-linecap="round"/>
+      </g>
+      <g class="spark" stroke="#ff5a3c" stroke-width="5" stroke-linecap="round"><path d="M330 60l16-16M336 88h22M304 30l4-20M70 60L54 44M64 88H42"/></g>
+    </svg>`
+  },
+  'bendy-straw': {
+    tile: '#cdeedd',
+    hint: 'Stir the shake',
+    svg: `<svg viewBox="0 0 400 300" role="img" aria-label="A pink milkshake with a paper straw bent over the rim">
+      <ellipse cx="197" cy="256" rx="78" ry="9" fill="#1d1b18" opacity=".12"/>
+      <g stroke="#1d1b18" stroke-width="5" stroke-linejoin="round">
+        <g class="wobble"><path d="M185 168l19-96 57-37 9 15-51 33-16 88z" fill="#fff"/>
+          <path d="M201 85l17 4m-16-13 18 8m-15-15 18 11m-11-16 15 13" fill="none" stroke="#ff5a3c" stroke-width="3"/></g>
+        <path d="M125 120h142l-20 110q-3 17-20 17h-62q-17 0-20-17z" fill="#ffa4b6"/>
+        <rect x="120" y="114" width="152" height="16" rx="8" fill="#fff"/>
+        <path d="M150 146l12 70m18-70 4 78" fill="none" stroke="#ffe4eb" stroke-linecap="round"/>
+      </g>
+    </svg>`
+  },
+  'referee-cards': {
+    tile: '#cfe3ff',
+    hint: 'Show the cards',
+    svg: `<svg viewBox="0 0 400 300" role="img" aria-label="A referee’s yellow and red cards peeking out of a shirt pocket">
+      <ellipse cx="200" cy="260" rx="83" ry="9" fill="#1d1b18" opacity=".12"/>
+      <g stroke="#1d1b18" stroke-width="5" stroke-linejoin="round">
+        <g class="wobble"><rect x="135" y="61" width="79" height="122" rx="8" transform="rotate(-16 174 170)" fill="#ffd36b"/>
+          <rect x="193" y="52" width="79" height="122" rx="8" transform="rotate(13 232 170)" fill="#ff5a3c"/></g>
+        <path d="M117 151h166v63q0 12-13 17l-70 22-70-22q-13-5-13-17z" fill="#3b3c49"/>
+        <path d="M127 160h146v52q0 5-8 9l-65 20-65-20q-8-4-8-9z" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 5"/>
+      </g>
+    </svg>`
+  },
+  'penny-black': {
+    tile: '#ffeaa0',
+    hint: 'Spot the letters',
+    svg: `<svg viewBox="0 0 400 300" role="img" aria-label="A black stamp with Queen Victoria’s profile and a letter B in each bottom corner">
+      <ellipse cx="200" cy="262" rx="80" ry="9" fill="#1d1b18" opacity=".12"/>
+      <g transform="rotate(-5 200 150)"><path d="M111 40h178v210H111z" fill="#fff7e1" stroke="#1d1b18" stroke-width="5"/>
+        <path d="M120 48h160v193H120z" fill="#292825"/>
+        <ellipse cx="200" cy="138" rx="61" ry="74" fill="none" stroke="#e9d8bc" stroke-width="3"/>
+        <path d="M161 195q22-7 21-28l-14-2q-6-2-5-12l-7-4 7-8-10-3 12-18q-2-28 24-40 25-10 43 8 14 12 12 28 15 17 1 30-3 9-16 8-10 18 7 39l-26 9z" fill="#fff4d9"/>
+        <path d="M167 106l7-18 5 5 7-17 7 10 12-13 2 15" fill="#e9d8bc" stroke="#292825" stroke-width="3"/>
+        <path d="M126 209h148" stroke="#fff4d9" stroke-width="3"/>
+        <g fill="#fff" font-family="Georgia, serif" font-weight="bold" text-anchor="middle"><text x="200" y="67" font-size="17">POSTAGE</text><text x="200" y="230" font-size="15">ONE PENNY</text><g font-size="21"><text x="135" y="232">B</text><text x="265" y="232">B</text></g></g>
+        <g class="glow" fill="none" stroke="#ffbd55" stroke-width="4"><circle cx="135" cy="224" r="14"/><circle cx="265" cy="224" r="14"/></g>
+      </g>
+    </svg>`
+  },
+  'tactile-paving': {
+    tile: '#cfe3ff',
+    hint: 'Tap the tile',
+    svg: `<svg viewBox="0 0 400 300" role="img" aria-label="The tip of a white cane touching a paving block covered in raised yellow dots">
+      <ellipse cx="204" cy="248" rx="135" ry="10" fill="#1d1b18" opacity=".12"/>
+      <g stroke="#1d1b18" stroke-width="5" stroke-linejoin="round">
+        <path d="M59 198l83-92 199 39v16l-83 87-199-34z" fill="#d59a3d"/>
+        <path d="M59 198l83-92 199 39-83 89z" fill="#ffd36b"/>
+        ${Array.from({length:16},(_,i)=>`<ellipse cx="${143+(i%4)*46-Math.floor(i/4)*17}" cy="${125+(i%4)*9+Math.floor(i/4)*19}" rx="9" ry="5" fill="#ffeaa0" stroke-width="2.5"/>`).join('')}
+        <g class="press"><path d="M305 30l9 6-103 125-9-7z" fill="#fff"/><path d="M228 126l9 6-26 29-9-7z" fill="#ff5a3c"/><ellipse cx="203" cy="160" rx="10" ry="8" fill="#343434"/></g>
+      </g>
+    </svg>`
+  },
+  'letter-case': {
+    tile: '#ffd8c2',
+    hint: 'Lift the capital',
+    svg: `<svg viewBox="0 0 400 300" role="img" aria-label="Two metal pieces of printing type, one with a capital A and one with a small a">
+      <ellipse cx="200" cy="244" rx="118" ry="10" fill="#1d1b18" opacity=".12"/>
+      <g stroke="#1d1b18" stroke-width="5" stroke-linejoin="round">
+        <g class="watch"><path d="M86 102l23-22h83v125l-23 23H86z" fill="#6b7993"/><path d="M86 102h83v126H86z" fill="#adbbd0"/><path d="M169 102l23-22"/>
+          <text x="127" y="196" fill="#1d1b18" stroke="none" font-family="Georgia,serif" font-weight="bold" font-size="79" text-anchor="middle">A</text></g>
+        <path d="M204 119l23-22h80v111l-23 23h-80z" fill="#6b7993"/><path d="M204 119h80v112h-80z" fill="#c9d4e5"/><path d="M284 119l23-22"/>
+        <text transform="translate(488 0) scale(-1 1)" x="244" y="201" fill="#1d1b18" stroke="none" font-family="Georgia,serif" font-weight="bold" font-size="74" text-anchor="middle">a</text>
+      </g>
+    </svg>`
+  },
+  'granny-smith': {
+    tile: '#e3d7ff',
+    hint: 'Roll the apple',
+    svg: `<svg viewBox="0 0 400 300" role="img" aria-label="A bright green apple with a curved brown stem and a single leaf">
+      <ellipse cx="201" cy="251" rx="76" ry="9" fill="#1d1b18" opacity=".12"/>
+      <g class="wobble" stroke="#1d1b18" stroke-width="5" stroke-linejoin="round">
+        <path d="M201 113q-9-40 15-64l9 5q-21 27-16 59z" fill="#9c643f"/>
+        <path d="M203 90q-34 0-47-43 43 0 47 43z" fill="#599958"/>
+        <path d="M201 105c-48-30-98 0-94 51 3 44 27 93 59 88q24-10 39-2c36 15 69-29 82-69 19-60-25-98-69-73q-12 7-17 5z" fill="#a4d85e"/>
+        <path d="M132 148q1-19 18-28" fill="none" stroke="#f3ffd7" stroke-width="9" stroke-linecap="round"/>
+        <g fill="#e5ed9d" stroke="none"><circle cx="250" cy="161" r="3"/><circle cx="259" cy="178" r="2.5"/><circle cx="241" cy="187" r="2.5"/></g>
+      </g>
+    </svg>`
   }
 };

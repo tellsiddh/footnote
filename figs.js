@@ -829,5 +829,333 @@ Object.assign(window.FIGS, {
 .f-chocolate-chip-cookie-chips .pick{opacity:0;transition:opacity .3s}
 .f-chocolate-chip-cookie-chips[data-step="1"] .pick{opacity:1;animation:f-chocolate-chip-cookie-chips-jab .5s ease-in-out 3}
 @keyframes f-chocolate-chip-cookie-chips-jab{50%{transform:translate(-10px,16px)}}`
+  },
+  'tennis-ball-screen': {
+    steps: [
+      'Lawn tennis was first played with white or black balls.',
+      'In 1972 yellow joined the rules, because viewers could see it better.',
+      'Wimbledon stayed with white, which the grass stained green, until 1986.'
+    ],
+    svg: `<svg viewBox="0 0 400 220" role="img" aria-label="A television showing a tennis court, beside a ball that changes from white to yellow, then to white stained with green">
+      <path d="M92 34L70 10M116 34l22-24" stroke="#1d1b18" stroke-width="5" stroke-linecap="round"/>
+      <rect x="20" y="32" width="216" height="160" rx="18" fill="#e08a4a" stroke="#1d1b18" stroke-width="5"/>
+      <rect x="36" y="48" width="150" height="128" rx="14" fill="#7fb95e" stroke="#1d1b18" stroke-width="4"/>
+      <path d="M52 164l20-100h78l20 100M44 126h134" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+      <path d="M40 110h142" stroke="#1d1b18" stroke-width="4"/>
+      <g fill="#fff" stroke="#1d1b18" stroke-width="3"><circle cx="211" cy="72" r="10"/><circle cx="211" cy="104" r="10"/></g>
+      <path d="M202 136h18M202 148h18M202 160h18" stroke="#1d1b18" stroke-width="3" stroke-linecap="round"/>
+      <path d="M50 192v12M206 192v12" stroke="#1d1b18" stroke-width="6" stroke-linecap="round"/>
+      <circle class="fx-small fx-felt" cx="80" cy="88" r="7" stroke="#1d1b18" stroke-width="2"/>
+      <circle class="fx-felt" cx="318" cy="112" r="58" stroke="#1d1b18" stroke-width="5"/>
+      <g class="fx-stain" fill="#7fb95e"><path d="M284 86q14-16 28-6 8 12-8 18-18 8-20-12zM326 130q20-10 28 4 0 18-18 18-18-4-10-22z"/><circle cx="296" cy="136" r="8"/><circle cx="346" cy="92" r="7"/></g>
+      <path class="fx-seam" d="M282 68q34 42 2 90M356 68q-36 42-4 90" fill="none" stroke-width="6" stroke-linecap="round"/>
+    </svg>`,
+    css: `.f-tennis-ball-screen .fx-felt{fill:#fff;transition:fill .5s}
+.f-tennis-ball-screen .fx-seam{stroke:#c9ced6;transition:stroke .5s}
+.f-tennis-ball-screen[data-step="1"] .fx-felt{fill:#e4f04a}
+.f-tennis-ball-screen[data-step="1"] .fx-seam{stroke:#fff}
+.f-tennis-ball-screen .fx-stain{opacity:0;transition:opacity .5s}
+.f-tennis-ball-screen[data-step="2"] .fx-stain{opacity:.75}
+.f-tennis-ball-screen[data-step="2"] .fx-small{fill:#d5e8c8}
+.f-tennis-ball-screen .fx-small{animation:f-tennis-ball-screen-rally 1.8s ease-in-out infinite alternate}
+@keyframes f-tennis-ball-screen-rally{50%{transform:translate(34px,-14px)}100%{transform:translate(62px,62px)}}`
+  },
+  'stop-sign-colors': {
+    steps: [
+      'The first, in Detroit in 1915, was a white square with black letters.',
+      'From the 1920s most were yellow octagons. Red faded, and was hard to see at night.',
+      'In 1954, with red finishes that lasted, the standard became red.'
+    ],
+    svg: `<svg viewBox="0 0 400 230" role="img" aria-label="A stop sign changing from a white square to a yellow octagon to a red octagon">
+      <rect x="192" y="160" width="16" height="62" fill="#c9ced6" stroke="#1d1b18" stroke-width="4"/>
+      ${[
+        ['a', 'M134 24h132v132H134z', '#fff', '#1d1b18'],
+        ['b', 'M171 18h58l43 43v58l-43 43h-58l-43-43V61z', '#ffd36b', '#1d1b18'],
+        ['c', 'M171 18h58l43 43v58l-43 43h-58l-43-43V61z', '#ff5a3c', '#fff']
+      ].map(([k, d, bg, ink]) => `<g class="fx-s fx-${k}"><path d="${d}" fill="${bg}" stroke="#1d1b18" stroke-width="5" stroke-linejoin="round"/><text x="200" y="104" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="40" font-weight="700" textLength="106" lengthAdjust="spacingAndGlyphs" fill="${ink}">STOP</text></g>`).join('')}
+      <path d="M52 200h112M236 200h112" stroke="#1d1b18" stroke-width="4" stroke-linecap="round"/>
+      <g font-family="DM Sans, system-ui, sans-serif" font-size="18" font-weight="700" fill="#1d1b18" text-anchor="middle">${[['a', 60, '1915'], ['b', 60, '1920s'], ['c', 60, '1954']].map(([k, x, t]) => `<text class="fx-y fx-y${k}" x="${x}" y="96">${t}</text>`).join('')}</g>
+    </svg>`,
+    css: `.f-stop-sign-colors .fx-s{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.7) rotate(-20deg);transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .25s}
+.f-stop-sign-colors .fx-y{opacity:0;transition:opacity .3s}
+.f-stop-sign-colors[data-step="0"] .fx-a,.f-stop-sign-colors[data-step="1"] .fx-b,.f-stop-sign-colors[data-step="2"] .fx-c{opacity:1;transform:none}
+.f-stop-sign-colors[data-step="0"] .fx-ya,.f-stop-sign-colors[data-step="1"] .fx-yb,.f-stop-sign-colors[data-step="2"] .fx-yc{opacity:1}`
+  },
+  'bluetooth-runes': {
+    steps: [
+      'Hagall is the rune for H.',
+      'Bjarkan is the rune for B.',
+      'Lay one over the other and you have the logo.'
+    ],
+    svg: `<svg viewBox="0 0 400 220" role="img" aria-label="The runes for H and B sliding together to form the Bluetooth logo">
+      <rect class="fx-badge" x="140" y="14" width="120" height="192" rx="58" fill="#4f8dff" stroke="#1d1b18" stroke-width="5"/>
+      <g fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+        <path class="fx-h" d="M200 44v132M164 80l72 60M164 140l72-60"/>
+        <path class="fx-b" d="M200 44v132l36-36-36-30 36-30z"/>
+      </g>
+      <g font-family="DM Sans, system-ui, sans-serif" font-size="22" font-weight="700" fill="#1d1b18" text-anchor="middle"><text class="fx-lh" x="100" y="212">H</text><text class="fx-lb" x="300" y="212">B</text></g>
+    </svg>`,
+    css: `.f-bluetooth-runes .fx-h,.f-bluetooth-runes .fx-b{stroke:#1d1b18;transition:transform .7s cubic-bezier(.3,1.2,.5,1),opacity .3s,stroke .4s}
+.f-bluetooth-runes .fx-h{transform:translateX(-100px)}
+.f-bluetooth-runes .fx-b{transform:translateX(100px)}
+.f-bluetooth-runes[data-step="0"] .fx-b,.f-bluetooth-runes[data-step="0"] .fx-lb{opacity:.12}
+.f-bluetooth-runes .fx-lh,.f-bluetooth-runes .fx-lb{transition:opacity .3s}
+.f-bluetooth-runes[data-step="2"] .fx-h,.f-bluetooth-runes[data-step="2"] .fx-b{transform:none;stroke:#fff}
+.f-bluetooth-runes[data-step="2"] .fx-lh,.f-bluetooth-runes[data-step="2"] .fx-lb{opacity:0}
+.f-bluetooth-runes .fx-badge{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.6);transition:transform .5s .2s cubic-bezier(.3,1.5,.5,1),opacity .3s .2s}
+.f-bluetooth-runes[data-step="2"] .fx-badge{opacity:1;transform:none}`
+  },
+  'ketchup-bottle': {
+    steps: [
+      'The first kê-tsiap was a sauce made from fermented fish.',
+      'British cooks imitated it with things like mushrooms and walnuts.',
+      'In 1812 a recipe was published with tomatoes.'
+    ],
+    svg: `<svg viewBox="0 0 400 220" role="img" aria-label="A bottle whose sauce changes from fish to mushroom to tomato">
+      <path d="M40 204h320" stroke="#1d1b18" stroke-width="5" stroke-linecap="round"/>
+      <path class="fx-sauce" d="M256 78v14q0 12 12 22 12 12 12 30v44q0 14-14 14h-56q-14 0-14-14v-44q0-18 12-30 12-10 12-22V78z" stroke="none"/>
+      <path d="M220 44h36v48q0 12 12 22 12 12 12 30v44q0 14-14 14h-56q-14 0-14-14v-44q0-18 12-30 12-10 12-22z" fill="none" stroke="#1d1b18" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="214" y="18" width="48" height="28" rx="7" fill="#fff" stroke="#1d1b18" stroke-width="4"/>
+      <path d="M208 150q2-12 10-18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+      <path d="M150 122h28m-9-9 9 9-9 9" fill="none" stroke="#1d1b18" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <g class="fx-i fx-i0" stroke="#1d1b18" stroke-width="4" stroke-linejoin="round"><path d="M108 122l28-22v44zM36 122q36-42 82 0-46 42-82 0z" fill="#5b7fd6"/><circle cx="58" cy="116" r="4" fill="#1d1b18" stroke="none"/><path d="M78 108q9 14 0 28" fill="none" stroke-linecap="round"/></g>
+      <g class="fx-i fx-i1" stroke="#1d1b18" stroke-width="4" stroke-linejoin="round"><path d="M70 122h28l4 42q-18 10-36 0z" fill="#fff4dd"/><path d="M36 124q0-46 48-46t48 46q-48 12-96 0z" fill="#b98a5e"/><g fill="#fff4dd" stroke="none"><circle cx="68" cy="100" r="6"/><circle cx="96" cy="94" r="7"/><circle cx="110" cy="112" r="4"/></g></g>
+      <g class="fx-i fx-i2" stroke="#1d1b18" stroke-width="4" stroke-linejoin="round"><path d="M84 94q46-20 50 26 0 44-50 44t-50-44q4-46 50-26z" fill="#ff5a3c"/><path d="M84 96l-24-8 16-4 2-14 10 12 18-6-8 14z" fill="#8cc56a"/><path d="M50 118q2-12 10-14" fill="none" stroke="#ff9a86" stroke-width="5" stroke-linecap="round"/></g>
+    </svg>`,
+    css: `.f-ketchup-bottle .fx-sauce{fill:#c98a3a;transition:fill .7s}
+.f-ketchup-bottle[data-step="1"] .fx-sauce{fill:#5b3a24}
+.f-ketchup-bottle[data-step="2"] .fx-sauce{fill:#e2402a}
+.f-ketchup-bottle .fx-i{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.4);transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .25s}
+.f-ketchup-bottle[data-step="0"] .fx-i0,.f-ketchup-bottle[data-step="1"] .fx-i1,.f-ketchup-bottle[data-step="2"] .fx-i2{opacity:1;transform:none}`
+  },
+  'bullet-train-boom': {
+    steps: [
+      'A fast train pushes a wave of air through a tunnel, and it leaves with a boom.',
+      'A kingfisher dives from air into water and hardly makes a splash.',
+      'A nose shaped like its beak slips into the tunnel more gently.'
+    ],
+    svg: `<svg viewBox="0 0 400 220" role="img" aria-label="A blunt train causing a boom at a tunnel exit, a kingfisher diving into water, and a long-nosed train with only a small wave">
+      <g class="fx-rail">
+        <path d="M14 182h372" stroke="#1d1b18" stroke-width="5" stroke-linecap="round"/>
+        <g class="fx-t fx-blunt"><path d="M-60 118h118q34 0 34 34v26H-60z" fill="#fff" stroke="#1d1b18" stroke-width="5" stroke-linejoin="round"/><path d="M-58 158H90v18H-58z" fill="#5b7fd6"/><path d="M62 128q18 2 20 20H62z" fill="#1d1b18"/></g>
+        <g class="fx-t fx-beak"><path d="M-60 118h60q50 2 112 48 6 10-6 12H-60z" fill="#fff" stroke="#1d1b18" stroke-width="5" stroke-linejoin="round"/><path d="M-58 158H98l8 8q4 10-4 10H-58z" fill="#5b7fd6"/><path d="M12 126q20 4 38 18H18q-6 0-6-6z" fill="#1d1b18"/></g>
+        <path d="M150 182V98q0-22 22-22h100q22 0 22 22v84z" fill="#8cc56a" stroke="#1d1b18" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M150 182v-58q0-14 12-14t12 14v58z" fill="#1d1b18"/>
+        <g class="fx-boom" fill="none" stroke="#ff5a3c" stroke-width="7" stroke-linecap="round"><path d="M312 116q16 24 0 48"/><path d="M332 102q28 38 0 76"/><path d="M352 88q40 52 0 100"/></g>
+        <path class="fx-hush" d="M312 126q10 16 0 32" fill="none" stroke="#5b7fd6" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <g class="fx-bird">
+        <path d="M30 138q20-12 42 0t42 0 42 0 42 0 42 0 42 0 42 0 42 0v72H30z" fill="#8ec5ff" stroke="#1d1b18" stroke-width="4" stroke-linejoin="round"/>
+        <g class="fx-dive"><g transform="translate(200 82) rotate(58)">
+          <path d="M-52-8l-30-12 6 20-8 16 32-8z" fill="#4f8dff" stroke="#1d1b18" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M-58 0q20-32 62-24 28 4 32 24-8 22-34 24-42 2-60-24z" fill="#4f8dff" stroke="#1d1b18" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M-40 10q30 6 62-2 2 14-22 16-28 0-40-14z" fill="#ff9a4a"/>
+          <path d="M34-10L92 2 34 12z" fill="#1d1b18" stroke="#1d1b18" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="20" cy="-8" r="4" fill="#1d1b18"/>
+        </g></g>
+        <path class="fx-drops" d="M222 126l-6-12M262 126l6-12" stroke="#1d1b18" stroke-width="4" stroke-linecap="round"/>
+      </g>
+    </svg>`,
+    css: `.f-bullet-train-boom .fx-rail,.f-bullet-train-boom .fx-bird,.f-bullet-train-boom .fx-t{transition:opacity .35s}
+.f-bullet-train-boom .fx-bird,.f-bullet-train-boom .fx-beak,.f-bullet-train-boom .fx-hush{opacity:0}
+.f-bullet-train-boom[data-step="1"] .fx-rail{opacity:0}
+.f-bullet-train-boom[data-step="1"] .fx-bird{opacity:1}
+.f-bullet-train-boom[data-step="2"] .fx-blunt,.f-bullet-train-boom[data-step="2"] .fx-boom{opacity:0}
+.f-bullet-train-boom[data-step="2"] .fx-beak{opacity:1}
+.f-bullet-train-boom .fx-boom path{animation:f-bullet-train-boom-out 1.2s ease-out infinite}
+.f-bullet-train-boom .fx-boom path:nth-child(2){animation-delay:.15s}
+.f-bullet-train-boom .fx-boom path:nth-child(3){animation-delay:.3s}
+.f-bullet-train-boom[data-step="2"] .fx-hush{opacity:.8}
+.f-bullet-train-boom .fx-dive{transform:translate(-44px,-70px)}
+.f-bullet-train-boom[data-step="1"] .fx-dive{transform:none;transition:transform .6s .2s ease-in}
+.f-bullet-train-boom .fx-drops{opacity:0}
+.f-bullet-train-boom[data-step="1"] .fx-drops{opacity:1;transition:opacity .2s .8s}
+@keyframes f-bullet-train-boom-out{0%{opacity:.2;transform:translateX(-8px)}40%{opacity:1}100%{opacity:.2;transform:translateX(6px)}}`
+  },
+  'play-doh-soot': {
+    steps: [
+      'Coal fires left a layer of soot on the wallpaper.',
+      'Wiping a lump of soft dough over it lifted the soot off.',
+      'Once homes gave up coal, the dough went to children instead.'
+    ],
+    svg: `<svg viewBox="0 0 400 220" role="img" aria-label="Sooty wallpaper wiped clean by a lump of dough, which is then shaped into a snail">
+      <defs><clipPath id="pd-wall"><rect x="40" y="18" width="320" height="160" rx="10"/></clipPath></defs>
+      <rect x="40" y="18" width="320" height="160" rx="10" fill="#fff4dd"/>
+      <g clip-path="url(#pd-wall)">
+        <g stroke="#cdeedd" stroke-width="18">${[60, 110, 160, 210, 260, 310, 360].map(x => `<path d="M${x} 10v180"/>`).join('')}</g>
+        <g fill="#ff9ac1" stroke="#1d1b18" stroke-width="2.5">${[[85, 50], [185, 50], [285, 50], [135, 98], [235, 98], [335, 98], [85, 146], [185, 146], [285, 146]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9"/>`).join('')}</g>
+        <rect class="fx-soot" x="40" y="18" width="320" height="160" fill="#4a453f" opacity=".62"/>
+      </g>
+      <rect x="40" y="18" width="320" height="160" rx="10" fill="none" stroke="#1d1b18" stroke-width="5"/>
+      <path d="M20 204h360" stroke="#1d1b18" stroke-width="5" stroke-linecap="round"/>
+      <path class="fx-lump" d="M40 100q-4-34 28-34 30-4 32 30 2 34-28 34-30 2-32-30z" fill="#ffe1a8" stroke="#1d1b18" stroke-width="5"/>
+      <g class="fx-toy" stroke="#1d1b18" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M138 200q-8-18 12-18h86q14 0 14-18v-22q0-16 16-16t16 16v30q0 28-28 28z" fill="#ffd36b"/>
+        <path d="M260 128l-6-18M272 128l8-18" fill="none"/>
+        <circle cx="192" cy="146" r="42" fill="#ff5a3c"/>
+        <path d="M192 146q10-10 16 4 0 18-20 18-24-4-20-28 8-22 32-18" fill="none"/>
+        <circle cx="268" cy="146" r="2.5" fill="#1d1b18"/>
+      </g>
+    </svg>`,
+    css: `.f-play-doh-soot .fx-soot{transform-box:fill-box;transform-origin:right;transition:transform 1.3s ease-in-out}
+.f-play-doh-soot:not([data-step="0"]) .fx-soot{transform:scaleX(0)}
+.f-play-doh-soot .fx-lump{opacity:0;transform:translateX(-30px);transition:transform 1.3s ease-in-out,opacity .2s}
+.f-play-doh-soot[data-step="1"] .fx-lump{opacity:1;transform:translateX(262px)}
+.f-play-doh-soot[data-step="2"] .fx-lump{transform:translateX(262px)}
+.f-play-doh-soot .fx-toy{opacity:0;transform-box:fill-box;transform-origin:bottom;transform:scale(.3);transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.f-play-doh-soot[data-step="2"] .fx-toy{opacity:1;transform:none}`
+  },
+  'upside-down-light-flip': {
+    steps: [
+      'The new light had red above green, like any other.',
+      'The story goes that local boys kept breaking the red lens with stones.',
+      'The city gave in and put green on top.'
+    ],
+    svg: `<svg viewBox="0 0 400 230" role="img" aria-label="A traffic light with red on top, a stone breaking the red lens, then the light turned over so green is on top">
+      <path d="M60 16h280M200 16v14" stroke="#1d1b18" stroke-width="5" stroke-linecap="round"/>
+      <g class="fx-light">
+        <rect x="158" y="28" width="84" height="186" rx="20" fill="#ffd36b" stroke="#1d1b18" stroke-width="5"/>
+        <circle cx="200" cy="64" r="21" fill="#ff5a3c" stroke="#1d1b18" stroke-width="4"/>
+        <circle cx="200" cy="121" r="21" fill="#ffb03a" stroke="#1d1b18" stroke-width="4"/>
+        <circle cx="200" cy="178" r="21" fill="#5fae45" stroke="#1d1b18" stroke-width="4"/>
+        <g class="fx-crack"><circle cx="200" cy="64" r="21" fill="#7a2b22" stroke="#1d1b18" stroke-width="4"/><path d="M200 64l-14-12M200 64l4-19M200 64l19-4M200 64l10 16M200 64l-15 11" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+      </g>
+      <path class="fx-stone" d="M54 176l14-10 16 6 2 16-14 10-16-6z" fill="#c9ced6" stroke="#1d1b18" stroke-width="4" stroke-linejoin="round"/>
+      <g class="fx-luck" fill="#8cc56a" stroke="#1d1b18" stroke-width="4" stroke-linejoin="round"><path d="M322 128q4 28-10 46" fill="none" stroke-width="6" stroke-linecap="round"/><path d="M322 124q-28-15-20-31 10-13 20 2 10-15 20-2 8 16-20 31z"/><path d="M322 124q-15 28-31 20-13-10 2-20-15-10-2-20 16-8 31 20z"/><path d="M322 124q15 28 31 20 13-10-2-20 15-10 2-20-16-8-31 20z"/></g>
+    </svg>`,
+    css: `.f-upside-down-light-flip .fx-light{transform-box:fill-box;transform-origin:center;transition:transform .9s cubic-bezier(.4,1.4,.5,1)}
+.f-upside-down-light-flip[data-step="2"] .fx-light{transform:rotate(180deg)}
+.f-upside-down-light-flip .fx-crack{opacity:0}
+.f-upside-down-light-flip[data-step="1"] .fx-crack{opacity:1;transition:opacity .1s .45s}
+.f-upside-down-light-flip[data-step="1"] .fx-stone{animation:f-upside-down-light-flip-throw 1s ease-out forwards}
+.f-upside-down-light-flip[data-step="2"] .fx-stone{opacity:0}
+.f-upside-down-light-flip .fx-luck{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .5s .4s cubic-bezier(.3,1.6,.5,1),opacity .2s .4s}
+.f-upside-down-light-flip[data-step="2"] .fx-luck{opacity:1;transform:none}
+@keyframes f-upside-down-light-flip-throw{45%{transform:translate(100px,-116px)}100%{transform:translate(52px,14px)}}`
+  },
+  'smiley-tilt': {
+    steps: [
+      'Take a colon, a hyphen and a closing bracket.',
+      'Give them a quarter turn and they make a face.',
+      'Swap the bracket and it frowns. That one was for serious messages.'
+    ],
+    svg: `<svg viewBox="0 0 400 220" role="img" aria-label="A colon, hyphen and bracket turning a quarter turn to become a smiling face, then a frowning one">
+      <circle class="fx-head" cx="200" cy="110" r="92" fill="#ffd36b" stroke="#1d1b18" stroke-width="5"/>
+      <g class="fx-type">
+        <g fill="#1d1b18"><circle cx="152" cy="88" r="11"/><circle cx="152" cy="132" r="11"/></g>
+        <path d="M184 110h26" stroke="#1d1b18" stroke-width="13" stroke-linecap="round"/>
+        <path class="fx-joy" d="M236 68q34 42 0 84" fill="none" stroke="#1d1b18" stroke-width="13" stroke-linecap="round"/>
+        <path class="fx-sad" d="M252 68q-34 42 0 84" fill="none" stroke="#1d1b18" stroke-width="13" stroke-linecap="round"/>
+      </g>
+    </svg>`,
+    css: `.f-smiley-tilt .fx-type{transform-origin:200px 110px;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+.f-smiley-tilt:not([data-step="0"]) .fx-type{transform:rotate(90deg)}
+.f-smiley-tilt .fx-head{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.5);transition:transform .5s .2s cubic-bezier(.3,1.5,.5,1),opacity .3s .2s}
+.f-smiley-tilt:not([data-step="0"]) .fx-head{opacity:1;transform:none}
+.f-smiley-tilt .fx-joy,.f-smiley-tilt .fx-sad{transition:opacity .25s}
+.f-smiley-tilt .fx-sad,.f-smiley-tilt[data-step="2"] .fx-joy{opacity:0}
+.f-smiley-tilt[data-step="2"] .fx-sad{opacity:1}`
+  },
+  'bendy-straw-folds': {
+    steps: [
+      'Friedman slid a screw into a straight paper straw.',
+      'He wound floss around the paper to press it into the threads.',
+      'With the screw out, the creased paper could bend without closing the tube.'
+    ],
+    svg: `<svg viewBox="0 0 400 200" role="img" aria-label="A cutaway of a paper straw with a screw inside, then the empty straw bending at the creases">
+      <g stroke="#1d1b18" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M51 92h136v32H51z" fill="#fff"/>
+        <g class="fx-straight"><path d="M187 92h141v32H187" fill="#fff"/>
+          <path d="M179 108l20-10h135v20H199z" fill="#9baac0"/><rect x="334" y="86" width="13" height="44" rx="4" fill="#9baac0"/>
+          <path d="M209 99l-8 18m22-18-8 18m22-18-8 18m22-18-8 18" stroke-width="3"/>
+          <path class="fx-floss" d="M175 53q14 4 20 36l-4 37q4 7 9 0l7-37q4-8 7 0l-6 37q4 7 9 0l7-37q4-8 7 0l-6 37q4 7 9 0l7-37q4-8 7 0l-6 37q-1 20 17 25" stroke="#3973b7" fill="none"/></g>
+        <g class="fx-bent"><path d="M185 92q22 0 41-15l77-56 18 25-78 58q-24 20-58 20" fill="#fff"/>
+          <path d="M193 92l1 31m6-32 5 30m2-32 8 30m-1-32 11 28m-4-32 14 26m-7-30 16 24" stroke="#ff5a3c" stroke-width="3"/></g>
+      </g>
+    </svg>`,
+    css: `.f-bendy-straw-folds .fx-bent,.f-bendy-straw-folds .fx-floss,.f-bendy-straw-folds[data-step="2"] .fx-straight{opacity:0}
+.f-bendy-straw-folds[data-step="1"] .fx-floss,.f-bendy-straw-folds[data-step="2"] .fx-bent{opacity:1}`
+  },
+  'referee-cards-signal': {
+    steps: [
+      'Aston borrowed amber for a yellow card: the player gets a caution.',
+      'Red became the signal that the player must leave the pitch.'
+    ],
+    svg: `<svg viewBox="0 0 400 208" role="img" aria-label="A traffic light and a referee’s card change together from amber and yellow to red">
+      <g stroke="#1d1b18" stroke-linejoin="round" stroke-width="4">
+        <rect x="80" y="13" width="79" height="182" rx="17" fill="#353942"/>
+        <g fill="#696d76"><circle class="fx-red" cx="120" cy="50" r="23"/><circle class="fx-amber" cx="120" cy="104" r="23"/><circle cx="120" cy="158" r="23"/></g>
+        <path d="M175 104h38m-11-11 11 11-11 11" fill="none" stroke-linecap="round"/>
+        <rect class="fx-card" x="234" y="45" width="87" height="121" rx="7" transform="rotate(7 277 105)" fill="#ffd36b"/>
+      </g>
+    </svg>`,
+    css: `.f-referee-cards-signal[data-step="0"] .fx-amber{fill:#ffd36b}
+.f-referee-cards-signal[data-step="1"] .fx-red,.f-referee-cards-signal[data-step="1"] .fx-card{fill:#ff5a3c}`
+  },
+  'penny-black-sheet': {
+    steps: [
+      'The stamp at the top left of the sheet reads A A.',
+      'Move one place to the right and only the second letter changes.',
+      'Move one place down and the first letter changes instead.'
+    ],
+    svg: `<svg viewBox="0 0 400 216" role="img" aria-label="The first two rows and three columns of a sheet, with a frame moving from A A to A B to B B">
+      <g font-family="DM Sans, system-ui, sans-serif" font-weight="700" font-size="18" fill="#fff4d9" text-anchor="middle">
+        ${['A','B'].flatMap((row,r) => ['A','B','C'].map((col,c) => `<g transform="translate(${74+c*84} ${12+r*96})">
+          <rect width="84" height="96" fill="#fff4d9"/><rect x="4" y="4" width="76" height="88" fill="#383632"/>
+          <path d="M21 65q15-4 13-14l-8-2 1-7-5-3 6-10q1-15 15-17 18-2 20 19 7 13-4 15l-5 1q-3 10 6 17z"/>
+          <text x="15" y="86">${row}</text><text x="69" y="86">${col}</text></g>`)).join('')}
+      </g>
+      <rect class="fx-frame" x="74" y="12" width="84" height="96" rx="4" stroke="#ff5a3c" stroke-width="6" fill="none"/>
+    </svg>`,
+    css: `.f-penny-black-sheet .fx-frame{transition:transform .4s}
+.f-penny-black-sheet[data-step="1"] .fx-frame{transform:translateX(84px)}
+.f-penny-black-sheet[data-step="2"] .fx-frame{transform:translate(84px,96px)}`
+  },
+  'tactile-paving-patterns': {
+    steps: ['The long ribs run in the direction of the path.', 'At the crossing, a patch of dots warns that the path meets the road.'],
+    svg: `<svg viewBox="0 0 400 204" role="img" aria-label="A cane tip moves from ribbed paving to a patch of dots before the road">
+      <g stroke="#1d1b18" stroke-linejoin="round" stroke-width="4">
+        <rect x="22" y="76" width="288" height="104" rx="4" fill="#ffd36b"/><path d="M211 76v104"/>
+        ${[91,119,147].map(y=>`<rect x="34" y="${y}" width="165" height="13" rx="6" fill="#ffeaa0" stroke-width="3"/>`).join('')}
+        ${Array.from({length:9},(_,i)=>`<circle cx="${231+(i%3)*30}" cy="${97+Math.floor(i/3)*30}" r="7" stroke-width="3" fill="#ffeaa0"/>`).join('')}
+        <path d="M310 62h67v130h-67z" fill="#626770"/><path d="M336 78h41m-41 28h41m-41 28h41m-41 28h41" stroke="#fff" stroke-width="12"/>
+        <g class="fx-cane"><path d="M154 16l7 7-69 95-8-6z" fill="#fff"/><path d="M105 88l8 6-21 24-8-6z" fill="#ff5a3c"/><circle cx="86" cy="117" r="7" fill="#383632"/></g>
+      </g>
+    </svg>`,
+    css: `.f-tactile-paving-patterns .fx-cane{transition:transform .5s}
+.f-tactile-paving-patterns[data-step="1"] .fx-cane{transform:translateX(172px)}`
+  },
+  'letter-case-trays': {
+    steps: ['To set “Cat”, the printer reaches up for the capital C.', 'The small a comes from the lower case.', 'The t comes from the lower case too.'],
+    svg: `<svg viewBox="0 0 400 208" role="img" aria-label="A frame picks C from an upper tray and a and t from a lower tray as the printed word Cat appears">
+      <g stroke="#1d1b18" stroke-width="4" stroke-linejoin="round" fill="#e5bb88"><rect x="30" y="31" width="174" height="56" rx="4"/><rect x="30" y="118" width="174" height="56" rx="4"/><path d="M88 31v56m58-56v56m-58 31v56m58-56v56"/></g>
+      <g font-family="Georgia,serif" text-anchor="middle" font-size="33" fill="#1d1b18">
+        ${[['A','B','C'],['a','t','e']].map((row,r)=>row.map((l,c)=>`<text x="${59+c*58}" y="${70+r*87}">${l}</text>`).join('')).join('')}
+      </g>
+      <rect class="fx-pick" x="148" y="33" width="54" height="52" rx="3" fill="none" stroke="#af351d" stroke-width="5"/>
+      <rect x="232" y="61" width="143" height="84" rx="5" fill="#fff" stroke="#1d1b18" stroke-width="4"/>
+      <text x="252" y="119" font-family="Georgia,serif" font-size="48" fill="#1d1b18">C<tspan class="fx-a">a</tspan><tspan class="fx-t">t</tspan></text>
+    </svg>`,
+    css: `.f-letter-case-trays .fx-pick{transition:transform .4s}
+.f-letter-case-trays[data-step="1"] .fx-pick{transform:translate(-116px,87px)}
+.f-letter-case-trays[data-step="2"] .fx-pick{transform:translate(-58px,87px)}
+.f-letter-case-trays[data-step="0"] .fx-a,.f-letter-case-trays:not([data-step="2"]) .fx-t{opacity:0}`
+  },
+  'granny-smith-graft': {
+    steps: ['The grower takes a shoot from the apple tree they want to copy.', 'The shoot is joined to a rooted tree so the two can grow together.', 'When the grafted shoot bears apples, they are the same variety as the original.'],
+    svg: `<svg viewBox="0 0 400 216" role="img" aria-label="A leafy shoot joins a rooted stem and later bears a green apple">
+      <g stroke="#1d1b18" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M186 126l17-13 1 57 25 21-32-12-24 16 12-22-19 3 20-14z" fill="#ae764c"/>
+        <g class="fx-shoot"><path d="M186 126l17-13-1-31 21-27-6-5-17 19-8-33-8 3 8 43z" fill="#9d6b46"/>
+          <path d="M193 70q-29 1-39-26 32-1 39 26zm8 12q15-25 40-16-11 22-40 16z" fill="#8cc56a"/></g>
+        <path class="fx-tie" d="M184 121l22 3m-22 3 22 3" stroke="#f9f0d2" stroke-width="5"/>
+        <g class="fx-fruit"><path d="M218 55q19-21 44-15l-1 14" fill="none"/>
+          <path d="M260 54c-26-14-41 9-28 34 6 12 14 19 23 15l7-1c13 6 24-9 28-22 6-22-11-38-30-26z" fill="#a4d85e"/></g>
+        <path d="M146 169h27m44 0h39" stroke="#765640"/>
+      </g>
+    </svg>`,
+    css: `.f-granny-smith-graft .fx-shoot{transition:transform .5s}
+.f-granny-smith-graft[data-step="0"] .fx-shoot{transform:translate(42px,-22px)}
+.f-granny-smith-graft[data-step="0"] .fx-tie,.f-granny-smith-graft:not([data-step="2"]) .fx-fruit{opacity:0}`
   }
 });
